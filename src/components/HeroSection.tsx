@@ -54,13 +54,13 @@ export default function HeroSection() {
                 </span>
               </h1>
 
-              <p className="text-2xl sm:text-3xl lg:text-[2rem] font-semibold text-[var(--text-muted)] tracking-[-0.02em] leading-snug cursor-default">
+              <p className="text-2xl sm:text-3xl lg:text-[2rem] font-semibold text-[var(--text-primary)]/90 tracking-[-0.02em] leading-snug cursor-default">
                 From ambitious ideas to enterprise-scale solutions.
               </p>
             </div>
 
             {/* Narrative */}
-            <p className="text-lg sm:text-xl text-[var(--text-muted)] leading-relaxed max-w-2xl font-normal">
+            <p className="text-lg sm:text-xl text-[var(--text-muted)] leading-relaxed max-w-2xl font-medium">
               We build proprietary technology products and develop tailored digital solutions that help businesses solve real-world challenges and move forward with confidence.
             </p>
 
