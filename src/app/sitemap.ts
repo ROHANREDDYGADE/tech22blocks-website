@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
 import { COMPANY } from '@/data/company';
+import { PORTFOLIO_CASE_STUDIES } from '@/data/portfolioCases';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://tech22blocks.in';
@@ -12,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/products',
     '/products/voisage-ai',
     '/portfolio',
+    ...PORTFOLIO_CASE_STUDIES.map((c) => `/portfolio/${c.slug}`),
     '/blogs',
     '/news-events',
     '/contact',

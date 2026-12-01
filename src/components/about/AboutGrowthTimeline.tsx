@@ -29,9 +29,9 @@ const MILESTONES: Milestone[] = [
   {
     year: '2025',
     quarter: 'Q3',
-    title: 'Formalization of 6 Core Engineering Verticals',
+    title: 'Formalization of 7 Core Engineering & Growth Verticals',
     badge: 'Official Services',
-    description: 'Standardized our full-stack service catalog across Next.js Web Development, Mobile Apps (iOS/Android), UI/UX Systems, Multi-Cloud DevOps, Web3 Distributed Systems, and Architecture Audits.',
+    description: 'Standardized our full-stack service catalog across Next.js Web Development, Mobile Apps (iOS/Android), UI/UX Systems, Custom Software, Architecture Audits, Web3 Distributed Systems, and Digital Marketing (Technical SEO & GEO).',
   },
   {
     year: '2026',

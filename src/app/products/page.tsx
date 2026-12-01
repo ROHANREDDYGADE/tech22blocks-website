@@ -13,6 +13,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import FinalCTA from '@/components/FinalCTA';
+import ProductsHeroConsole from '@/components/products/ProductsHeroConsole';
 import { StarWatermark } from '@/components/StarEmblem';
 import { StaggeredText } from '@/components/design-system/KineticTypography';
 import { getAssetUrl } from '@/utils/assets';
@@ -61,41 +62,49 @@ export default function ProductsPage() {
         <div className="absolute top-1/4 left-1/4 w-[500px] h-[400px] bg-[var(--accent)]/[0.06] rounded-full blur-[140px] pointer-events-none transform-gpu" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-3xl space-y-5">
-            <div>
-              <span className="heading-focus-underline text-xs font-mono font-bold uppercase tracking-widest text-[var(--accent)]">
-                Internal R&amp;D Initiatives
-              </span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
+            {/* Left Column: Core R&D Narrative */}
+            <div className="lg:col-span-6 space-y-5">
+              <div>
+                <span className="heading-focus-underline text-xs font-mono font-bold uppercase tracking-widest text-[var(--accent)]">
+                  Internal R&amp;D Initiatives
+                </span>
+              </div>
+
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight leading-tight text-[var(--text-primary)] font-display">
+                <StaggeredText text="We don't just build for clients." />{' '}
+                <StaggeredText text="We build for ourselves too." isShimmer />
+              </h1>
+
+              <p className="text-base sm:text-lg lg:text-xl text-[var(--text-muted)] font-normal leading-relaxed">
+                When we encounter deep daily operational frustrations, we build technology to solve them. Here is a look at what our engineering team is actively building.
+              </p>
+
+              {/* Quick Navigation Actions */}
+              <div className="pt-2 flex flex-wrap items-center gap-3">
+                <a
+                  href="#featured-products"
+                  className="btn-offset px-5 py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] shadow-md shadow-[var(--accent)]/20 transition-all inline-flex items-center gap-2"
+                >
+                  <span>Explore Our Products</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+                <a
+                  href="https://voisage.in/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold text-[var(--text-primary)] bg-[var(--surface-elevated)] hover:bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--accent)] transition-all inline-flex items-center gap-2"
+                >
+                  <Globe className="w-4 h-4 text-[var(--accent)]" />
+                  <span>voisage.in</span>
+                  <ExternalLink className="w-3.5 h-3.5 text-[var(--text-muted)]" />
+                </a>
+              </div>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight leading-tight text-[var(--text-primary)] font-display">
-              <StaggeredText text="We don't just build for clients." />{' '}
-              <StaggeredText text="We build for ourselves too." isShimmer />
-            </h1>
-
-            <p className="text-base sm:text-lg lg:text-xl text-[var(--text-muted)] font-normal leading-relaxed">
-              When we encounter deep daily operational frustrations, we build technology to solve them. Here is a look at what our engineering team is actively building.
-            </p>
-
-            {/* Quick Navigation Actions */}
-            <div className="pt-2 flex flex-wrap items-center gap-3">
-              <a
-                href="#featured-products"
-                className="btn-offset px-5 py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] shadow-md shadow-[var(--accent)]/20 transition-all inline-flex items-center gap-2"
-              >
-                <span>Explore Our Products</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
-              <a
-                href="https://voisage.in/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold text-[var(--text-primary)] bg-[var(--surface-elevated)] hover:bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--accent)] transition-all inline-flex items-center gap-2"
-              >
-                <Globe className="w-4 h-4 text-[var(--accent)]" />
-                <span>voisage.in</span>
-                <ExternalLink className="w-3.5 h-3.5 text-[var(--text-muted)]" />
-              </a>
+            {/* Right Column: Large Floating 3D Animated Product Lab Composition */}
+            <div className="lg:col-span-6 relative flex justify-center lg:justify-end">
+              <ProductsHeroConsole />
             </div>
           </div>
         </div>

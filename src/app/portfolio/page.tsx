@@ -1,14 +1,14 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import PortfolioPreview from '@/components/PortfolioPreview';
+import PortfolioHeroVisual from '@/components/portfolio/PortfolioHeroVisual';
+import { ClientLogoImage } from '@/components/portfolio/PortfolioShared';
 import FinalCTA from '@/components/FinalCTA';
 import { ArrowDownRight, ArrowRight, CheckCircle2 } from 'lucide-react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { StarWatermark } from '@/components/StarEmblem';
 import { StaggeredText } from '@/components/design-system/KineticTypography';
 import { PORTFOLIO_CASE_STUDIES } from '@/data/portfolioCases';
-import { getAssetUrl } from '@/utils/assets';
 
 export const metadata: Metadata = {
   title: 'Portfolio & Client Case Studies — Tech22Blocks',
@@ -25,39 +25,46 @@ export default function PortfolioPage() {
         <div className="absolute top-1/4 left-1/4 w-[500px] h-[400px] bg-[var(--accent)]/[0.07] rounded-full blur-[140px] pointer-events-none transform-gpu" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-3xl">
-            <div className="mb-4">
-              <span className="ms-lh-kicker">
-                <i aria-hidden="true" />
-                Shipped Production Platforms · Mobile Apps · SEO &amp; GEO
-              </span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-7">
+              <div className="mb-4">
+                <span className="ms-lh-kicker">
+                  <i aria-hidden="true" />
+                  Shipped Production Platforms · Mobile Apps · SEO &amp; GEO
+                </span>
+              </div>
+
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-[var(--text-primary)] font-display">
+                <StaggeredText text="Our Work Speaks" />{' '}
+                <StaggeredText text="for Itself." isShimmer />
+              </h1>
+
+              <p className="mt-4 sm:mt-6 text-base sm:text-lg lg:text-xl text-[var(--text-muted)] font-normal leading-relaxed max-w-2xl">
+                From regional specialty hospitals and Play Store fintech apps to 90-day Google branded search turnarounds and #1 AI GEO recommendations — inspect every client build and measured outcome.
+              </p>
+
+              <div className="pt-6 sm:pt-8 flex flex-wrap items-center gap-4">
+                <a
+                  href="#client-case-studies"
+                  className="btn-offset inline-flex items-center justify-center px-6 py-3.5 rounded-xl text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-all shadow-lg shadow-[var(--accent)]/20 gap-2"
+                >
+                  <span>Explore Client Case Studies</span>
+                  <ArrowDownRight className="w-4 h-4" />
+                </a>
+
+                <Link
+                  href="/contact/"
+                  className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl text-xs sm:text-sm font-mono font-semibold uppercase tracking-wider text-[var(--text-primary)] bg-[var(--surface-elevated)] hover:bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] transition-all gap-2"
+                >
+                  <span>Start Your Project</span>
+                  <ArrowRight className="w-4 h-4 text-[var(--accent)]" />
+                </Link>
+              </div>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-[var(--text-primary)] font-display">
-              <StaggeredText text="Our Work Speaks" />{' '}
-              <StaggeredText text="for Itself." isShimmer />
-            </h1>
-
-            <p className="mt-4 sm:mt-6 text-base sm:text-lg lg:text-xl text-[var(--text-muted)] font-normal leading-relaxed">
-              From regional specialty hospitals and Play Store fintech apps to 90-day Google branded search turnarounds and #1 AI GEO recommendations — inspect every client build and measured outcome.
-            </p>
-
-            <div className="pt-6 sm:pt-8 flex flex-wrap items-center gap-4">
-              <a
-                href="#client-case-studies"
-                className="btn-offset inline-flex items-center justify-center px-6 py-3.5 rounded-xl text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-all shadow-lg shadow-[var(--accent)]/20 gap-2"
-              >
-                <span>Explore Client Case Studies</span>
-                <ArrowDownRight className="w-4 h-4" />
-              </a>
-
-              <Link
-                href="/contact/"
-                className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl text-xs sm:text-sm font-mono font-semibold uppercase tracking-wider text-[var(--text-primary)] bg-[var(--surface-elevated)] hover:bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] transition-all gap-2"
-              >
-                <span>Start Your Project</span>
-                <ArrowRight className="w-4 h-4 text-[var(--accent)]" />
-              </Link>
+            {/* Right Column: Auto-Cycling Interactive Client Card + Floating Frosted Badges */}
+            <div className="lg:col-span-5">
+              <PortfolioHeroVisual />
             </div>
           </div>
 
@@ -72,9 +79,9 @@ export default function PortfolioPage() {
 
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
               {PORTFOLIO_CASE_STUDIES.map((cs) => (
-                <a
+                <Link
                   key={cs.slug}
-                  href={`#${cs.slug}`}
+                  href={`/portfolio/${cs.slug}/`}
                   className="group p-4 rounded-2xl bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--accent)] hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between gap-3"
                 >
                   <div
@@ -85,32 +92,7 @@ export default function PortfolioPage() {
                     }`}
                   >
                     <div className="relative h-8 w-full">
-                      {cs.logoDark && cs.logoDark !== cs.logoLight ? (
-                        <>
-                          <Image
-                            src={getAssetUrl(cs.logoLight)}
-                            alt={`${cs.client} Logo`}
-                            fill
-                            sizes="180px"
-                            className="light-theme-only object-contain object-left"
-                          />
-                          <Image
-                            src={getAssetUrl(cs.logoDark)}
-                            alt={`${cs.client} Logo`}
-                            fill
-                            sizes="180px"
-                            className="dark-theme-only object-contain object-left"
-                          />
-                        </>
-                      ) : (
-                        <Image
-                          src={getAssetUrl(cs.logoLight)}
-                          alt={`${cs.client} Logo`}
-                          fill
-                          sizes="180px"
-                          className="object-contain object-left"
-                        />
-                      )}
+                      <ClientLogoImage study={cs} sizes="180px" />
                     </div>
                   </div>
                   <div className="flex items-center justify-between gap-2">
@@ -121,7 +103,7 @@ export default function PortfolioPage() {
                       {cs.category.split(' ')[0]}
                     </span>
                   </div>
-                </a>
+                </Link>
               ))}
             </div>
           </div>

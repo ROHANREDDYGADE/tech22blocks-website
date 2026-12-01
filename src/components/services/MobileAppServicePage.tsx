@@ -1017,7 +1017,7 @@ self.addEventListener('fetch', (event) => {
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--border)]">
                 <Link
-                  href="/portfolio/#saveiy-app"
+                  href="/portfolio/saveiy-app/"
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] hover:underline"
                 >
                   <span>View Saveiy Case Study</span>

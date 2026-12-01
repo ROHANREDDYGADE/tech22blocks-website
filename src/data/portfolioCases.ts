@@ -11,6 +11,13 @@ export interface BeforeAfterComparison {
   afterItems: string[];
 }
 
+export interface ProofGalleryItem {
+  src: string;
+  label: string;
+  caption: string;
+  fit?: 'cover' | 'contain';
+}
+
 export interface PortfolioCaseStudy {
   id: string;
   slug: string;
@@ -31,6 +38,7 @@ export interface PortfolioCaseStudy {
   logoNeedsLightPill?: boolean;
   coverImage: string;
   secondaryImage?: string;
+  proofGallery?: ProofGalleryItem[];
   accentGradient: string;
   metrics: CaseMetric[];
   challenge: string;
@@ -66,6 +74,18 @@ export const PORTFOLIO_CASE_STUDIES: PortfolioCaseStudy[] = [
     logoNeedsLightPill: true,
     coverImage: '/images/clients/aparna-clinic-hero.png',
     secondaryImage: '/images/clients/aparna-care.png',
+    proofGallery: [
+      {
+        src: '/images/clients/aparna-clinic-hero.png',
+        label: 'In-Clinic Consultation Showcase',
+        caption: 'Dedicated reproductive medicine & women’s wellness pathways led by senior specialists.',
+      },
+      {
+        src: '/images/clients/aparna-care.png',
+        label: 'Doctor Authority & Maternity Profiles',
+        caption: 'Patient-trusted specialist profiles with transparent consultation timings and emergency routing.',
+      },
+    ],
     accentGradient: 'from-sky-500 to-cyan-400',
     metrics: [
       { label: 'Core Care Verticals', value: '4 Specialties', note: 'Fertility, Maternity, Surgery & Diagnostics' },
@@ -157,7 +177,21 @@ export const PORTFOLIO_CASE_STUDIES: PortfolioCaseStudy[] = [
     liveUrl: 'https://dogindeed.com/',
     logoLight: '/images/clients/dogindeed-logo.svg',
     logoDark: '/images/clients/dogindeed-logo-white.svg',
-    coverImage: '/images/services/photos/mkt-seo-blocks.jpg',
+    coverImage: '/images/clients/dogindeed-showcase.jpg',
+    proofGallery: [
+      {
+        src: '/images/clients/dogindeed-before-serp.jpg',
+        label: 'Before — March 2026 SERP',
+        caption: 'Searching "dogindeed" redirected users to unrelated "Indian pariah dog" breed results.',
+        fit: 'contain',
+      },
+      {
+        src: '/images/clients/dogindeed-after-serp.jpg',
+        label: 'After — Month 3 Pos #1 + Sitelinks',
+        caption: 'Official dogindeed.com store claimed Pos #1 with Contact Us, Dog Food, Royal Canin & Dog Treats sitelinks.',
+        fit: 'contain',
+      },
+    ],
     accentGradient: 'from-amber-500 to-sky-500',
     metrics: [
       { label: 'Branded Issue Solved', value: 'Within 2 Mo', note: 'Google recognized DogIndeed as distinct entity' },
@@ -223,6 +257,20 @@ export const PORTFOLIO_CASE_STUDIES: PortfolioCaseStudy[] = [
     logoLight: '/images/clients/bareboho-logo.png',
     logoDark: '/images/clients/bareboho-logo-white.png',
     coverImage: '/images/clients/bareboho-decor.png',
+    proofGallery: [
+      {
+        src: '/images/clients/bareboho-scamadviser.png',
+        label: 'ScamAdviser Trust Score — 70/100',
+        caption: 'Verified domain & merchant safety signals elevated trust score from 66% to 70% within Month 1.',
+        fit: 'contain',
+      },
+      {
+        src: '/images/clients/bareboho-chatgpt-geo.jpg',
+        label: 'ChatGPT GEO — #1 Recommended Store',
+        caption: 'Ranked #1 (Highly Recommended) in conversational AI results for sustainable boho decor in India.',
+        fit: 'contain',
+      },
+    ],
     accentGradient: 'from-violet-600 to-sky-500',
     metrics: [
       { label: 'ScamAdviser Score', value: '66% → 70%+', note: 'Measured trust uplift within Month 1' },

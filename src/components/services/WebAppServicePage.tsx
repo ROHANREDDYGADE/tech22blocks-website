@@ -1434,7 +1434,7 @@ export default function WebAppServicePage() {
 
                 <div className="pt-3 flex flex-wrap items-center gap-3">
                   <Link
-                    href="/portfolio/#aparna-nursing-home"
+                    href="/portfolio/aparna-nursing-home/"
                     className="btn-offset inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-mono font-bold uppercase tracking-wider shadow-sm"
                   >
                     <span>View Case Study</span>
@@ -1550,7 +1550,7 @@ export default function WebAppServicePage() {
 
                 <div className="pt-3 flex flex-wrap items-center gap-3">
                   <Link
-                    href="/portfolio/#bare-boho-living"
+                    href="/portfolio/bare-boho-living/"
                     className="btn-offset inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-mono font-bold uppercase tracking-wider shadow-sm"
                   >
                     <span>View Case Study</span>

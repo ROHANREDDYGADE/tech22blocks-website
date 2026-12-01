@@ -182,7 +182,7 @@ export default function HeroConcept1() {
                 <Layers className="w-4 h-4" />
               </div>
               <div>
-                <p className="font-bold text-white uppercase text-[11px]">6 Core Services</p>
+                <p className="font-bold text-white uppercase text-[11px]">7 Core Services</p>
                 <p className="text-[10px] text-slate-400">Production Engineering</p>
               </div>
             </div>

@@ -8,6 +8,7 @@ import { PORTFOLIO_CASE_STUDIES } from '@/data/portfolioCases';
 import { getAssetUrl } from '@/utils/assets';
 import { StaggeredText } from '@/components/design-system/KineticTypography';
 import { SectionTransitionShape } from '@/components/design-system/SectionDecorations';
+import { ClientLogoImage } from '@/components/portfolio/PortfolioShared';
 
 export default function CaseStudiesSection() {
   return (
@@ -62,7 +63,7 @@ export default function CaseStudiesSection() {
               <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
                 {/* Visual Preview Panel: Compact Top Banner on Mobile, Full Side Stage on Desktop */}
                 <Link
-                  href={`/portfolio/#${study.slug}`}
+                  href={`/portfolio/${study.slug}/`}
                   className="lg:col-span-5 lg:order-2 relative h-44 sm:h-56 lg:h-auto lg:min-h-[390px] bg-slate-950 overflow-hidden block"
                   aria-label={`Inspect ${study.client} case study`}
                 >
@@ -102,32 +103,7 @@ export default function CaseStudiesSection() {
                         }`}
                       >
                         <div className="relative h-6 w-28 sm:w-36">
-                          {study.logoDark && study.logoDark !== study.logoLight ? (
-                            <>
-                              <Image
-                                src={getAssetUrl(study.logoLight)}
-                                alt={`${study.client} logo`}
-                                fill
-                                sizes="160px"
-                                className="light-theme-only object-contain object-left"
-                              />
-                              <Image
-                                src={getAssetUrl(study.logoDark)}
-                                alt={`${study.client} logo`}
-                                fill
-                                sizes="160px"
-                                className="dark-theme-only object-contain object-left"
-                              />
-                            </>
-                          ) : (
-                            <Image
-                              src={getAssetUrl(study.logoLight)}
-                              alt={`${study.client} logo`}
-                              fill
-                              sizes="160px"
-                              className="object-contain object-left"
-                            />
-                          )}
+                          <ClientLogoImage study={study} sizes="160px" />
                         </div>
                       </div>
 
@@ -136,9 +112,9 @@ export default function CaseStudiesSection() {
                       </span>
                     </div>
 
-                    {/* Title linking directly to Portfolio anchor */}
+                    {/* Title linking directly to Dedicated Portfolio Case Study Page */}
                     <h3 className="text-lg sm:text-2xl lg:text-[1.65rem] font-extrabold text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors leading-snug font-display">
-                      <Link href={`/portfolio/#${study.slug}`}>
+                      <Link href={`/portfolio/${study.slug}/`}>
                         {study.client}: {study.headline}
                       </Link>
                     </h3>
@@ -187,7 +163,7 @@ export default function CaseStudiesSection() {
                     </div>
 
                     <Link
-                      href={`/portfolio/#${study.slug}`}
+                      href={`/portfolio/${study.slug}/`}
                       className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider font-mono text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] shadow-sm btn-offset flex-shrink-0"
                     >
                       <span>View Full Case Study</span>
