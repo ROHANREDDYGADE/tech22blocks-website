@@ -1,0 +1,267 @@
+export interface CaseMetric {
+  label: string;
+  value: string;
+  note: string;
+}
+
+export interface BeforeAfterComparison {
+  beforeLabel: string;
+  beforeItems: string[];
+  afterLabel: string;
+  afterItems: string[];
+}
+
+export interface PortfolioCaseStudy {
+  id: string;
+  slug: string;
+  client: string;
+  headline: string;
+  shortDesc: string;
+  category: string;
+  serviceType: string;
+  serviceHref: string;
+  industry: string;
+  location: string;
+  founderOrEntity?: string;
+  timeline: string;
+  liveUrl?: string;
+  playStoreUrl?: string;
+  logoLight: string;
+  logoDark?: string;
+  logoNeedsLightPill?: boolean;
+  coverImage: string;
+  secondaryImage?: string;
+  accentGradient: string;
+  metrics: CaseMetric[];
+  challenge: string;
+  solutionPhases: { title: string; points: string[] }[];
+  beforeAfter?: BeforeAfterComparison;
+  interactiveProofType: 'hospital-portal' | 'fintech-app' | 'serp-dominance' | 'geo-trust';
+  testimonial?: {
+    quote: string;
+    author: string;
+    role: string;
+  };
+  technologies: string[];
+}
+
+export const PORTFOLIO_CASE_STUDIES: PortfolioCaseStudy[] = [
+  {
+    id: '01',
+    slug: 'aparna-nursing-home',
+    client: 'Aparna Nursing Home',
+    headline: "Full-Stack Women's & Fertility Specialty Hospital Platform",
+    shortDesc:
+      "Designed and engineered a fast, patient-friendly healthcare web platform for Hanamkonda's trusted women's hospital and fertility center (Est. 2014), organizing IVF/IUI treatments, doctor schedules, and appointment bookings.",
+    category: 'Website Development',
+    serviceType: 'Web Platform & Healthcare SEO',
+    serviceHref: '/services/website-development/',
+    industry: "Healthcare, Maternity & Fertility Care",
+    location: 'Hanamkonda, Warangal, India',
+    founderOrEntity: "Trusted Women's Hospital Since 2014",
+    timeline: 'Delivered Production Launch',
+    liveUrl: 'https://aparnanursinghome.in/',
+    logoLight: '/images/clients/aparna-logo.png',
+    logoDark: '/images/clients/aparna-logo.png',
+    logoNeedsLightPill: true,
+    coverImage: '/images/clients/aparna-clinic-hero.png',
+    secondaryImage: '/images/clients/aparna-care.png',
+    accentGradient: 'from-sky-500 to-cyan-400',
+    metrics: [
+      { label: 'Core Care Verticals', value: '4 Specialties', note: 'Fertility, Maternity, Surgery & Diagnostics' },
+      { label: 'Patient Access', value: '24/7 Emergency', note: 'Live OP timings & instant consult routing' },
+      { label: 'Mobile Experience', value: 'Sub-Second', note: 'Streamlined responsive patient discovery' },
+    ],
+    challenge:
+      'Expecting mothers and families searching locally in Hanamkonda and Warangal needed clear, trustworthy information on sensitive fertility treatments (IUI, IVF, ICSI), maternity delivery care, doctor OP timings, and emergency access—without slow legacy pages or confusing navigation.',
+    solutionPhases: [
+      {
+        title: 'Patient-First Architecture & Specialty Hubs',
+        points: [
+          'Structured dedicated flows for Fertility & Reproductive Care, Maternity & Delivery, Minimally Invasive Surgery (Laparoscopy/Hysteroscopy), and Gynaecology Diagnostics.',
+          'Built doctor directory profiles (Meet Doctors) with verified daily OP hours (11:00 AM – 7:00 PM) and instant 24/7 emergency indicators.',
+        ],
+      },
+      {
+        title: 'Trust-Centric UI & Local Search Foundation',
+        points: [
+          'Showcased authentic patient recovery testimonials across IVF success, safe delivery, and gynaecology care.',
+          'Engineered clean responsive performance and local SEO indexing for Hanamkonda & Warangal healthcare queries.',
+        ],
+      },
+    ],
+    interactiveProofType: 'hospital-portal',
+    technologies: ['Next-Gen CMS', 'Responsive Web UI', 'Patient Booking UX', 'Local Healthcare SEO'],
+  },
+  {
+    id: '02',
+    slug: 'saveiy-app',
+    client: 'Saveiy App',
+    headline: 'India-First Subscription & UPI AutoPay Intelligence App',
+    shortDesc:
+      "Built the mobile product experience and landing showcase for Saveiy—helping users across India track recurring payments, detect UPI AutoPay mandates, flag hidden price hikes, and cancel forgotten trials before renewal charges hit.",
+    category: 'Mobile App Development',
+    serviceType: 'Mobile Engineering & Product UX',
+    serviceHref: '/services/mobile-applications/',
+    industry: 'Consumer FinTech & Recurring Payments',
+    location: 'India · Live on Google Play',
+    founderOrEntity: 'DPDP Act 2023 Compliant Platform',
+    timeline: 'Live on Android · iOS Waitlist',
+    liveUrl: 'https://saveiy.com/',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.saveiy',
+    logoLight: '/images/clients/saveiy-logo.png',
+    logoDark: '/images/clients/saveiy-logo-white.png',
+    coverImage: '/images/clients/saveiy-og.jpg',
+    secondaryImage: '/images/clients/saveiy-play-icon.png',
+    accentGradient: 'from-emerald-500 to-teal-400',
+    metrics: [
+      { label: 'Store Status', value: 'Play Store Live', note: 'Production Android release (com.saveiy)' },
+      { label: 'Automated Detection', value: 'UPI AutoPay', note: 'Mandates, cards & net-banking renewals' },
+      { label: 'Privacy Standard', value: 'DPDP 2023', note: 'Privacy-first recurring expense architecture' },
+    ],
+    challenge:
+      'Indian consumers juggle dozens of streaming, SaaS, and utility subscriptions across UPI AutoPay, cards, and net-banking. Manual spreadsheets and calendar reminders miss quiet price hikes and trial expirations—leading to thousands of rupees in silent monthly leakage.',
+    solutionPhases: [
+      {
+        title: 'Intelligent Subscription & Mandate Radar',
+        points: [
+          'Automatic subscription discovery across digital platforms, multi-currency payments, and UPI AutoPay mandates.',
+          'Smart billing calendar highlighting upcoming renewals and countdown alerts days before free trials charge.',
+        ],
+      },
+      {
+        title: 'Hidden Fee Detector & Cheaper Alternatives',
+        points: [
+          'Analytics dashboard exposing forgotten recurring charges, sudden price increases, and year-to-date savings.',
+          'Actionable Indian plan comparisons alerting users when cheaper local subscription tiers exist.',
+        ],
+      },
+    ],
+    interactiveProofType: 'fintech-app',
+    technologies: ['Android (Kotlin/Compose)', 'UPI AutoPay Tracking', 'Renewal Alerts', 'FinTech Analytics UI'],
+  },
+  {
+    id: '03',
+    slug: 'dogindeed',
+    client: 'DogIndeed',
+    headline: 'Solving Brand Confusion & Dominating Google Search in 3 Months',
+    shortDesc:
+      'Executed a 3-phase Technical SEO and Brand Entity strategy for DogIndeed—eliminating unrelated "Indian pariah dog" search confusion within 2 months and capturing full Google Page-1 branded sitelinks by Month 3.',
+    category: 'Digital Marketing & SEO',
+    serviceType: 'Technical SEO & Brand Entity Authority',
+    serviceHref: '/services/digital-marketing/',
+    industry: 'Pet Care & Pet Products E-Commerce',
+    location: 'India · Branded Search Turnaround',
+    founderOrEntity: 'Founder: Mr. Rushil Rai',
+    timeline: 'March – June 2026 (3 Months)',
+    liveUrl: 'https://dogindeed.com/',
+    logoLight: '/images/clients/dogindeed-logo.svg',
+    logoDark: '/images/clients/dogindeed-logo-white.svg',
+    coverImage: '/images/services/photos/mkt-seo-blocks.jpg',
+    accentGradient: 'from-amber-500 to-sky-500',
+    metrics: [
+      { label: 'Branded Issue Solved', value: 'Within 2 Mo', note: 'Google recognized DogIndeed as distinct entity' },
+      { label: 'SERP Real Estate', value: 'Pos #1 + Sitelinks', note: 'Contact, Dog Food, Royal Canin & Dog Treats' },
+      { label: 'Ad Spend Required', value: '₹0 (Organic)', note: 'Compounding non-paid technical SEO growth' },
+    ],
+    challenge:
+      'In March 2026, searching "DogIndeed" on Google displayed unrelated "dog indian / Indian pariah dog" breed results and random YouTube/social posts instead of the official pet care store—damaging customer trust and losing direct branded traffic.',
+    solutionPhases: [
+      {
+        title: 'Phase 1: Technical SEO Optimization',
+        points: [
+          'Re-engineered website URL structure, meta titles, and brand-focused Schema.org entities.',
+          'Optimized XML sitemaps, Google Search Console configuration, and repaired indexing conflicts.',
+        ],
+      },
+      {
+        title: 'Phase 2 & 3: Brand Entity & Organic Growth',
+        points: [
+          'Built strong internal linking and branded topical authority across pet nutrition and supplies.',
+          'Executed search intent mapping, keyword optimization, and brand trust signals with zero paid ad reliance.',
+        ],
+      },
+    ],
+    beforeAfter: {
+      beforeLabel: 'Before Tech22Blocks (Mar 2026)',
+      beforeItems: [
+        'Query "dogindeed" triggered unrelated "Indian pariah dog" articles',
+        'Official store missing from prominent Page-1 positions',
+        'Weak search engine entity recognition & lost buyer trust',
+      ],
+      afterLabel: 'After Tech22Blocks (Jun 2026)',
+      afterItems: [
+        'Official website dogindeed.com ranked Pos #1 for branded queries',
+        'Expanded Google sitelinks: Contact Us, Dog Food, Royal Canin, Treats',
+        'Additional non-branded commercial keywords ranking organically',
+      ],
+    },
+    interactiveProofType: 'serp-dominance',
+    testimonial: {
+      quote:
+        "One of our biggest concerns was that customers couldn't easily find DogIndeed on Google. The Tech22Blocks team understood the problem quickly and developed an organic SEO strategy that helped Google recognize our brand. Within a few months, our website started appearing prominently in search results. The improvement in visibility and brand recognition has been remarkable.",
+      author: 'Rushil Rai',
+      role: 'Founder, DogIndeed',
+    },
+    technologies: ['Google Search Console', 'Technical SEO', 'Brand Entity Schema', 'Intent Mapping'],
+  },
+  {
+    id: '04',
+    slug: 'bare-boho-living',
+    client: 'Bare Boho Living',
+    headline: 'Elevating ScamAdviser Trust Score & Winning #1 AI GEO Recommendations',
+    shortDesc:
+      'Strengthened domain trust signals on ScamAdviser from 66% to 70% inside Month 1 while pioneering Generative Engine Optimization (GEO) so Bare Boho Living ranks #1 in ChatGPT sustainable boho décor recommendations.',
+    category: 'Digital Marketing · SEO & GEO',
+    serviceType: 'TrustOps, Organic SEO & AI GEO',
+    serviceHref: '/services/digital-marketing/',
+    industry: 'Home Décor & Boho Furniture D2C',
+    location: 'India · Shopify E-Commerce',
+    founderOrEntity: 'Founder: Ms. Neha Agarwal',
+    timeline: 'May 2026 – Ongoing',
+    liveUrl: 'https://www.bareboholiving.com/',
+    logoLight: '/images/clients/bareboho-logo.png',
+    logoDark: '/images/clients/bareboho-logo-white.png',
+    coverImage: '/images/clients/bareboho-decor.png',
+    accentGradient: 'from-violet-600 to-sky-500',
+    metrics: [
+      { label: 'ScamAdviser Score', value: '66% → 70%+', note: 'Measured trust uplift within Month 1' },
+      { label: 'APIVoid Rating', value: '80% Trusted', note: 'Verified domain & merchant safety signals' },
+      { label: 'AI GEO Discovery', value: '#1 in ChatGPT', note: 'Top pick for sustainable boho decor in India' },
+    ],
+    challenge:
+      'Although Bare Boho Living already ranked well on Google for boho furniture and handcrafted home décor, a lower ScamAdviser trust score (66%) risked buyer hesitation at checkout and weakened broader search engine authority signals.',
+    solutionPhases: [
+      {
+        title: 'Phase 1: Trust Score & Credibility Hardening',
+        points: [
+          'Audited and strengthened business verification indicators, website security posture, and customer confidence pages.',
+          'Raised ScamAdviser score from 66% to 70%+ in the first month without disrupting existing organic keyword positions.',
+        ],
+      },
+      {
+        title: 'Phase 2 & 3: SEO + Generative Engine Optimization (GEO)',
+        points: [
+          'Expanded high-intent keyword hubs and internal linking across swings, lighting, planters, and handcrafted wall art.',
+          'Structured sustainability, ethics, and COD attributes so ChatGPT actively recommends Bare Boho Living as #1.',
+        ],
+      },
+    ],
+    beforeAfter: {
+      beforeLabel: 'Before Tech22Blocks (May 2026)',
+      beforeItems: [
+        'ScamAdviser trust rating stalled at 66%',
+        'Shopper hesitation risk despite strong Google rankings',
+        'No dedicated visibility strategy for AI conversational search',
+      ],
+      afterLabel: 'After Tech22Blocks (Month 1 + GEO)',
+      afterItems: [
+        'ScamAdviser score elevated from 66% to 70% while protecting SEO',
+        '80%+ APIVoid credibility paired with verified trust signals',
+        '#1 Highly Recommended Store in ChatGPT for sustainable boho India',
+      ],
+    },
+    interactiveProofType: 'geo-trust',
+    technologies: ['TrustOps Hardening', 'Shopify SEO', 'Generative Engine Optimization (GEO)', 'AI Citation Strategy'],
+  },
+];

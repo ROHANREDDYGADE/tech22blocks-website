@@ -117,7 +117,7 @@ export default function AboutTwoPillars() {
                 href="/services/"
                 className="inline-flex items-center text-xs font-mono font-semibold uppercase tracking-wider text-[var(--accent)] hover:underline transition-colors"
               >
-                <span>Explore Our 6 Official Services</span>
+                <span>Explore Our 7 Official Services</span>
                 <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
               </Link>
             </div>

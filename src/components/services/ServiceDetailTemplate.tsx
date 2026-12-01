@@ -47,7 +47,12 @@ function splitHeading(heading: string): { first: string; second: string } {
 }
 
 export default function ServiceDetailTemplate({ data }: ServiceDetailTemplateProps) {
-  const slug = data.slug as 'uiux-design' | 'custom-software' | 'it-consulting' | 'web3';
+  const slug = data.slug as
+    | 'uiux-design'
+    | 'custom-software'
+    | 'it-consulting'
+    | 'web3'
+    | 'digital-marketing';
   const meta: ServiceInteractiveMeta =
     SERVICE_INTERACTIVE_META[slug] || SERVICE_INTERACTIVE_META['custom-software'];
 
@@ -56,6 +61,7 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
   const [activeFlowIndex, setActiveFlowIndex] = useState<number>(
     Math.min(2, Math.max(0, data.capabilities.length - 1))
   );
+  const [isFlowPaused, setIsFlowPaused] = useState<boolean>(false);
   const [activeStackCard, setActiveStackCard] = useState<number>(0);
   const [activeTechCat, setActiveTechCat] = useState<number>(0);
   const [activeProcessStep, setActiveProcessStep] = useState<number>(0);
@@ -149,10 +155,20 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
     }
   };
 
+  // Auto-advance End-to-End Capabilities Cover Flow every 1.8s (pauses on hover/drag)
+  useEffect(() => {
+    if (isFlowPaused || data.capabilities.length === 0) return;
+    const timer = window.setInterval(() => {
+      setActiveFlowIndex((prev) => (prev + 1) % data.capabilities.length);
+    }, 1800);
+    return () => window.clearInterval(timer);
+  }, [isFlowPaused, data.capabilities.length]);
+
   // Cover Flow Drag & Keyboard Controls
   const goFlow = useCallback(
     (idx: number) => {
-      setActiveFlowIndex(Math.max(0, Math.min(data.capabilities.length - 1, idx)));
+      const len = Math.max(1, data.capabilities.length);
+      setActiveFlowIndex(((idx % len) + len) % len);
     },
     [data.capabilities.length]
   );
@@ -434,126 +450,143 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
 
           {/* 3D Perspective Cover Flow (.ms-flow) */}
           <div
-            ref={flowContainerRef}
-            className="ms-flow focus:outline-none"
-            tabIndex={0}
-            onKeyDown={handleKeyDown}
-            onPointerDown={handlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={handlePointerUp}
-            onPointerCancel={handlePointerUp}
-            onPointerLeave={handlePointerUp}
+            onMouseEnter={() => setIsFlowPaused(true)}
+            onMouseLeave={() => setIsFlowPaused(false)}
+            onFocusCapture={() => setIsFlowPaused(true)}
+            onBlurCapture={() => setIsFlowPaused(false)}
           >
-            <ul className="ms-flow-track">
-              {data.capabilities.map((cap, idx) => {
-                const off = idx - activeFlowIndex;
-                const abs = Math.abs(off);
-                const isFar = abs > 3;
-                const imgSrc =
-                  meta.capabilityImages[idx % meta.capabilityImages.length] ||
-                  meta.spotlightImage;
+            <div
+              ref={flowContainerRef}
+              className="ms-flow focus:outline-none"
+              tabIndex={0}
+              onKeyDown={handleKeyDown}
+              onPointerDown={(e) => {
+                setIsFlowPaused(true);
+                handlePointerDown(e);
+              }}
+              onPointerMove={handlePointerMove}
+              onPointerUp={() => {
+                handlePointerUp();
+                setIsFlowPaused(false);
+              }}
+              onPointerCancel={() => {
+                handlePointerUp();
+                setIsFlowPaused(false);
+              }}
+              onPointerLeave={() => {
+                handlePointerUp();
+                setIsFlowPaused(false);
+              }}
+            >
+              <ul className="ms-flow-track">
+                {data.capabilities.map((cap, idx) => {
+                  const off = idx - activeFlowIndex;
+                  const abs = Math.abs(off);
+                  const isFar = abs > 3;
+                  const imgSrc =
+                    meta.capabilityImages[idx % meta.capabilityImages.length] ||
+                    meta.spotlightImage;
 
-                return (
-                  <li
-                    key={cap.title}
-                    onClick={() => {
-                      if (!dragMoved.current && idx !== activeFlowIndex) {
-                        goFlow(idx);
+                  return (
+                    <li
+                      key={cap.title}
+                      onClick={() => {
+                        if (!dragMoved.current && idx !== activeFlowIndex) {
+                          goFlow(idx);
+                        }
+                      }}
+                      className={`ms-flow-card ${isFar ? 'far' : ''}`}
+                      aria-hidden={off !== 0}
+                      style={
+                        {
+                          '--off': off,
+                          '--abs': abs,
+                          transform: `translateX(calc(${off} * 58%)) translateZ(calc(${abs} * -170px)) rotateY(calc(${off} * -38deg))`,
+                          opacity: isFar ? 0 : Math.max(0, 1 - abs * 0.22),
+                          zIndex: Math.max(1, 20 - abs),
+                          filter: `brightness(${Math.max(0.45, 1 - abs * 0.14)})`,
+                        } as React.CSSProperties
                       }
-                    }}
-                    className={`ms-flow-card ${isFar ? 'far' : ''}`}
-                    aria-hidden={off !== 0}
-                    style={
-                      {
-                        '--off': off,
-                        '--abs': abs,
-                        transform: `translateX(calc(${off} * 58%)) translateZ(calc(${abs} * -170px)) rotateY(calc(${off} * -38deg))`,
-                        opacity: isFar ? 0 : Math.max(0, 1 - abs * 0.22),
-                        zIndex: Math.max(1, 20 - abs),
-                        filter: `brightness(${Math.max(0.45, 1 - abs * 0.14)})`,
-                      } as React.CSSProperties
-                    }
-                  >
-                    <Image
-                      src={getAssetUrl(imgSrc)}
-                      alt={cap.title}
-                      fill
-                      sizes="(max-width: 640px) 250px, 420px"
-                      className="object-cover"
-                      priority={idx === 2}
-                    />
-                    <b>
-                      <span className="block text-[11px] font-mono uppercase tracking-widest text-sky-300 mb-0.5">
-                        Phase {String(idx + 1).padStart(2, '0')}
-                      </span>
-                      {cap.title}
-                    </b>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-
-          {/* Synchronized Prev/Next Footer & Deliverable Pills */}
-          <div className="max-w-2xl mx-auto mt-8 flex flex-col items-center">
-            <div className="flex items-center justify-between w-full gap-4">
-              <button
-                type="button"
-                onClick={() => goFlow(activeFlowIndex - 1)}
-                disabled={activeFlowIndex === 0}
-                className="w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-[var(--border)] bg-[var(--canvas)] hover:bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--text-primary)] disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-sm flex-shrink-0 cursor-pointer"
-                aria-label="Previous capability"
-              >
-                <ChevronLeft className="w-5 h-5" />
-              </button>
-
-              <div className="text-center px-2 sm:px-4 flex-1">
-                <h3 className="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] font-display">
-                  {data.capabilities[activeFlowIndex]?.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-2 leading-relaxed">
-                  {data.capabilities[activeFlowIndex]?.description}
-                </p>
-
-                {/* Deliverable Chips */}
-                <div className="mt-4 flex flex-wrap justify-center gap-2">
-                  {data.capabilities[activeFlowIndex]?.deliverables.map((deliv, dIdx) => (
-                    <span
-                      key={dIdx}
-                      className="text-[11px] font-mono font-semibold px-3 py-1 rounded-full bg-[var(--canvas)] border border-[var(--border)] text-[var(--accent)]"
                     >
-                      {deliv}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => goFlow(activeFlowIndex + 1)}
-                disabled={activeFlowIndex === data.capabilities.length - 1}
-                className="w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-[var(--border)] bg-[var(--canvas)] hover:bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--text-primary)] disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-sm flex-shrink-0 cursor-pointer"
-                aria-label="Next capability"
-              >
-                <ChevronRight className="w-5 h-5" />
-              </button>
+                      <Image
+                        src={getAssetUrl(imgSrc)}
+                        alt={cap.title}
+                        fill
+                        sizes="(max-width: 640px) 250px, 420px"
+                        className="object-cover"
+                        priority={idx === 2}
+                      />
+                      <b>
+                        <span className="block text-[11px] font-mono uppercase tracking-widest text-sky-300 mb-0.5">
+                          Phase {String(idx + 1).padStart(2, '0')}
+                        </span>
+                        {cap.title}
+                      </b>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
 
-            {/* Navigation Dots */}
-            <div className="flex items-center justify-center gap-2 mt-6">
-              {data.capabilities.map((_, dotIdx) => (
+            {/* Synchronized Prev/Next Footer & Deliverable Pills */}
+            <div className="max-w-2xl mx-auto mt-8 flex flex-col items-center">
+              <div className="flex items-center justify-between w-full gap-4">
                 <button
-                  key={dotIdx}
                   type="button"
-                  onClick={() => goFlow(dotIdx)}
-                  className={`h-2 rounded-full transition-all cursor-pointer ${
-                    dotIdx === activeFlowIndex
-                      ? 'w-6 bg-[var(--accent)]'
-                      : 'w-2 bg-[var(--border)] hover:bg-[var(--text-muted)]'
-                  }`}
-                  aria-label={`Jump to capability ${dotIdx + 1}`}
-                />
-              ))}
+                  onClick={() => goFlow(activeFlowIndex - 1)}
+                  className="w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-[var(--border)] bg-[var(--canvas)] hover:bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--text-primary)] transition-all shadow-sm flex-shrink-0 cursor-pointer"
+                  aria-label="Previous capability"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+
+                <div className="text-center px-2 sm:px-4 flex-1">
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] font-display">
+                    {data.capabilities[activeFlowIndex]?.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-2 leading-relaxed">
+                    {data.capabilities[activeFlowIndex]?.description}
+                  </p>
+
+                  {/* Deliverable Chips */}
+                  <div className="mt-4 flex flex-wrap justify-center gap-2">
+                    {data.capabilities[activeFlowIndex]?.deliverables.map((deliv, dIdx) => (
+                      <span
+                        key={dIdx}
+                        className="text-[11px] font-mono font-semibold px-3 py-1 rounded-full bg-[var(--canvas)] border border-[var(--border)] text-[var(--accent)]"
+                      >
+                        {deliv}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => goFlow(activeFlowIndex + 1)}
+                  className="w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-[var(--border)] bg-[var(--canvas)] hover:bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--text-primary)] transition-all shadow-sm flex-shrink-0 cursor-pointer"
+                  aria-label="Next capability"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
+              </div>
+
+              {/* Navigation Dots */}
+              <div className="flex items-center justify-center gap-2 mt-6">
+                {data.capabilities.map((_, dotIdx) => (
+                  <button
+                    key={dotIdx}
+                    type="button"
+                    onClick={() => goFlow(dotIdx)}
+                    className={`h-2 rounded-full transition-all cursor-pointer ${
+                      dotIdx === activeFlowIndex
+                        ? 'w-6 bg-[var(--accent)]'
+                        : 'w-2 bg-[var(--border)] hover:bg-[var(--text-muted)]'
+                    }`}
+                    aria-label={`Jump to capability ${dotIdx + 1}`}
+                  />
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -726,58 +759,59 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
       </section>
 
       {/* ========================================================================= */}
-      {/* 6. ARCHITECTURAL BASELINE & PRINCIPLES (HOME CORNER GLOW + NUMBERED ROI)  */}
-      {/* (Explicitly NO "Our Works" section on non-Web/Mobile services!)           */}
+      {/* 6. ARCHITECTURAL BASELINE & PRINCIPLES (HIDDEN FOR UI/UX & DIGITAL MKTG)  */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 lg:py-24 border-b border-[var(--border)] bg-[var(--canvas)] overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-            <div className="mb-2.5">
-              <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
-                Engineering Baseline
-              </span>
-            </div>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[var(--text-primary)] tracking-tight font-display mb-3">
-              <StaggeredText text={featHead.first} />{' '}
-              {featHead.second && <StaggeredText text={featHead.second} isShimmer />}
-            </h2>
-            <p className="text-xs sm:text-sm lg:text-base text-[var(--text-muted)] leading-relaxed">
-              {data.featuresSubtitle}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-            {data.features.map((feat, idx) => (
-              <div
-                key={feat.title}
-                className="group relative p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 overflow-hidden"
-              >
-                {/* Home Page Quadrant Ambient Glow */}
-                <div
-                  aria-hidden="true"
-                  className="absolute -top-8 -right-8 w-28 h-28 rounded-bl-full bg-gradient-to-bl from-[var(--accent)]/20 via-sky-500/10 to-transparent transition-transform duration-500 group-hover:scale-125 pointer-events-none"
-                />
-
-                <div className="flex items-center justify-between mb-3 relative z-10">
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[var(--accent)]/10 text-[var(--accent)] border border-[var(--accent)]/20">
-                    {feat.category}
-                  </span>
-                  <span className="text-sm font-mono font-extrabold text-[var(--accent)]/70 group-hover:text-[var(--accent)] transition-colors">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                </div>
-
-                <h3 className="text-base font-bold text-[var(--text-primary)] font-display tracking-tight mb-2 relative z-10 group-hover:text-[var(--accent)] transition-colors">
-                  {feat.title}
-                </h3>
-                <p className="text-xs text-[var(--text-muted)] leading-relaxed relative z-10">
-                  {feat.description}
-                </p>
+      {slug !== 'uiux-design' && slug !== 'digital-marketing' && (
+        <section className="py-14 sm:py-20 lg:py-24 border-b border-[var(--border)] bg-[var(--canvas)] overflow-hidden">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+              <div className="mb-2.5">
+                <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
+                  Engineering Baseline
+                </span>
               </div>
-            ))}
+              <h2 className="text-2xl sm:text-4xl font-extrabold text-[var(--text-primary)] tracking-tight font-display mb-3">
+                <StaggeredText text={featHead.first} />{' '}
+                {featHead.second && <StaggeredText text={featHead.second} isShimmer />}
+              </h2>
+              <p className="text-xs sm:text-sm lg:text-base text-[var(--text-muted)] leading-relaxed">
+                {data.featuresSubtitle}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+              {data.features.map((feat, idx) => (
+                <div
+                  key={feat.title}
+                  className="group relative p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 overflow-hidden"
+                >
+                  {/* Home Page Quadrant Ambient Glow */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute -top-8 -right-8 w-28 h-28 rounded-bl-full bg-gradient-to-bl from-[var(--accent)]/20 via-sky-500/10 to-transparent transition-transform duration-500 group-hover:scale-125 pointer-events-none"
+                  />
+
+                  <div className="flex items-center justify-between mb-3 relative z-10">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[var(--accent)]/10 text-[var(--accent)] border border-[var(--accent)]/20">
+                      {feat.category}
+                    </span>
+                    <span className="text-sm font-mono font-extrabold text-[var(--accent)]/70 group-hover:text-[var(--accent)] transition-colors">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                  </div>
+
+                  <h3 className="text-base font-bold text-[var(--text-primary)] font-display tracking-tight mb-2 relative z-10 group-hover:text-[var(--accent)] transition-colors">
+                    {feat.title}
+                  </h3>
+                  <p className="text-xs text-[var(--text-muted)] leading-relaxed relative z-10">
+                    {feat.description}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* ========================================================================= */}
       {/* 7. INTERACTIVE TECHNOLOGIES & TOOLING TABS (WEB & HOME PATTERN)           */}
@@ -855,24 +889,24 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
       </section>
 
       {/* ========================================================================= */}
-      {/* 8. STICKY SCROLL-STORY METHODOLOGY (.ms-jr FROM MOBILE & HOME PAGES)      */}
+      {/* 8. STICKY SCROLL-STORY METHODOLOGY (.ms-jr-themed NORMAL ADAPTIVE THEME)  */}
       {/* ========================================================================= */}
       <section
         id="process"
-        className="py-16 sm:py-24 ms-jr-sec text-white border-b border-slate-800 relative"
+        className="py-16 sm:py-24 ms-jr-sec ms-jr-themed border-b border-[var(--border)] relative"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
             <div className="mb-2.5">
-              <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-sky-400 font-mono">
-                Sprint Execution
+              <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
+                Engineering Process
               </span>
             </div>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight font-display mb-3">
-              {procHead.first}{' '}
-              {procHead.second && <span className="text-sky-400">{procHead.second}</span>}
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-[var(--text-primary)] tracking-tight font-display mb-3">
+              <StaggeredText text={procHead.first} />{' '}
+              {procHead.second && <StaggeredText text={procHead.second} isShimmer />}
             </h2>
-            <p className="text-xs sm:text-sm lg:text-base text-slate-300 leading-relaxed bg-white/5 border border-white/10 rounded-2xl p-4">
+            <p className="text-xs sm:text-sm lg:text-base text-[var(--text-muted)] leading-relaxed">
               {data.processSubtitle}
             </p>
           </div>
@@ -942,7 +976,7 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
                     <span className="ms-jr-num font-mono">{step.step}</span>
                     <h3>{step.title}</h3>
                     <p>{step.description}</p>
-                    <div className="mt-3 inline-flex items-center gap-1.5 text-xs font-mono text-sky-400">
+                    <div className="mt-3 inline-flex items-center gap-1.5 text-xs font-mono text-[var(--accent)] font-semibold">
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>Outcome: {step.keyOutcome}</span>
                     </div>
@@ -1183,7 +1217,7 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
               href="/services/"
               className="text-xs sm:text-sm font-semibold text-[var(--accent)] hover:underline inline-flex items-center gap-1"
             >
-              <span>View All 6 Services</span>
+              <span>View All {COMPANY.services.length} Services</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>

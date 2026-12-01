@@ -60,7 +60,7 @@ export default function AboutHeroWall() {
             href="/services/"
             className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-xl bg-[var(--surface)] hover:bg-[var(--surface-elevated)] border border-[var(--border)] text-[var(--text-primary)] text-sm font-semibold transition-all duration-200"
           >
-            <span>Explore Our 6 Services</span>
+            <span>Explore Our 7 Services</span>
           </Link>
         </div>
       </div>

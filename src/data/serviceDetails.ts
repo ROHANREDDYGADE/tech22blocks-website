@@ -206,25 +206,24 @@ export const DETAILED_SERVICES: Record<string, ServiceDetailData> = {
         deliverables: ['Crashlytics Monitoring', 'Bi-Weekly Patch Cycles', 'Performance Profiling'],
       },
     ],
-    // DUMMY 2 WORKS (User instruction: implement dummy for 2 works apps)
     builtWorksHeading: 'Mobile Apps We Have Built',
-    builtWorksSubtitle: 'Representative mobile products engineered with production-hardened reliability and fluid user interfaces.',
+    builtWorksSubtitle: 'Live proprietary and client mobile products engineered with production-hardened reliability and fluid user interfaces.',
     builtWorks: [
       {
         title: 'VoiSage AI Mobile Companion',
-        category: 'Enterprise Voice & Communications',
-        description: 'An autonomous call telemetry and voice management mobile application for iOS and Android. Enables enterprise managers to monitor live AI voice agent calls, view real-time sentiment analysis, and trigger instant transfer overrides.',
-        metrics: ['Sub-80ms Audio Telemetry', '60 FPS Waveform Rendering', '100% Offline Call History'],
-        techStack: ['React Native', 'TypeScript', 'WebSockets', 'WebRTC', 'Zustand'],
-        mockupBadge: 'VoiSage Mobile iOS/Android',
+        category: 'Voice AI · Mobile Product',
+        description: 'Proprietary autonomous voice screener handling unknown incoming calls with real-time intent classification and instant executive summaries.',
+        metrics: ['Sub-600ms Voice Latency', 'Real-Time Intent AI', 'voisage.in Live'],
+        techStack: ['WebRTC', 'SIP Audio', 'Streaming STT', 'Neural TTS'],
+        mockupBadge: 'VoiSage AI Companion',
       },
       {
-        title: 'FleetPulse Field Logistics',
-        category: 'Logistics & Dispatch Telemetry',
-        description: 'A mission-critical field operations app designed for cross-country logistics drivers. Features offline-first bill of lading scanning, real-time geofenced delivery check-ins, automated route optimization, and encrypted biometric authentication.',
-        metrics: ['Zero Data Loss in Low Signal', 'Battery-Optimized GPS', '4.9 Star Driver Rating'],
-        techStack: ['Flutter', 'Dart', 'Firebase', 'Mapbox SDK', 'SQLite'],
-        mockupBadge: 'FleetPulse Logistics App',
+        title: 'Saveiy Subscription & UPI AutoPay App',
+        category: 'Consumer FinTech · Android',
+        description: 'Live Google Play application helping users across India discover recurring subscriptions, track UPI AutoPay mandates, and receive renewal alerts before trials bill.',
+        metrics: ['Google Play Live', 'UPI AutoPay Radar', 'DPDP 2023 Compliant'],
+        techStack: ['Android (Kotlin)', 'UPI Mandate Sync', 'Renewal Alerts', 'FinTech UI'],
+        mockupBadge: 'Saveiy App (com.saveiy)',
       },
     ],
     solutionsHeading: 'Mobile Applications We Build Across Domains',
@@ -555,25 +554,24 @@ export const DETAILED_SERVICES: Record<string, ServiceDetailData> = {
         deliverables: ['Uptime Telemetry Alerts', 'Security Patch Retainers', 'Core Web Vitals Guardrails'],
       },
     ],
-    // DUMMY 2 WORKS (User instruction: implement dummy for 2 works web apps)
     builtWorksHeading: 'Web Platforms We Have Built',
-    builtWorksSubtitle: 'Representative web engineering projects delivering sub-second speed, search visibility, and seamless conversions.',
+    builtWorksSubtitle: 'Live client websites and D2C storefronts delivering patient trust, search visibility, and seamless conversions.',
     builtWorks: [
       {
-        title: 'NexusFlow Enterprise Client Portal',
-        category: 'Enterprise SaaS & B2B Portal',
-        description: 'A mission-critical B2B customer self-service portal engineered for an industrial distributor. Replaced manual email ticketing with real-time order tracking, automated invoicing, bulk catalog search, and multi-tier user role permissions.',
-        metrics: ['Sub-second LCP (0.6s)', '99.99% Production Uptime', '65% Reduction in Support Tickets'],
-        techStack: ['Next.js 14 App Router', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Stripe Billing'],
-        mockupBadge: 'NexusFlow B2B Portal',
+        title: 'Aparna Nursing Home',
+        category: 'Healthcare Web Platform',
+        description: "Patient-first women's hospital and fertility care platform structured for IVF/IUI discovery, specialist OP timings, and friction-free appointment booking.",
+        metrics: ['4 Clinical Verticals', '24/7 Emergency Ready', 'Local Healthcare SEO'],
+        techStack: ['WordPress CMS', 'Responsive UI', 'Local SEO', 'Booking UX'],
+        mockupBadge: 'aparnanursinghome.in',
       },
       {
-        title: 'ApexAnalytics SaaS Dashboard',
-        category: 'Business Intelligence & Data Platform',
-        description: 'A real-time financial telemetry dashboard processing millions of daily transactions. Features custom vector chart rendering, automated PDF reporting, multi-currency conversion, and team workspace collaboration.',
-        metrics: ['Instant Client-Side Filtering', '100k+ Data Points at 60 FPS', '100% Core Web Vitals'],
-        techStack: ['Next.js SSR', 'React', 'TypeScript', 'Edge Functions', 'Tailwind CSS', 'Chart.js'],
-        mockupBadge: 'ApexAnalytics Web App',
+        title: 'Bare Boho Living',
+        category: 'D2C E-Commerce & TrustOps',
+        description: 'D2C home décor & furniture storefront optimized for ScamAdviser trust verification, category search, and #1 ChatGPT GEO recommendations.',
+        metrics: ['66% → 70%+ Trust', '#1 ChatGPT GEO Pick', '80% APIVoid Clean'],
+        techStack: ['Shopify D2C', 'TrustOps', 'Organic SEO', 'GEO'],
+        mockupBadge: 'bareboholiving.com',
       },
     ],
     solutionsHeading: 'Web Solutions We Build Across Industries',
@@ -2087,6 +2085,372 @@ export const DETAILED_SERVICES: Record<string, ServiceDetailData> = {
       {
         question: 'What ongoing maintenance and monitoring do you provide after launch?',
         answer: 'We offer continuous node telemetry retainers that monitor RPC node latency, track pending mempool activity, alert on unusual transaction spikes, and maintain subgraphs on The Graph to ensure your decentralized frontend operates with 99.98% uptime.',
+      },
+    ],
+  },
+
+  // =========================================================================
+  // 7. DIGITAL MARKETING & SEO / GEO
+  // =========================================================================
+  'digital-marketing': {
+    slug: 'digital-marketing',
+    hero: {
+      categoryBadge: 'Growth Engineering, SEO & GEO',
+      title: 'Digital Marketing, Technical SEO & GEO',
+      subtitle: 'Branded Search Dominance, Trust Signal Hardening & AI Discovery',
+      description:
+        'Great software and products deserve effortless discovery. We combine deep technical SEO, structured brand-entity engineering, trust-score optimization, and Generative Engine Optimization (GEO) so both search engines and AI assistants recognize, verify, and recommend your brand.',
+      stats: [
+        { label: 'Branded Search Control', value: '2 – 3 Mo' },
+        { label: 'Domain Trust Lift', value: 'ScamAdviser+' },
+        { label: 'AI Discovery Channel', value: 'Top GEO Pick' },
+        { label: 'Analytics Ownership', value: '100% First-Party' },
+      ],
+    },
+    platformsHeading: 'Full-Funnel Search & Growth Disciplines',
+    platformsSubtitle:
+      'Engineered growth combining clean code-level SEO foundations with modern AI answer-engine visibility.',
+    platforms: [
+      {
+        title: 'Technical SEO & Indexing',
+        subtitle: 'Crawlability, Schema & Core Vitals',
+        description:
+          'We eliminate crawl waste, repair indexing conflicts, harden canonical rules, and author strict JSON-LD Organization, Product, and LocalBusiness schemas so Google indexes your pages cleanly.',
+        badge: 'Search Foundation',
+        features: ['Brand-Focused JSON-LD', 'XML Sitemap Architecture', 'Search Console Diagnostics', 'Core Web Vitals Tuning'],
+      },
+      {
+        title: 'Branded Search & Entity Building',
+        subtitle: 'Resolve Brand Confusion & Earn Sitelinks',
+        description:
+          'Stop losing customers to unrelated keywords or competitor aggregators when they search your brand name. We align on-page semantics, internal linking, and topical authority until official sitelinks own Page 1.',
+        badge: 'Brand Entity Control',
+        features: ['Branded Page Optimization', 'Google Sitelink Triggers', 'Internal Link Hubs', 'Brand SERP Protection'],
+      },
+      {
+        title: 'Generative Engine Optimization (GEO)',
+        subtitle: 'ChatGPT, Perplexity & AI Overview Citations',
+        description:
+          'As buyers ask conversational AI engines for product recommendations, we structure authoritative citations, product attributes, and third-party proofs so AI engines recommend your brand accurately.',
+        badge: 'Next-Gen AI Search',
+        features: ['Prompt Intent Mapping', 'LLM Citation Readiness', 'Structured Product Proofs', 'AI Recommendation Audits'],
+      },
+      {
+        title: 'Trust Signal & Reputation Ops',
+        subtitle: 'ScamAdviser, WHOIS & Conversion Confidence',
+        description:
+          'Strong rankings fail if shoppers hesitate at checkout due to low external trust scores. We audit business verification markers, TLS/security signals, and transparency pages to elevate confidence.',
+        badge: 'Trust Score Lift',
+        features: ['ScamAdviser Score Uplift', 'Verified Merchant Policies', 'APIVoid & Domain Reputation', 'Review Schema Signals'],
+      },
+      {
+        title: 'High-Intent Keyword & Content Strategy',
+        subtitle: 'Commercial Search Intent & Topical Authority',
+        description:
+          'We research buyer-stage queries across informational and transactional funnels, crafting clear landing pages and category hubs that rank organically without endless ad burn.',
+        badge: 'Compounding Organic',
+        features: ['Search Intent Mapping', 'Category & PDP SEO', 'Zero-Fluff Editorial Hubs', 'Long-Tail Query Capture'],
+      },
+      {
+        title: 'Performance Analytics & CRO',
+        subtitle: 'Attribution, Heatmaps & Funnel Conversion',
+        description:
+          'Vanity impressions never pay the bills. We wire GA4, Tag Manager, and conversion funnels directly to leads, appointment bookings, app installs, and e-commerce checkouts.',
+        badge: 'Measured Revenue',
+        features: ['GA4 Event Instrumentation', 'Landing Page CRO Tests', 'Play Store ASO Alignment', 'Monthly Executive Dashboards'],
+      },
+    ],
+    capabilitiesHeading: 'End-to-End Growth Capabilities',
+    capabilitiesSubtitle:
+      'Every technical, semantic, and off-page lever required to turn search and AI discovery into predictable revenue.',
+    capabilities: [
+      {
+        title: 'Technical Site & Crawlability Audits',
+        description:
+          'Deep inspection of HTTP headers, robots policies, duplicate URLs, orphaned routes, and mobile rendering bottlenecks holding back organic visibility.',
+        deliverables: ['Full Screaming & GSC Crawl Diagnostic', 'Prioritized Engineering Remediation Sheet'],
+      },
+      {
+        title: 'Brand Identity & Sitelink Architecture',
+        description:
+          'Disambiguate brand queries from generic dictionary words by structuring homepage metadata, navigation hierarchy, and verified social entity graphs.',
+        deliverables: ['Brand Knowledge Graph Mapping', 'SERP Sitelink & Entity Stabilization'],
+      },
+      {
+        title: 'Generative Engine Optimization (GEO)',
+        description:
+          'Position D2C and B2B brands inside conversational AI responses with structured comparisons, ethical/sustainability facts, and authoritative brand mentions.',
+        deliverables: ['AI Recommendation Prompt Matrix', 'Quarterly LLM Citation Benchmarks'],
+      },
+      {
+        title: 'Trust Signal & Security Reputation Hardening',
+        description:
+          'Resolve low trust ratings on ScamAdviser, APIVoid, and browser reputation feeds by aligning legal policies, contact verification, and SSL provenance.',
+        deliverables: ['Trust Score Factor Checklist', 'Pre & Post Verification Score Tracking'],
+      },
+      {
+        title: 'Structured Data & Schema.org Engineering',
+        description:
+          'Code-verified JSON-LD blocks for Organization, LocalBusiness, MedicalClinic, Product, FAQPage, and Review snippets to maximize rich SERP real estate.',
+        deliverables: ['Custom Validated JSON-LD Scripts', 'Rich Results Validation Sign-Off'],
+      },
+      {
+        title: 'Multi-Channel Acquisition & Retargeting',
+        description:
+          'Surgical search and social performance campaigns built on clean conversion pixels and landing pages engineered for sub-second speed.',
+        deliverables: ['High-Intent Google & Meta Funnels', 'Cost-Per-Acquisition Telemetry'],
+      },
+      {
+        title: 'App Store (ASO) & Healthcare Local SEO',
+        description:
+          'Optimize Google Business Profiles, regional clinic search keywords, and Play Store listings so high-intent local and mobile users find you first.',
+        deliverables: ['Play Store & Maps Listing Tuning', 'Regional Intent Landing Flows'],
+      },
+      {
+        title: 'First-Party Reporting & Attribution',
+        description:
+          'Transparent monthly visibility covering branded vs non-branded clicks, keyword movements, GEO appearances, and real conversion ROI.',
+        deliverables: ['GA4 & Search Console Live Boards', 'Actionable Sprint Review Deck'],
+      },
+    ],
+    solutionsHeading: 'Growth Strategies Engineered for Real Industries',
+    solutionsSubtitle:
+      'Battle-tested playbooks proven on emerging Indian D2C brands, healthcare clinics, and consumer mobile startups.',
+    solutions: [
+      {
+        title: 'Branded Search Rescue for Startups',
+        description:
+          'When Google mistakes your brand name for unrelated common topics or older sites, we rebuild entity trust so customers locate your official platform immediately.',
+        industry: 'Emerging Consumer Brands & Pet Care',
+        features: ['Brand SERP Reclamation', 'Sitelink Appearance', 'Entity Schema Lock-In'],
+      },
+      {
+        title: 'D2C E-Commerce SEO, Trust & GEO',
+        description:
+          'Elevate Shopify and custom storefronts from low trust scores into trusted brands cited organically by both Google Shopping queries and ChatGPT answers.',
+        industry: 'Home Decor, Apparel & Lifestyle D2C',
+        features: ['ScamAdviser Trust Uplift', 'GEO Recommendation Capture', 'Collection & Product SEO'],
+      },
+      {
+        title: 'Healthcare & Clinic Local Discovery',
+        description:
+          'Put specialist hospitals and maternity clinics at the top of city and regional patient searches with verified medical schemas and friction-free booking.',
+        industry: 'Healthcare & Specialty Hospitals',
+        features: ['Local Pack Visibility', 'Medical Specialty Schema', 'Appointment Funnel CRO'],
+      },
+      {
+        title: 'Mobile App Launch & Play Store ASO',
+        description:
+          'Synchronize high-converting landing pages with Google Play store metadata and recurring acquisition funnels to accelerate organic installs.',
+        industry: 'FinTech & Utility Mobile Apps',
+        features: ['Play Store Keyword Tuning', 'Deep-Link Attribution', 'Waitlist Funnel Optimization'],
+      },
+      {
+        title: 'B2B Software & SaaS Authority Hubs',
+        description:
+          'Capture enterprise buyers researching technical alternatives and architecture solutions with authoritative comparison guides and interactive demos.',
+        industry: 'B2B SaaS & Enterprise Software',
+        features: ['Commercial Intent Hubs', 'Comparison Page SEO', 'Demo Conversion Flows'],
+      },
+      {
+        title: 'Reputation Recovery & Authority Audits',
+        description:
+          'Diagnose drops in domain trust scores, indexing anomalies, or broken post-migration traffic with disciplined remediation roadmaps.',
+        industry: 'Cross-Industry Digital Businesses',
+        features: ['Redirect & Canonical Fixes', 'Trust Signal Remediation', '90-Day Recovery Plan'],
+      },
+    ],
+    featuresHeading: 'Growth Architecture Guarantees',
+    featuresSubtitle:
+      'Honest, engineering-grounded marketing execution focused on compounding assets you control.',
+    features: [
+      {
+        title: 'Engineering-Led Technical Execution',
+        description: 'We edit actual site code, Next.js metadata, and Shopify themes directly rather than sending vague PDF suggestions.',
+        category: 'Code-Level SEO',
+      },
+      {
+        title: 'GEO & AI Search Readiness',
+        description: 'Strategies structured for how modern customers ask ChatGPT, Perplexity, and Google AI Overviews before buying.',
+        category: 'Future-Proof',
+      },
+      {
+        title: 'Trust & ScamAdviser Verification',
+        description: 'We strengthen measurable external credibility signals so shoppers convert without second-guessing authenticity.',
+        category: 'TrustOps',
+      },
+      {
+        title: 'Zero Black-Hat Link Schemes',
+        description: 'Strictly sustainable white-hat content, brand entity authority, and clean technical architecture safe from algorithm updates.',
+        category: 'Compliant',
+      },
+      {
+        title: 'Branded SERP Sitelink Ownership',
+        description: 'Restructure navigation and internal PageRank so multiple deep links of your official brand dominate page one.',
+        category: 'Brand Equity',
+      },
+      {
+        title: 'Conversion-First User Flows',
+        description: 'Every landing page and traffic source is instrumented to drive booked appointments, app installs, or orders.',
+        category: 'Revenue ROI',
+      },
+      {
+        title: 'Core Web Vitals Integration',
+        description: 'Sub-second LCP and zero layout shift directly reinforce Google ranking signals and paid ad Quality Scores.',
+        category: 'Speed Factor',
+      },
+      {
+        title: '100% Owned Analytics & Ad Accounts',
+        description: 'Your GA4 properties, Search Console, Tag Manager, and ad pixels always belong strictly to your company.',
+        category: 'Transparency',
+      },
+    ],
+    technologiesHeading: 'Search, GEO & Growth Telemetry Stack',
+    technologiesSubtitle:
+      'Industry-standard indexing, analytics, schema, and AI search verification tools wired cleanly into your business.',
+    technologies: [
+      {
+        category: 'Search & Indexing',
+        skills: ['Google Search Console', 'SEMrush', 'Ahrefs', 'Schema.org JSON-LD'],
+      },
+      {
+        category: 'AI Search & GEO',
+        skills: ['ChatGPT / GEO Testing', 'Perplexity Search', 'Cloudflare Edge SEO', 'Lighthouse Core Vitals'],
+      },
+      {
+        category: 'Analytics & Performance',
+        skills: ['Google Analytics 4', 'Google Tag Manager', 'Google Ads', 'Meta Business Suite'],
+      },
+      {
+        category: 'CMS & Storefronts',
+        skills: ['Shopify Growth SEO', 'WordPress Technical SEO', 'Yoast / RankMath SEO', 'HubSpot CRM'],
+      },
+    ],
+    processHeading: 'Our Growth Engineering Methodology',
+    processSubtitle:
+      'A disciplined, data-backed pipeline transforming invisible brands into trusted organic category leaders.',
+    process: [
+      {
+        step: '01',
+        title: 'Technical Crawl & Brand SERP Audit',
+        description:
+          'We benchmark how search engines and AI platforms currently see your domain — diagnosing indexing blockers, branded search confusion, and external trust scores.',
+        keyOutcome: 'Complete search & trust baseline report',
+      },
+      {
+        step: '02',
+        title: 'Site Architecture & Schema Engineering',
+        description:
+          'We implement clean URL hierarchies, canonical tags, XML sitemaps, brand-specific JSON-LD schemas, and Search Console indexing fixes directly in code.',
+        keyOutcome: 'Zero-error crawl & structured brand entity',
+      },
+      {
+        step: '03',
+        title: 'Trust Hardening & Brand Entity Building',
+        description:
+          'We elevate domain trust scores across ScamAdviser and security feeds while strengthening internal linking, branded pages, and commercial topical authority.',
+        keyOutcome: 'Measurable trust uplift & branded sitelinks',
+      },
+      {
+        step: '04',
+        title: 'GEO & AI Recommendation Positioning',
+        description:
+          'We optimize entity attributes, citations, and conversational proof points so AI assistants recommend your brand for high-intent category prompts.',
+        keyOutcome: 'Verified visibility in ChatGPT & AI search',
+      },
+      {
+        step: '05',
+        title: 'Continuous Ranking & Conversion Telemetry',
+        description:
+          'Monthly sprint reviews track branded clicks, non-branded keywords, conversion rates, and ongoing optimization to compound ROI safely.',
+        keyOutcome: 'Predictable, compounding organic pipeline',
+      },
+    ],
+    waysToWorkHeading: 'Flexible Growth Engagement Models',
+    waysToWorkSubtitle:
+      'Select the engagement structure aligned with your visibility gap, launch stage, or scaling targets.',
+    waysToWork: [
+      {
+        title: 'Branded Search & Trust Rescue',
+        subtitle: '90-Day High-Impact Sprint',
+        description:
+          'Built for businesses struggling with poor Google brand recognition, indexing errors, or low external domain trust scores hurting conversions.',
+        timeline: '8 – 12 Weeks Transformation',
+        deliverables: ['Technical SEO & Schema Overhaul', 'Google Search Console Indexing Repair', 'Trust Score & Credibility Hardening', 'Branded Sitelinks Optimization'],
+      },
+      {
+        title: 'Full-Stack SEO + GEO Growth Retainer',
+        subtitle: 'Compounding Organic & AI Search',
+        description:
+          'Continuous monthly execution across technical SEO, commercial content hubs, Generative Engine Optimization (GEO), and conversion tuning.',
+        timeline: 'Monthly Growth Pod',
+        deliverables: ['Technical + On-Page Sprints', 'AI / GEO Citation Positioning', 'Keyword & Intent Content Rollout', 'Monthly GA4 & Search Telemetry'],
+      },
+      {
+        title: 'Launch SEO & Conversion Audit',
+        subtitle: 'For New Websites & Mobile Apps',
+        description:
+          'Pre-launch technical foundation ensuring new Next.js, Shopify, WordPress, or mobile landing pages launch indexed, fast, and schema-verified.',
+        timeline: '2 – 3 Weeks Fixed Audit',
+        deliverables: ['Complete Pre-Launch Crawl QA', 'JSON-LD & Meta Template Setup', 'GA4 & Conversion Pixel Tracking', 'Play Store ASO Alignment'],
+      },
+    ],
+    whyChooseUs: [
+      {
+        title: 'Engineers Who Understand Code & Search',
+        description:
+          'Because we build production web apps ourselves, we implement canonicals, schemas, sitemaps, and Core Vitals fixes cleanly without agency bottlenecks.',
+        bullet: 'Zero Technical Drag',
+      },
+      {
+        title: 'Proven Brand Rescue Track Record',
+        description:
+          'Real results transforming overlooked brands like DogIndeed from unrelated search noise to full Page-1 branded sitelinks in under 3 months.',
+        bullet: 'Documented Client Proof',
+      },
+      {
+        title: 'Pioneers in AI GEO & TrustOps',
+        description:
+          'We optimize beyond legacy SEO into ScamAdviser trust scores and ChatGPT/AI search recommendations that drive real modern buyer confidence.',
+        bullet: 'GEO Ready Strategy',
+      },
+      {
+        title: '100% Ownership of Accounts & Data',
+        description:
+          'Every dashboard, tracking property, pixel, and content asset stays cleanly under your corporate Google and domain accounts forever.',
+        bullet: 'Full Data Custody',
+      },
+    ],
+    faqs: [
+      {
+        question: 'How is Tech22Blocks different from traditional digital marketing agencies?',
+        answer:
+          'Traditional marketing agencies outsource web work and rely purely on ad spend or generic blog spam. Tech22Blocks is an engineering-first technology company: we directly fix technical site architecture, JSON-LD schema markup, Core Web Vitals, domain trust factors, and AI search citations alongside strategic organic campaigns.',
+      },
+      {
+        question: 'What is Generative Engine Optimization (GEO) and why does it matter?',
+        answer:
+          'GEO optimizes your brand presence for AI-powered search and answer systems like ChatGPT, Perplexity, and Google AI Overviews. Instead of merely chasing 10 blue links, we structure your product attributes, trust proofs, and category authority so AI engines actively cite and recommend your company to buyers.',
+      },
+      {
+        question: 'How long does organic SEO take to fix branded search visibility?',
+        answer:
+          'While competitive non-branded keywords compound over 4–6 months, branded search rescue and technical indexing corrections typically show clear transformation within 60 to 90 days — as demonstrated in our 3-month DogIndeed transformation.',
+      },
+      {
+        question: 'Why do Trust Scores like ScamAdviser affect SEO and conversions?',
+        answer:
+          'Modern shoppers verify unknown online stores before paying, and search engines evaluate E-E-A-T and safety signals closely. Optimizing verification details, security headers, and domain credibility directly protects conversion rate and long-term organic momentum.',
+      },
+      {
+        question: 'Do you optimize Shopify e-commerce stores and healthcare websites as well?',
+        answer:
+          'Yes. We actively support Shopify D2C brands (like Bare Boho Living), local specialist hospitals (like Aparna Nursing Home), consumer mobile app launches (like Saveiy), and custom Next.js/React platforms.',
+      },
+      {
+        question: 'Do we keep ownership of Search Console, GA4, and SEO assets?',
+        answer:
+          '100%. All analytics properties, tag containers, content hubs, and technical schema code belong permanently to your organization.',
       },
     ],
   },

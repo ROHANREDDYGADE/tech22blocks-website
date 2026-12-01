@@ -7,7 +7,7 @@ export interface HotspotNode {
 }
 
 export interface ServiceInteractiveMeta {
-  slug: 'uiux-design' | 'custom-software' | 'it-consulting' | 'web3';
+  slug: 'uiux-design' | 'custom-software' | 'it-consulting' | 'web3' | 'digital-marketing';
   heroKickerTag: string;
   heroTitlePrimary: string;
   heroTitleAccent: string;
@@ -27,7 +27,7 @@ export interface ServiceInteractiveMeta {
 }
 
 export const SERVICE_INTERACTIVE_META: Record<
-  'uiux-design' | 'custom-software' | 'it-consulting' | 'web3',
+  'uiux-design' | 'custom-software' | 'it-consulting' | 'web3' | 'digital-marketing',
   ServiceInteractiveMeta
 > = {
   'uiux-design': {
@@ -80,14 +80,14 @@ export const checkoutCRO = {
 };`,
     ],
     capabilityImages: [
-      '/images/service_image_1.webp',
-      '/images/about_image_6.webp',
-      '/images/enterprise-platform-mockup.jpg',
-      '/images/service_image_3.webp',
+      '/images/services/photos/ux-team-collaboration.jpg',
+      '/images/services/photos/consulting-workshop.jpg',
+      '/images/services/photos/ux-sticky-planning.jpg',
+      '/images/services/photos/uiux-figma-studio.jpg',
+      '/images/services/photos/mobile-ux-wireframe.jpg',
+      '/images/services/photos/ux-brainstorm-board.jpg',
+      '/images/services/photos/consulting-strategy-bright.jpg',
       '/images/mobile-apps-showcase.jpg',
-      '/images/about_image_5.webp',
-      '/images/hero-corporate-engineering.jpg',
-      '/images/svss/proc-testing.webp',
     ],
     solutionImages: [
       '/images/enterprise-platform-mockup.jpg',
@@ -140,11 +140,11 @@ export const checkoutCRO = {
       },
     ],
     processImages: [
-      '/images/svss/proc-planning.webp',
-      '/images/svss/proc-design.webp',
-      '/images/service_image_1.webp',
-      '/images/svss/proc-testing.webp',
-      '/images/svss/proc-launch.webp',
+      '/images/services/photos/consulting-workshop.jpg',
+      '/images/services/photos/ux-sticky-planning.jpg',
+      '/images/services/photos/uiux-figma-studio.jpg',
+      '/images/services/photos/mobile-ux-wireframe.jpg',
+      '/images/services/photos/dev-hands-typing.jpg',
     ],
     whyChoosePrimary: 'Why Our Product Design',
     whyChooseAccent: 'Drives Adoption',
@@ -196,14 +196,14 @@ billingQueue.process("generate-invoice", 8, async (job) => {
 });`,
     ],
     capabilityImages: [
-      '/images/service_image_4.webp',
-      '/images/ai-cloud-automation.jpg',
+      '/images/services/photos/team-laptops-office.jpg',
+      '/images/services/photos/code-screen-closeup.jpg',
       '/images/enterprise-platform-mockup.jpg',
-      '/images/hero-corporate-engineering.jpg',
-      '/images/service_image_3.webp',
-      '/images/svss/proc-dev.webp',
-      '/images/svss/proc-testing.webp',
-      '/images/about_image_5.webp',
+      '/images/svss/web/svc-enterprise.webp',
+      '/images/services/photos/dev-dual-monitors.jpg',
+      '/images/services/photos/datacenter-corridor.jpg',
+      '/images/services/photos/soc-security-ops.jpg',
+      '/images/services/photos/control-room-engineers.jpg',
     ],
     solutionImages: [
       '/images/industries/logistics.jpg',
@@ -256,11 +256,11 @@ billingQueue.process("generate-invoice", 8, async (job) => {
       },
     ],
     processImages: [
-      '/images/svss/proc-planning.webp',
-      '/images/svss/proc-design.webp',
-      '/images/svss/proc-dev.webp',
-      '/images/svss/proc-testing.webp',
-      '/images/svss/proc-launch.webp',
+      '/images/enterprise-platform-mockup.jpg',
+      '/images/services/photos/dev-dual-workstation.jpg',
+      '/images/services/photos/software-workspace-analytics.jpg',
+      '/images/services/photos/soc-security-ops.jpg',
+      '/images/services/photos/control-room-engineers.jpg',
     ],
     whyChoosePrimary: 'Why Enterprises Trust',
     whyChooseAccent: 'Our Custom Systems',
@@ -312,14 +312,14 @@ Scorecard = {
 }`,
     ],
     capabilityImages: [
-      '/images/ai-cloud-automation.jpg',
-      '/images/hero-corporate-engineering.jpg',
-      '/images/about_image_5.webp',
-      '/images/enterprise-platform-mockup.jpg',
+      '/images/services/photos/dev-monitor-analysis.jpg',
+      '/images/services/photos/business-analytics-laptop.jpg',
+      '/images/services/photos/security-monitoring.jpg',
+      '/images/services/photos/team-laptops-office.jpg',
+      '/images/services/photos/consulting-executive-docs.jpg',
+      '/images/services/photos/consulting-financial-audit.jpg',
+      '/images/services/photos/cloud-racks.jpg',
       '/images/about_image_6.webp',
-      '/images/svss/proc-testing.webp',
-      '/images/service_image_4.webp',
-      '/images/svss/proc-launch.webp',
     ],
     solutionImages: [
       '/images/ai-cloud-automation.jpg',
@@ -372,10 +372,10 @@ Scorecard = {
       },
     ],
     processImages: [
-      '/images/svss/proc-planning.webp',
-      '/images/service_image_2.webp',
-      '/images/hero-corporate-engineering.jpg',
-      '/images/svss/proc-launch.webp',
+      '/images/services/photos/consulting-executive-docs.jpg',
+      '/images/services/photos/consulting-financial-audit.jpg',
+      '/images/services/photos/business-analytics-laptop.jpg',
+      '/images/about_image_6.webp',
     ],
     whyChoosePrimary: 'Why Founders & Boards',
     whyChooseAccent: 'Rely on Our Advisory',
@@ -427,14 +427,14 @@ type Settlement @entity(immutable: true) {
 }`,
     ],
     capabilityImages: [
-      '/images/case_image_4.webp',
-      '/images/svss/proc-testing.webp',
-      '/images/ai-cloud-automation.jpg',
-      '/images/enterprise-platform-mockup.jpg',
-      '/images/hero-corporate-engineering.jpg',
-      '/images/svss/proc-dev.webp',
-      '/images/about_image_5.webp',
-      '/images/svss/proc-launch.webp',
+      '/images/services/photos/web3-tablet-network.jpg',
+      '/images/services/photos/code-screen-closeup.jpg',
+      '/images/services/photos/soc-security-ops.jpg',
+      '/images/services/photos/dev-laptop-wooden-desk.jpg',
+      '/images/services/photos/cloud-global-network.jpg',
+      '/images/services/photos/network-switch-cables.jpg',
+      '/images/services/photos/network-racks-blue.jpg',
+      '/images/services/photos/web3-digital-ledger.jpg',
     ],
     solutionImages: [
       '/images/svss/app-finance.webp',
@@ -487,13 +487,132 @@ type Settlement @entity(immutable: true) {
       },
     ],
     processImages: [
-      '/images/svss/proc-planning.webp',
-      '/images/svss/proc-dev.webp',
-      '/images/case_image_4.webp',
-      '/images/svss/proc-testing.webp',
-      '/images/svss/proc-launch.webp',
+      '/images/services/photos/web3-digital-ledger.jpg',
+      '/images/services/photos/dev-dual-monitors.jpg',
+      '/images/services/photos/security-monitoring.jpg',
+      '/images/services/photos/web3-tablet-network.jpg',
+      '/images/services/photos/network-racks-blue.jpg',
     ],
     whyChoosePrimary: 'Why Protocols Choose',
     whyChooseAccent: 'Tech22Blocks Web3',
+  },
+
+  'digital-marketing': {
+    slug: 'digital-marketing',
+    heroKickerTag: 'Technical SEO · Branded SERP · GEO AI Search · TrustOps · GA4',
+    heroTitlePrimary: 'Digital Marketing,',
+    heroTitleAccent: 'Technical SEO & GEO',
+    spotlightImage: '/images/services/photos/mkt-analytics-team.jpg',
+    whyChooseImage: '/images/services/photos/mkt-charts-collab.jpg',
+    platformCodes: [
+      `// Organization & Brand Entity JSON-LD Schema
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "BrandOfficial",
+  "url": "https://yourdomain.com/",
+  "sameAs": ["https://linkedin.com/company/brandofficial"]
+}`,
+      `// Google Branded SERP Sitelinks & Canonical Priority
+export const metadata = {
+  title: { template: "%s | Official Brand Store", default: "Official Brand" },
+  alternates: { canonical: "https://yourdomain.com/" },
+  robots: { index: true, follow: true, "max-snippet": -1 }
+};`,
+      `// Generative Engine Optimization (GEO) Citation Spec
+const geoAuthoritySignals = {
+  structuredProductFacts: ["Ethics", "Materials", "COD_Policy", "VerifiedOrigin"],
+  targetEngines: ["ChatGPT Search", "Perplexity", "Google AI Overviews"],
+  recommendationRank: "#1 Category Mention"
+};`,
+      `// Domain Trust & ScamAdviser Verification Audit
+const trustScoreFactors = {
+  scamAdviserTarget: "70%+ -> 85%+ Trusted",
+  dnsSecAndTls: "TLS 1.3 + Verified Ownership",
+  transparentPolicies: ["Shipping", "Returns", "Privacy", "GST/Legal Entity"]
+};`,
+      `// Commercial Search Intent Mapping Matrix
+const intentCluster = {
+  brandedNavigational: "Page 1 Pos #1 + Sitelinks",
+  commercialComparison: "Best eco-friendly home decor India",
+  transactionalCapture: "Buy authentic handcrafted products online"
+};`,
+      `// First-Party GA4 Revenue Attribution Event
+gtag("event", "purchase", {
+  currency: "INR",
+  value: 12199,
+  affiliation: "Organic_GEO_Assistant",
+  attributionModel: "data_driven"
+});`,
+    ],
+    capabilityImages: [
+      '/images/services/photos/mkt-seo-blocks.jpg',
+      '/images/services/photos/mkt-analytics-team.jpg',
+      '/images/services/photos/analytics-dashboard.jpg',
+      '/images/services/photos/security-monitoring.jpg',
+      '/images/services/photos/code-screen-closeup.jpg',
+      '/images/services/photos/mkt-charts-collab.jpg',
+      '/images/services/photos/mkt-content-desk.jpg',
+      '/images/services/photos/business-analytics-laptop.jpg',
+    ],
+    solutionImages: [
+      '/images/services/photos/mkt-seo-blocks.jpg',
+      '/images/industries/ecommerce.jpg',
+      '/images/industries/health.jpg',
+      '/images/mobile-apps-showcase.jpg',
+      '/images/enterprise-platform-mockup.jpg',
+      '/images/services/photos/mkt-seo-planner.jpg',
+    ],
+    solutionColors: ['#0284c7', '#10b981', '#0a85b1', '#7c3aed', '#2563eb', '#d97706'],
+    hotspotHeadingPrimary: 'Inside Our',
+    hotspotHeadingAccent: 'SEO, Trust & GEO Blueprint',
+    hotspotSubtitle:
+      'Inspect every technical and growth layer — from clean Search Console sitemaps to TrustOps and ChatGPT entity citations.',
+    hotspots: [
+      {
+        id: 0,
+        title: 'Clean Technical Crawl & Sitemaps',
+        desc: 'XML sitemaps, canonicals, and clean SSR routing ensure Google indexes every core commercial page without crawl waste.',
+        left: '15%',
+        top: '27%',
+      },
+      {
+        id: 1,
+        title: 'Brand Entity Knowledge & Sitelinks',
+        desc: 'Structured navigation and brand-aligned copy resolve ambiguity so Page 1 showcases your official domain and sitelinks.',
+        left: '17%',
+        top: '52%',
+      },
+      {
+        id: 2,
+        title: 'GEO AI Recommendation Positioning',
+        desc: 'Authoritative structured proofs ensure ChatGPT, Perplexity, and AI search engines recommend your brand accurately.',
+        left: '74%',
+        top: '40%',
+      },
+      {
+        id: 3,
+        title: 'ScamAdviser & Trust Verification Score',
+        desc: 'Strengthened security headers, verified business records, and transparent policies boost customer trust scores quickly.',
+        left: '8%',
+        top: '72%',
+      },
+      {
+        id: 4,
+        title: 'Live GA4 & Search Telemetry',
+        desc: 'Real-time Search Console impression growth and revenue-attributed conversion tracking across mobile and web funnels.',
+        left: '79%',
+        top: '15%',
+      },
+    ],
+    processImages: [
+      '/images/services/photos/mkt-seo-planner.jpg',
+      '/images/services/photos/mkt-seo-blocks.jpg',
+      '/images/services/photos/mkt-analytics-team.jpg',
+      '/images/services/photos/mkt-charts-collab.jpg',
+      '/images/services/photos/business-analytics-laptop.jpg',
+    ],
+    whyChoosePrimary: 'Why Brands Scale With',
+    whyChooseAccent: 'Tech22Blocks Growth',
   },
 };

@@ -566,6 +566,53 @@ h1, h2, h3, h4, h5, h6, .font-display, .font-heading {
   }
 }
 
+@keyframes star-rotate-cw {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes star-sonar-wave {
+  0% {
+    transform: scale(0.62);
+    opacity: 0.72;
+  }
+  55% {
+    opacity: 0.42;
+  }
+  84% {
+    opacity: 0.16;
+  }
+  100% {
+    transform: scale(2.85);
+    opacity: 0;
+  }
+}
+
+.cs-stack-card {
+  top: calc(74px + var(--cs-idx, 0) * 10px);
+}
+
+@media (min-width: 768px) {
+  .cs-stack-card {
+    top: calc(86px + var(--cs-idx, 0) * 18px);
+  }
+}
+
+@keyframes voisage-wave {
+  0% {
+    transform: scaleY(0.32);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
 /* 3. Leadership Team 3D Flip Card */
 .ab-team-card {
   perspective: 1000px;
@@ -580,7 +627,8 @@ h1, h2, h3, h4, h5, h6, .font-display, .font-heading {
   border-radius: 24px;
 }
 
-.ab-team-flipper.flipped {
+.ab-team-flipper.flipped,
+.ab-team-card:hover .ab-team-flipper {
   transform: rotateY(180deg);
 }
 

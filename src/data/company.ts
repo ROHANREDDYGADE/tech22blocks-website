@@ -115,7 +115,7 @@ export const COMPANY = {
     }
   ] as GoalItem[],
 
-  // The 6 Official Services (As defined in Tech22Blocks Requirements PDF)
+  // The 7 Core Services
   services: [
     {
       id: "website-development",
@@ -207,6 +207,21 @@ export const COMPANY = {
       ],
       technologies: ["Solidity", "EVM", "IPFS", "Web3.js", "Zero-Knowledge Proofs"],
       outcome: "Enables tamper-proof verification and transparent decentralized transaction processing."
+    },
+    {
+      id: "digital-marketing",
+      title: "Digital Marketing & SEO / GEO",
+      category: "Digital Experience",
+      shortDesc: "Technical SEO, Brand Entity authority, Trust Signal optimization, and Generative Engine Optimization (GEO) for measurable organic growth.",
+      fullDesc: "Search visibility today extends beyond blue links to AI-powered answer engines and trust signals. We engineer clean semantic site architectures, build authoritative brand entities, elevate domain trust scores, and position ambitious brands inside both Google search results and generative AI recommendations.",
+      deliverables: [
+        "Technical SEO Architecture, Schema Markup & Indexing",
+        "Branded Search Dominance & Sitelink Authority",
+        "Generative Engine Optimization (GEO) for AI Search",
+        "Trust Signal Hardening, Content Strategy & Analytics"
+      ],
+      technologies: ["Google Search Console", "GA4", "SEMrush", "Schema.org JSON-LD", "ChatGPT / GEO"],
+      outcome: "Establishes branded search dominance, stronger domain trust scores, and AI recommendation visibility."
     }
   ] as ServiceItem[],
 
@@ -350,7 +365,7 @@ export const COMPANY = {
   faqs: [
     {
       question: "What capabilities and services does Tech22Blocks provide?",
-      answer: "Tech22Blocks provides 6 core software services: Website Development, Mobile Application (iOS & Android), UI/UX Design, Custom Software, IT Consulting & Advisory, and Web3.0 (Coming Soon). In addition to client solutions, we develop proprietary technology products including our autonomous voice assistant, VoiSage AI."
+      answer: "Tech22Blocks provides 7 core software and growth services: Website Development, Mobile Application (iOS & Android), UI/UX Design, Custom Software, IT Consulting & Advisory, Web3.0 (Coming Soon), and Digital Marketing & SEO / GEO. In addition to client solutions, we develop proprietary technology products including our autonomous voice assistant, VoiSage AI."
     },
     {
       question: "Does Tech22Blocks only work with startups?",

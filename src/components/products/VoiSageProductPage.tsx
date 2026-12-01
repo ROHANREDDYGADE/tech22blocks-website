@@ -8,14 +8,14 @@ import {
   ArrowUpRight,
   Activity,
   CheckCircle2,
-  ChevronRight,
   ChevronDown,
   Cpu,
   ExternalLink,
   Globe,
   Lock,
-  MessageSquareQuote,
-  PhoneIncoming,
+  Phone,
+  PhoneCall,
+  Play,
   Server,
   ShieldCheck,
   Sparkles,
@@ -30,237 +30,238 @@ import FinalCTA from '@/components/FinalCTA';
 
 const VOISAGE_URL = 'https://voisage.in/';
 
-interface CallScenario {
+const WAVE_HEIGHTS = [
+  10, 40, 24, 30, 32, 15, 24, 11, 10, 13, 16, 26, 10, 36, 24, 34, 39, 19, 42, 17, 33, 25, 19, 21,
+  10, 11, 13, 20, 27, 17, 38, 17, 40, 33, 28, 41, 11,
+];
+
+interface ScenarioTranscript {
   id: string;
-  tabLabel: string;
-  callerLabel: string;
-  callerLocation: string;
-  elapsed: string;
-  assistantLine: string;
-  callerLine: string;
-  intentLabel: string;
-  confidence: string;
-  isSpam: boolean;
-  dispatchNote: string;
-}
-
-const CALL_SCENARIOS: CallScenario[] = [
-  {
-    id: 'client',
-    tabLabel: 'Client Inquiry',
-    callerLabel: '+91 98490 •••••',
-    callerLocation: 'Hyderabad, IN',
-    elapsed: '00:24 elapsed',
-    assistantLine:
-      '"Hello, you have reached the executive line. The team is currently in a scheduled session. May I ask the purpose of your call so I can brief them immediately?"',
-    callerLine:
-      '"Hi, I am calling from Hyderabad Logistics. We need to confirm the API integration schedule for our automated shipment tracking module."',
-    intentLabel: 'Intent: Legitimate Client Inquiry',
-    confidence: 'Confidence 98.4%',
-    isSpam: false,
-    dispatchNote: 'Priority brief sent to WhatsApp & Slack. Eligible for direct live bridge.',
-  },
-  {
-    id: 'logistics',
-    tabLabel: 'Field Dispatch',
-    callerLabel: '+91 90142 •••••',
-    callerLocation: 'Bengaluru, IN',
-    elapsed: '00:18 elapsed',
-    assistantLine:
-      '"Good afternoon! How may I assist you or route your request cleanly to the operations desk?"',
-    callerLine:
-      '"Vendor delivery team at the West Gate with hardware servers — looking for entry approval for Rack Unit 4."',
-    intentLabel: 'Intent: Urgent Operations / Facility',
-    confidence: 'Confidence 96.9%',
-    isSpam: false,
-    dispatchNote: 'Tagged Urgent Operations. Instant alert routed to Admin & Executive desk.',
-  },
-  {
-    id: 'spam',
-    tabLabel: 'Spam Blocked',
-    callerLabel: '+91 14092 •••••',
-    callerLocation: 'Unverified Telemarketer',
-    elapsed: '00:11 elapsed',
-    assistantLine:
-      '"Could you clarify the organization and specific commercial matter you are calling regarding today?"',
-    callerLine:
-      '"Congratulations! You have been pre-approved for an instant zero-collateral credit line with special promotional rates..."',
-    intentLabel: 'Intent: Automated Sales / Spam Filtered',
-    confidence: 'Confidence 99.6%',
-    isSpam: true,
-    dispatchNote: 'Call politely terminated. Zero executive interruption. Logged silently.',
-  },
-];
-
-interface VoisageCapabilityTab {
+  label: string;
   title: string;
-  badge: string;
-  subtitle: string;
-  description: string;
-  features: string[];
-  code: string;
+  caller: string;
+  reason: string;
+  nextStep: string;
+  duration: string;
+  dialogues: { speaker: 'Assistant' | 'Caller'; name: string; line: string }[];
 }
 
-const CAPABILITY_TABS: VoisageCapabilityTab[] = [
+const DEMO_SCENARIOS: ScenarioTranscript[] = [
   {
-    title: 'Call Screening',
-    badge: 'Sub-600ms Voice',
-    subtitle: 'Autonomous Unknown Caller Reception',
-    description:
-      'Answers unrecognised incoming calls automatically using natural conversational voice cadence, asking objective screening questions without robotic menu trees.',
-    features: [
-      'Sub-600ms conversational turnaround',
-      'Natural prosody & interruption handling',
-      'Zero IVR "Press 1" friction',
+    id: 'delivery',
+    label: 'Delivery call',
+    title: 'Arun called about a delivery.',
+    caller: 'Arun',
+    reason: 'A delivery for Aarav',
+    nextStep: 'Asked whether Aarav can join',
+    duration: '0:13',
+    dialogues: [
+      {
+        speaker: 'Assistant',
+        name: 'Assistant',
+        line: "Hi, I'm Aarav's assistant. May I know your name and why you're calling?",
+      },
+      {
+        speaker: 'Caller',
+        name: 'Arun',
+        line: "I'm Arun. I have a delivery for Aarav. Where should I leave it?",
+      },
+      {
+        speaker: 'Assistant',
+        name: 'Assistant',
+        line: 'Thanks, Arun. Let me check if Aarav can join.',
+      },
     ],
+  },
+  {
+    id: 'message',
+    label: 'Take a message',
+    title: 'Priya left an urgent client update.',
+    caller: 'Priya · Meridian FinServ',
+    reason: 'Confirming Friday deployment sign-off window',
+    nextStep: 'Message & structured brief ready for callback',
+    duration: '0:19',
+    dialogues: [
+      {
+        speaker: 'Assistant',
+        name: 'Assistant',
+        line: 'Hello! The executive line is currently unavailable. Could I take your name and reason for calling?',
+      },
+      {
+        speaker: 'Caller',
+        name: 'Priya',
+        line: 'Hi, this is Priya from Meridian. We want to lock in the Friday release window before 4 PM.',
+      },
+      {
+        speaker: 'Assistant',
+        name: 'Assistant',
+        line: 'Got it, Priya. I have noted Friday release approval before 4 PM and sent this summary right away.',
+      },
+    ],
+  },
+  {
+    id: 'handover',
+    label: 'Join a call',
+    title: 'Neha needs approval before a meeting.',
+    caller: 'Neha',
+    reason: 'Urgent sign-off needed before 3 PM partner call',
+    nextStep: 'Live handover ready — choose Join to step in',
+    duration: '0:22',
+    dialogues: [
+      {
+        speaker: 'Assistant',
+        name: 'Assistant',
+        line: 'Hi, may I know who is calling and how I can assist?',
+      },
+      {
+        speaker: 'Caller',
+        name: 'Neha',
+        line: 'Hi, this is Neha. I urgently need quick approval on the partner deck before the client call.',
+      },
+      {
+        speaker: 'Assistant',
+        name: 'Assistant',
+        line: 'Understood, Neha. Sending an instant handover alert so you can be bridged live.',
+      },
+    ],
+  },
+];
+
+const LANGUAGES = [
+  { id: 'en', label: 'English', greeting: "Hi, I'm Aarav's assistant. May I know your name and why you're calling?" },
+  { id: 'hi', label: 'हिन्दी', greeting: 'नमस्ते, मैं आरव का असिस्टेंट हूँ। क्या मैं आपका नाम और कॉल करने का कारण जान सकता हूँ?' },
+  { id: 'te', label: 'తెలుగు', greeting: 'నమస్తే, నేను ఆరవ్ అసిస్టెంట్‌ని. దయచేసి మీ పేరు మరియు కాల్ చేసిన కారణం చెప్పగలరా?' },
+  { id: 'kn', label: 'ಕನ್ನಡ', greeting: 'ನಮಸ್ಕಾರ, ನಾನು ಆರವ್ ಅವರ ಅಸಿಸ್ಟೆಂಟ್. ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು ಕರೆ ಮಾಡಿದ ಕಾರಣ ತಿಳಿಸಬಹುದೇ?' },
+  { id: 'ml', label: 'മലയാളം', greeting: 'നമസ്കാരം, ഞാൻ ആരവിന്റെ അസിസ്റ്റന്റാണ്. നിങ്ങളുടെ പേരും വിളിച്ച കാര്യവും പറയാമോ?' },
+  { id: 'ta', label: 'தமிழ்', greeting: 'வணக்கம், நான் ஆரவ் உதவியாளர். உங்கள் பெயர் மற்றும் அழைப்பின் காரணத்தை கூற முடியுமா?' },
+];
+
+const FEATURE_CONTROLS = [
+  {
+    num: '01',
+    title: 'Choose your callers.',
+    badge: 'Your calls. Your rules.',
+    subtitle: 'Selective Call Screening Policies',
+    description:
+      'Unknown callers, selected numbers, saved contacts, or everyone. Combine choices freely so trusted contacts ring normally while unrecognised callers are screened first.',
+    features: ['Unknown callers filter', 'VIP contact allowlist', 'Carrier & SIM forwarding'],
     code: `{
-  "event": "call.inbound_screened",
-  "call_id": "vs_89f21a",
-  "turnaround_ms": 512,
-  "greeting_mode": "executive_shield",
-  "barge_in_enabled": true
+  "rule_mode": "unknown_and_selected",
+  "vip_contacts": "ring_normally",
+  "sim_protection": "active",
+  "policy_owner": "user_controlled"
 }`,
   },
   {
-    title: 'Intent Detection',
-    badge: '98.4% Precision',
-    subtitle: 'Real-Time Lead vs. Spam Classification',
+    num: '02',
+    title: 'Know who called and why.',
+    badge: 'Context, without the catch-up.',
+    subtitle: 'Automatic Name & Purpose Extraction',
     description:
-      'Distinguishes high-value commercial leads, client urgencies, and trusted operational callers from cold pitches, robocalls, and telemarketing noise in seconds.',
-    features: [
-      'Multi-accent Indian English & regional STT',
-      'Confidence-scored intent taxonomy',
-      'Silent archival of rejected spam calls',
-    ],
+      'Your assistant politely asks for the caller’s name and purpose, ensuring critical context never vanishes into vague missed-call logs.',
+    features: ['Verified caller name', 'Clear reason for calling', 'Zero guesswork callbacks'],
     code: `{
-  "classification": "CLIENT_PROJECT_INQUIRY",
-  "confidence": 0.984,
-  "urgency": "HIGH",
-  "spam_probability": 0.012,
-  "action": "DISPATCH_WHATSAPP_BRIEF"
+  "caller_name": "Arun",
+  "reason": "Delivery for Aarav",
+  "next_step": "Asked if Aarav can join",
+  "urgency": "normal"
 }`,
   },
   {
-    title: 'Live Diarization',
-    badge: 'Structured Notes',
-    subtitle: 'Full Audio Indexing & Structured Briefs',
+    num: '03',
+    title: 'Join when it matters.',
+    badge: 'A handover, on your terms.',
+    subtitle: 'Live In-App Call Takeover',
     description:
-      'Separates assistant prompts from caller speech in real time, producing bullet-point summaries with verified caller name, organization, and callback context.',
-    features: [
-      'Speaker-separated live transcripts',
-      'Actionable executive summary bullets',
-      'Encrypted retention with audit logs',
-    ],
+      'When your presence is needed, VoiSage alerts you immediately. Step into the active call directly through the app without restarting the conversation.',
+    features: ['Instant attention alerts', 'Seamless live call join', 'Full context preserved'],
     code: `{
-  "speaker_turns": 4,
-  "caller_entity": "Hyderabad Logistics",
-  "requested_topic": "Shipment API Rollout",
-  "summary": "Confirm Q3 API integration window",
-  "audio_encrypted": "AES-256-GCM"
+  "handover_alert": true,
+  "caller": "Neha",
+  "prompt": "Needs approval before a meeting",
+  "actions": ["join_live_call", "let_assistant_finish"]
 }`,
   },
   {
-    title: 'Instant Dispatch',
-    badge: 'WhatsApp & API',
-    subtitle: 'Multi-Channel Notification & Webhooks',
+    num: '04',
+    title: 'Get the useful version.',
+    badge: 'Less listening. More knowing.',
+    subtitle: 'Real-Time Transcript & Concise Summary',
     description:
-      'Delivers rich structured call cards directly to WhatsApp, Slack, or internal CRM webhooks moments after the conversation wraps up — so important leads wait zero minutes.',
-    features: [
-      'Instant WhatsApp & Slack executive cards',
-      'Signed JSON webhooks for CRM sync',
-      'One-tap callback or VIP allowlisting',
-    ],
+      'Follow the live transcript as it happens, or review a crisp, structured summary card as soon as the call finishes.',
+    features: ['Live dialogue feed', 'Short post-call digest', 'Actionable next steps'],
     code: `{
-  "dispatch_targets": ["whatsapp", "webhook"],
-  "delivery_status": "DELIVERED",
-  "webhook_signature": "sha256=verified",
-  "callback_priority": "IMMEDIATE"
+  "summary_ready": true,
+  "duration": "00:28",
+  "highlights": ["Delivery at gate", "Requested drop location"],
+  "transcript_indexed": true
 }`,
   },
   {
-    title: 'Routing Rules',
-    badge: 'VIP Bypass',
-    subtitle: 'Custom Schedule & VIP Caller Policies',
+    num: '05',
+    title: 'Make it your assistant.',
+    badge: 'Personal, from the first hello.',
+    subtitle: 'Voice, Language & Handling Tone',
     description:
-      'Define strict VIP bypass lists for saved partners and family, time-window focus shields during deep sprints, and custom emergency keywords that bridge directly to your phone.',
-    features: [
-      'Always-ring VIP allowlist bypass',
-      'Deep-work & after-hours screening schedules',
-      'Emergency keyword live call transfer',
-    ],
+      'Customize the name your assistant uses, select your preferred speaking voice, choose supported languages, and define how conversations are handled.',
+    features: ['Custom assistant name', 'Multi-language dialogue', 'Natural human cadence'],
     code: `{
-  "policy": "deep_focus_sprint",
-  "vip_bypass_count": 42,
-  "emergency_keywords": ["outage", "critical"],
-  "forward_on_high_intent": true
+  "assistant_name": "Aarav's Assistant",
+  "voice_profile": "calm_professional",
+  "languages": ["English", "Hindi", "Telugu"],
+  "tone": "warm_and_concise"
+}`,
+  },
+  {
+    num: '06',
+    title: 'Listen back, if you want.',
+    badge: 'Optional recording. Clear controls.',
+    subtitle: 'Transparent Recording Toggle',
+    description:
+      'Enable optional call recordings to replay or download important conversations anytime, or switch recording off cleanly whenever you prefer.',
+    features: ['In-call recording toggle', 'Replay & download clips', 'Encrypted user storage'],
+    code: `{
+  "call_recording": "optional_user_toggle",
+  "can_toggle_live": true,
+  "storage_encryption": "AES-256",
+  "user_export": "enabled"
 }`,
   },
 ];
 
-function VoiSageCapEmblem({ tabIndex }: { tabIndex: number }) {
+function VoiSageFeatureEmblem({ idx }: { idx: number }) {
   const emblems = [
-    // 0: Call Screening (Acoustic Phone Sphere)
-    <svg key="vs0" className="w-16 h-16" viewBox="0 0 64 64" fill="none">
+    <svg key="f0" className="w-16 h-16" viewBox="0 0 64 64" fill="none">
       <circle cx="32" cy="32" r="22" fill="#E0F2FE" stroke="#0F172A" strokeWidth="2.4" />
-      <rect x="24" y="16" width="16" height="32" rx="4" fill="#38BDF8" stroke="#0F172A" strokeWidth="2.2" />
-      <path d="M13 28V36M18 24V40M46 24V40M51 28V36" stroke="#0284C7" strokeWidth="2.5" strokeLinecap="round" />
-      <circle cx="32" cy="42" r="2" fill="#0F172A" />
+      <rect x="23" y="16" width="18" height="32" rx="4" fill="#38BDF8" stroke="#0F172A" strokeWidth="2.2" />
+      <path d="M13 28V36M18 24V40M46 24V40M51 28V36" stroke="#0284C7" strokeWidth="2.4" strokeLinecap="round" />
     </svg>,
-    // 1: Intent Detection (Shield + Precision Pulse)
-    <svg key="vs1" className="w-16 h-16" viewBox="0 0 64 64" fill="none">
-      <path d="M32 10L50 18V32C50 43 42 51 32 54C22 51 14 43 14 32V18L32 10Z" fill="#FEF3C7" stroke="#0F172A" strokeWidth="2.4" strokeLinejoin="round" />
-      <circle cx="32" cy="31" r="9" fill="#34D399" stroke="#0F172A" strokeWidth="2.2" />
-      <path d="M28 31L31 34L37 28" stroke="#0F172A" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+    <svg key="f1" className="w-16 h-16" viewBox="0 0 64 64" fill="none">
+      <rect x="12" y="12" width="40" height="40" rx="10" fill="#FEF3C7" stroke="#0F172A" strokeWidth="2.4" />
+      <path d="M22 26H42M22 34H36M22 42H30" stroke="#0F172A" strokeWidth="2.6" strokeLinecap="round" />
+      <circle cx="44" cy="40" r="8" fill="#34D399" stroke="#0F172A" strokeWidth="2.2" />
     </svg>,
-    // 2: Live Diarization (Waveform Document)
-    <svg key="vs2" className="w-16 h-16" viewBox="0 0 64 64" fill="none">
-      <rect x="12" y="12" width="40" height="40" rx="8" fill="#EDE9FE" stroke="#0F172A" strokeWidth="2.4" />
-      <rect x="18" y="20" width="20" height="8" rx="4" fill="#38BDF8" stroke="#0F172A" strokeWidth="2" />
-      <rect x="26" y="34" width="20" height="8" rx="4" fill="#A78BFA" stroke="#0F172A" strokeWidth="2" />
+    <svg key="f2" className="w-16 h-16" viewBox="0 0 64 64" fill="none">
+      <circle cx="22" cy="32" r="10" fill="#38BDF8" stroke="#0F172A" strokeWidth="2.4" />
+      <circle cx="42" cy="32" r="10" fill="#34D399" stroke="#0F172A" strokeWidth="2.4" />
+      <path d="M27 32H37" stroke="#0F172A" strokeWidth="2.8" strokeLinecap="round" />
     </svg>,
-    // 3: Instant Dispatch (Message & Webhook)
-    <svg key="vs3" className="w-16 h-16" viewBox="0 0 64 64" fill="none">
-      <path d="M12 18C12 14.6863 14.6863 12 18 12H46C49.3137 12 52 14.6863 52 18V38C52 41.3137 49.3137 44 46 44H26L14 52V44C12.8954 44 12 43.1046 12 42V18Z" fill="#CCFBF1" stroke="#0F172A" strokeWidth="2.4" strokeLinejoin="round" />
-      <path d="M22 28L28 34L42 22" stroke="#0F172A" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+    <svg key="f3" className="w-16 h-16" viewBox="0 0 64 64" fill="none">
+      <rect x="12" y="14" width="40" height="36" rx="8" fill="#EDE9FE" stroke="#0F172A" strokeWidth="2.4" />
+      <rect x="18" y="21" width="24" height="8" rx="4" fill="#A78BFA" stroke="#0F172A" strokeWidth="2" />
+      <rect x="22" y="34" width="20" height="8" rx="4" fill="#38BDF8" stroke="#0F172A" strokeWidth="2" />
     </svg>,
-    // 4: Routing Rules (Switch Nodes)
-    <svg key="vs4" className="w-16 h-16" viewBox="0 0 64 64" fill="none">
-      <path d="M18 22H46M18 42H46" stroke="#0F172A" strokeWidth="2.6" strokeLinecap="round" />
-      <rect x="12" y="15" width="40" height="14" rx="7" fill="#E0F2FE" stroke="#0F172A" strokeWidth="2.3" />
-      <circle cx="42" cy="22" r="5" fill="#34D399" stroke="#0F172A" strokeWidth="2.2" />
-      <rect x="12" y="35" width="40" height="14" rx="7" fill="#FEF3C7" stroke="#0F172A" strokeWidth="2.3" />
-      <circle cx="22" cy="42" r="5" fill="#38BDF8" stroke="#0F172A" strokeWidth="2.2" />
+    <svg key="f4" className="w-16 h-16" viewBox="0 0 64 64" fill="none">
+      <circle cx="32" cy="24" r="10" fill="#FDE68A" stroke="#0F172A" strokeWidth="2.4" />
+      <path d="M16 50C16 41.1634 23.1634 34 32 34C40.8366 34 48 41.1634 48 50" fill="#38BDF8" stroke="#0F172A" strokeWidth="2.4" strokeLinecap="round" />
+    </svg>,
+    <svg key="f5" className="w-16 h-16" viewBox="0 0 64 64" fill="none">
+      <path d="M32 10L50 18V32C50 43 42 51 32 54C22 51 14 43 14 32V18L32 10Z" fill="#CCFBF1" stroke="#0F172A" strokeWidth="2.4" />
+      <circle cx="32" cy="31" r="7" fill="#34D399" stroke="#0F172A" strokeWidth="2.2" />
     </svg>,
   ];
-  return emblems[tabIndex % emblems.length];
+  return emblems[idx % emblems.length];
 }
-
-const PIPELINE_NODES = [
-  {
-    id: '01',
-    title: 'Telephony Ingress (SIP / WebRTC)',
-    summary: 'Unrecognised calls bridge cleanly into an encrypted low-latency edge audio channel.',
-    detail: 'Supports dual-channel audio capture, VAD (Voice Activity Detection), and graceful barge-in handling.',
-  },
-  {
-    id: '02',
-    title: 'Streaming Speech-to-Text',
-    summary: 'Real-time partial transcripts decoded across Indian English and regional accents.',
-    detail: 'Token-level interim hypothesis streaming removes awkward silence before response planning begins.',
-  },
-  {
-    id: '03',
-    title: 'Conversational LLM Screening Policy',
-    summary: 'Polite, objective goal-oriented dialogue that validates caller purpose within 2–3 turns.',
-    detail: 'Extracts organization name, call intent, urgency tier, and callback constraints automatically.',
-  },
-  {
-    id: '04',
-    title: 'Neural TTS & Multi-Channel Dispatch',
-    summary: 'Human-cadence speech synthesis paired with instant WhatsApp and CRM JSON briefings.',
-    detail: 'Delivers actionable executive cards seconds after hang-up so legitimate deals never stall.',
-  },
-];
 
 const WORKFLOW_USE_CASES = [
   {
@@ -341,39 +342,40 @@ const VOISAGE_TECH_TABS = [
   },
 ];
 
-const VOISAGE_FAQS = [
+const VOISAGE_REAL_FAQS = [
   {
-    question: 'Where can I access VoiSage AI and learn more about active deployments?',
+    question: 'Can I choose which callers my assistant answers?',
     answer:
-      'VoiSage AI has its own dedicated official platform at https://voisage.in/. You can visit voisage.in directly to explore product walkthroughs, screening modes, and onboarding options, or contact our Tech22Blocks team for custom enterprise integrations.',
+      'Yes. Choose unknown callers, saved contacts, specific numbers, or everyone. You can combine these choices inside the app, and trusted callers outside those rules ring your phone normally.',
   },
   {
-    question: 'Does VoiSage AI screen calls from contacts I already trust?',
+    question: 'Can I speak to the caller myself?',
     answer:
-      'No. You maintain complete control over VIP and saved-contact allowlists. Calls from trusted partners, colleagues, and family bypass screening and ring your phone normally.',
+      'Yes. You can step into and join an active AI call directly from the app using your internet connection whenever you choose. Your assistant can also send a handover alert whenever your input is needed.',
   },
   {
-    question: 'How fast do I know if an unknown caller was an important client lead?',
+    question: 'Can I turn call recording off?',
     answer:
-      'Within seconds of the call concluding, VoiSage AI sends a structured executive brief via WhatsApp, Slack, or CRM webhook containing the caller’s identity, intent classification, confidence score, and key bullet points.',
+      'Yes. Recording is always optional. You can toggle call recording in Settings or manage it right during an active call. Saved clips can be replayed or downloaded anytime.',
   },
   {
-    question: 'How does VoiSage AI handle different Indian English and regional accents?',
+    question: 'Will it work with my phone and SIM?',
     answer:
-      'Our streaming speech-to-text pipeline is specifically tuned for diverse Indian English and regional acoustic patterns, avoiding the dropped phrases common in generic consumer voice bots.',
+      'Call protection uses Android call screening and carrier forwarding on compatible devices and SIM carriers. The native iOS application is under development (coming soon).',
   },
   {
-    question: 'Are caller audio streams and transcripts stored securely?',
+    question: 'Which languages does VoiSage AI support?',
     answer:
-      'Yes. Audio buffers and structured transcripts are encrypted in transit and at rest with strict data sovereignty controls engineered by Tech22Blocks.',
+      'VoiSage AI demonstrates multilingual natural conversations across English, Hindi (हिन्दी), Telugu (తెలుగు), Kannada (ಕನ್ನಡ), Malayalam (മലയാളം), and Tamil (தமிழ்), controlled by your assistant settings.',
   },
 ];
 
 export default function VoiSageProductPage() {
   const { product } = COMPANY;
-  const [activeScenarioIdx, setActiveScenarioIdx] = useState<number>(0);
-  const [activeCapTab, setActiveCapTab] = useState<number>(0);
-  const [activePipelineIdx, setActivePipelineIdx] = useState<number>(0);
+  const [scenarioIdx, setScenarioIdx] = useState<number>(0);
+  const [langIdx, setLangIdx] = useState<number>(0);
+  const [activeFeatureIdx, setActiveFeatureIdx] = useState<number>(0);
+  const [handoverJoined, setHandoverJoined] = useState<boolean>(false);
   const [activeStackCard, setActiveStackCard] = useState<number>(0);
   const [activeTechTab, setActiveTechTab] = useState<number>(0);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
@@ -403,84 +405,59 @@ export default function VoiSageProductPage() {
     stackCardRefs.current[idx]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
 
-  const scenario = CALL_SCENARIOS[activeScenarioIdx] || CALL_SCENARIOS[0];
-  const activeCap = CAPABILITY_TABS[activeCapTab] || CAPABILITY_TABS[0];
+  const activeScenario = DEMO_SCENARIOS[scenarioIdx] || DEMO_SCENARIOS[0];
+  const activeLang = LANGUAGES[langIdx] || LANGUAGES[0];
+  const activeFeature = FEATURE_CONTROLS[activeFeatureIdx] || FEATURE_CONTROLS[0];
 
   const archCards = [
-    {
-      icon: Zap,
-      badge: 'Streaming Audio',
-      title: 'Audio Streaming Pipeline',
-      description: product.technicalArchitecture.audioStreaming,
-    },
-    {
-      icon: Cpu,
-      badge: 'Multi-Accent STT',
-      title: 'Streaming Speech-to-Text',
-      description: product.technicalArchitecture.speechToText,
-    },
-    {
-      icon: Server,
-      badge: 'Dialogue Policy',
-      title: 'Conversational LLM Logic',
-      description: product.technicalArchitecture.languageModel,
-    },
-    {
-      icon: Activity,
-      badge: 'Human Prosody',
-      title: 'Neural Text-to-Speech',
-      description: product.technicalArchitecture.textToSpeech,
-    },
-    {
-      icon: Lock,
-      badge: 'Encrypted Vault',
-      title: 'Data Sovereignty & Security',
-      description: product.technicalArchitecture.infrastructure,
-    },
+    { icon: Zap, badge: 'Streaming Audio', title: 'Audio Streaming Pipeline', description: product.technicalArchitecture.audioStreaming },
+    { icon: Cpu, badge: 'Multi-Accent STT', title: 'Streaming Speech-to-Text', description: product.technicalArchitecture.speechToText },
+    { icon: Server, badge: 'Dialogue Policy', title: 'Conversational LLM Logic', description: product.technicalArchitecture.languageModel },
+    { icon: Activity, badge: 'Human Prosody', title: 'Neural Text-to-Speech', description: product.technicalArchitecture.textToSpeech },
+    { icon: Lock, badge: 'Encrypted Vault', title: 'Data Sovereignty & Security', description: product.technicalArchitecture.infrastructure },
     {
       icon: CheckCircle2,
       badge: '< 600ms SLA',
       title: 'Low-Latency Turnaround Engine',
-      description:
-        'End-to-end voice turnaround engineered for near-instant responsiveness, delivering natural human-like conversation flow.',
+      description: 'End-to-end voice turnaround engineered for near-instant responsiveness, delivering natural human-like conversation flow.',
     },
   ];
 
   return (
     <div className="bg-[var(--canvas)] text-[var(--text-primary)] transition-colors duration-200">
       {/* ========================================================================= */}
-      {/* 1. SPLIT HERO + INTERACTIVE LIVE VOICE CALL SCREENING SIMULATOR           */}
+      {/* 1. HERO SECTION ALIGNED WITH https://voisage.in/ + EXACT MOBILE HERO UI   */}
       {/* ========================================================================= */}
-      <section className="relative bg-[var(--surface)] text-[var(--text-primary)] pt-28 sm:pt-32 lg:pt-36 pb-14 sm:pb-20 border-b border-[var(--border)] overflow-hidden transition-colors duration-200">
+      <section className="relative bg-[var(--surface)] text-[var(--text-primary)] pt-28 sm:pt-32 lg:pt-36 pb-16 sm:pb-24 border-b border-[var(--border)] overflow-hidden transition-colors duration-200">
         <StarWatermark size={650} position="top-right" variant="blue" opacity={0.03} rotate={15} />
         <div className="absolute top-1/4 left-1/4 w-[520px] h-[420px] bg-[var(--accent)]/[0.06] rounded-full blur-[140px] pointer-events-none transform-gpu" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left Copy & Official Platform CTAs */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+            {/* Left Copy (Matched to voisage.in Hero Copy & Store Status) */}
             <div className="lg:col-span-6 space-y-5 sm:space-y-6">
-              <div className="flex flex-wrap items-center gap-2.5">
+              <div>
                 <span className="ms-lh-kicker">
                   <i aria-hidden="true" />
-                  {product.badge} • {product.status}
+                  YOUR PERSONAL CALL ASSISTANT
                 </span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-[var(--text-primary)] font-display">
-                <StaggeredText text="VoiSage AI" />{' '}
-                <StaggeredText text="Voice Intelligence." isShimmer />
+              <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] xl:text-[4rem] font-extrabold tracking-tight leading-[1.08] text-[var(--text-primary)] font-display">
+                <span className="block">
+                  <StaggeredText text="Your calls, handled." />
+                </span>
+                <span className="block">
+                  <StaggeredText text="Your day, uninterrupted." isShimmer />
+                </span>
               </h1>
 
-              <p className="text-lg sm:text-xl font-bold text-[var(--text-primary)] font-display">
-                {product.headline}
+              <p className="text-sm sm:text-base lg:text-lg text-[var(--text-muted)] font-normal leading-relaxed max-w-xl">
+                For the calls you choose. Your assistant takes the message, gets the details, and brings you in when it matters.
               </p>
 
-              <p className="text-sm sm:text-base lg:text-lg text-[var(--text-muted)] font-normal leading-relaxed max-w-2xl">
-                {product.subheadline}
-              </p>
-
-              {/* Official Website & Early Access Actions */}
-              <div className="pt-2 flex flex-wrap items-center gap-3.5">
+              {/* Action Buttons */}
+              <div className="pt-1 flex flex-wrap items-center gap-3.5">
                 <a
                   href={VOISAGE_URL}
                   target="_blank"
@@ -492,178 +469,373 @@ export default function VoiSageProductPage() {
                   <ExternalLink className="w-4 h-4" />
                 </a>
 
-                <Link
-                  href="/contact/"
-                  className="px-5 py-3.5 rounded-xl text-sm font-semibold text-[var(--text-primary)] bg-[var(--surface-elevated)] hover:bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] transition-all inline-flex items-center gap-2"
+                <a
+                  href="#hear-it-in-action"
+                  className="px-5 py-3.5 rounded-xl text-sm font-semibold text-[var(--text-primary)] bg-[var(--surface-elevated)] hover:bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--accent)] transition-all inline-flex items-center gap-2"
                 >
-                  <span>Request Enterprise Demo</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
+                  <Play className="w-4 h-4 text-[var(--accent)] fill-current" />
+                  <span>Hear a conversation</span>
+                </a>
               </div>
 
-              {/* Breadcrumb */}
-              <div className="pt-1 flex items-center gap-2 text-xs font-mono text-[var(--text-muted)]">
-                <Link href="/" className="hover:text-[var(--accent)] transition-colors">
-                  Home
-                </Link>
-                <ChevronRight className="w-3 h-3 text-[var(--border)]" />
-                <Link href="/products/" className="hover:text-[var(--accent)] transition-colors">
-                  Products
-                </Link>
-                <ChevronRight className="w-3 h-3 text-[var(--border)]" />
-                <span className="text-[var(--text-primary)] font-bold">VoiSage AI</span>
-              </div>
-
-              {/* 4-Metric Aligned Trust Strip */}
-              <div className="pt-5 grid grid-cols-2 sm:grid-cols-4 gap-3 items-stretch border-t border-[var(--border)]">
-                {[
-                  { value: '< 600ms', label: 'Voice Turnaround' },
-                  { value: '98.4%', label: 'Intent Accuracy' },
-                  { value: '24/7', label: 'Screening Shield' },
-                  { value: '100%', label: 'Encrypted Audio' },
-                ].map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="flex flex-col justify-between p-3 sm:p-3.5 rounded-xl bg-[var(--surface-elevated)]/70 border border-[var(--border)]"
-                  >
-                    <div className="text-sm sm:text-base xl:text-lg font-extrabold font-mono text-[var(--text-primary)] leading-snug">
-                      {stat.value}
-                    </div>
-                    <div className="text-[11px] sm:text-xs text-[var(--text-muted)] font-medium leading-snug mt-1.5">
-                      {stat.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Right Interactive Voice Command Console */}
-            <div className="lg:col-span-6">
-              <div className="rounded-3xl border border-slate-700/80 bg-slate-950 shadow-2xl p-4 sm:p-6 space-y-4 text-white">
-                {/* Console Header + Scenario Switcher */}
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3.5">
-                  <div className="flex items-center space-x-2">
-                    <div className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
-                    <div className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
-                    <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
-                    <span className="text-xs font-mono text-slate-400 ml-1">VoiSage Engine</span>
-                  </div>
-                  <div className="flex items-center space-x-1.5 text-[11px] font-medium text-emerald-400 bg-emerald-950/60 px-2.5 py-1 rounded-full border border-emerald-800/60">
-                    <Activity className="w-3 h-3 animate-pulse" />
-                    <span>Live Screening Simulator</span>
-                  </div>
-                </div>
-
-                {/* Scenario Selector Pills */}
-                <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Call Scenario Simulator">
-                  {CALL_SCENARIOS.map((sc, sIdx) => {
-                    const active = activeScenarioIdx === sIdx;
-                    return (
-                      <button
-                        key={sc.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={active}
-                        onClick={() => setActiveScenarioIdx(sIdx)}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all cursor-pointer ${
-                          active
-                            ? 'bg-sky-500 text-slate-950 shadow-sm'
-                            : 'bg-slate-900 text-slate-400 border border-slate-800 hover:text-white hover:border-slate-700'
-                        }`}
-                      >
-                        {sc.tabLabel}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Incoming Call Metadata */}
-                <div className="bg-slate-900/90 rounded-xl p-3.5 border border-slate-800 flex items-center justify-between gap-3">
-                  <div className="flex items-center space-x-3">
-                    <div className="w-9 h-9 rounded-lg bg-sky-950/80 border border-sky-800/80 flex items-center justify-center text-sky-400 flex-shrink-0">
-                      <PhoneIncoming className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <p className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">
-                        Incoming Unknown Caller
-                      </p>
-                      <p className="text-xs sm:text-sm font-mono text-slate-100">
-                        {scenario.callerLabel}{' '}
-                        <span className="text-slate-400 text-xs">[{scenario.callerLocation}]</span>
-                      </p>
-                    </div>
-                  </div>
-                  <span className="text-[10px] sm:text-[11px] font-mono px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 flex-shrink-0">
-                    {scenario.elapsed}
+              {/* Google Play & App Store Coming Soon Badges (From voisage.in) */}
+              <div className="pt-2 flex flex-wrap gap-3" aria-label="Mobile apps coming soon">
+                <div className="inline-flex items-center gap-3 px-4 py-2.5 rounded-xl bg-[var(--canvas)] border border-[var(--border)] shadow-sm min-w-[155px]">
+                  <svg viewBox="0 0 24 26" width="22" height="24" aria-hidden="true">
+                    <path fill="#36D08D" d="M2 1 15 13 2 25Z" />
+                    <path fill="#3DAAFF" d="M2 1 19 10 15 13Z" />
+                    <path fill="#FFCE45" d="m19 10 4 3-4 3-4-3Z" />
+                    <path fill="#FF5571" d="M2 25 15 13l4 3Z" />
+                  </svg>
+                  <span className="leading-tight">
+                    <strong className="block text-xs font-bold text-[var(--text-primary)]">Google Play</strong>
+                    <small className="block text-[10px] text-[var(--text-muted)]">Coming soon</small>
                   </span>
                 </div>
 
-                {/* Transcript Bubbles */}
-                <div className="space-y-2.5 text-xs">
-                  <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800/90 space-y-1">
-                    <div className="flex items-center justify-between text-sky-400 text-[11px] font-mono">
-                      <span className="font-semibold flex items-center gap-1.5">
-                        <ShieldCheck className="w-3.5 h-3.5" />
-                        VoiSage Voice Assistant
-                      </span>
-                      <span className="text-slate-500 text-[10px]">Neural TTS</span>
-                    </div>
-                    <p className="text-slate-300 leading-relaxed">{scenario.assistantLine}</p>
+                <div className="inline-flex items-center gap-3 px-4 py-2.5 rounded-xl bg-[var(--canvas)] border border-[var(--border)] shadow-sm min-w-[155px]">
+                  <svg viewBox="0 0 24 28" width="21" height="24" className="fill-current text-[var(--text-primary)]" aria-hidden="true">
+                    <path d="M17 5c1-1 2-3 2-5-2 0-4 1-5 2-1 1-2 3-2 5 2 0 4-1 5-2ZM21 21c-1 3-3 6-5 6-2 0-3-1-5-1s-3 1-5 1c-2 0-5-4-6-8C-2 12 1 7 6 7c2 0 4 1 5 1s3-1 5-1c2 0 4 1 5 3-4 2-4 8 0 11Z" />
+                  </svg>
+                  <span className="leading-tight">
+                    <strong className="block text-xs font-bold text-[var(--text-primary)]">App Store</strong>
+                    <small className="block text-[10px] text-[var(--text-muted)]">Coming soon</small>
+                  </span>
+                </div>
+              </div>
+
+              {/* Control Footnote */}
+              <div className="pt-1 inline-flex items-center gap-2 text-xs text-[var(--text-muted)] font-medium">
+                <ShieldCheck className="w-4 h-4 text-[var(--accent)]" />
+                <span>You choose who AI answers. You stay in control.</span>
+              </div>
+            </div>
+
+            {/* Right Column: Authentic Mobile Device Visual from https://voisage.in/ Hero */}
+            <div className="lg:col-span-6 relative flex flex-col items-center justify-center py-4 sm:py-6">
+              {/* Soft Ambient Aura behind Phone */}
+              <div
+                aria-hidden="true"
+                className="absolute w-[320px] h-[420px] bg-[#087bff]/15 rounded-full blur-[90px] pointer-events-none"
+              />
+
+              <div className="relative flex items-center justify-center">
+                {/* Metallic Smartphone Shell matching voisage.in .phone-device */}
+                <div className="relative w-[290px] sm:w-[304px] rounded-[42px] p-[7px] bg-gradient-to-br from-[#16181c] via-[#3a3f47] to-[#111317] border border-slate-500/70 shadow-[0_0_0_3px_#0d0f13,0_28px_65px_rgba(2,6,23,0.65)] transform lg:rotate-[4deg] hover:rotate-0 transition-transform duration-500 text-white">
+                  {/* Top Notch Bar */}
+                  <div className="bg-[#090909] rounded-t-[35px] px-5 h-11 flex items-center justify-between text-[10px] font-semibold">
+                    <span>9:41</span>
+                    <div className="w-20 h-5 rounded-full bg-black border border-slate-800" />
+                    <span className="text-[9px] tracking-wider text-slate-300">5G •••</span>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-slate-900/50 border border-slate-800 space-y-1">
-                    <div className="flex items-center justify-between text-slate-400 text-[11px] font-mono">
-                      <span className="font-semibold flex items-center gap-1.5">
-                        <MessageSquareQuote className="w-3.5 h-3.5" />
-                        Caller Audio Stream
+                  {/* Screen Body */}
+                  <div className="bg-[#090909] rounded-b-[35px] px-4 pt-3 pb-4 min-h-[470px] flex flex-col justify-between">
+                    <div>
+                      <span className="block text-center text-[9px] font-mono tracking-[0.18em] text-slate-400 uppercase">
+                        YOUR ASSISTANT IS ON IT
                       </span>
-                      <span className="text-slate-500 text-[10px]">Streaming STT</span>
-                    </div>
-                    <p className="text-slate-200 leading-relaxed">{scenario.callerLine}</p>
-                  </div>
 
-                  {/* Intent Evaluation Bar */}
-                  <div
-                    className={`p-3.5 rounded-xl border space-y-1 ${
-                      scenario.isSpam
-                        ? 'bg-rose-950/30 border-rose-900/60'
-                        : 'bg-emerald-950/30 border-emerald-900/60'
-                    }`}
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span
-                        className={`text-[11px] font-mono font-bold uppercase tracking-wider ${
-                          scenario.isSpam ? 'text-rose-400' : 'text-emerald-400'
-                        }`}
-                      >
-                        {scenario.intentLabel}
-                      </span>
-                      <span
-                        className={`text-[10px] font-mono px-2 py-0.5 rounded ${
-                          scenario.isSpam
-                            ? 'text-rose-200 bg-rose-900/50'
-                            : 'text-emerald-200 bg-emerald-900/50'
-                        }`}
-                      >
-                        {scenario.confidence}
-                      </span>
+                      {/* Glowing Caller Orb with Official VoiSage Logo (/brand/logo.png) */}
+                      <div className="w-20 h-20 rounded-full mx-auto mt-4 mb-3 bg-white border border-slate-700 flex items-center justify-center shadow-[0_0_0_9px_#101216,0_0_0_10px_#1e232a] overflow-hidden p-2.5">
+                        <div className="relative w-full h-full">
+                          <Image
+                            src={getAssetUrl('/images/products/voisage-brand-logo.png')}
+                            alt="VoiSage AI Orb Emblem"
+                            fill
+                            sizes="80px"
+                            className="object-contain"
+                            priority
+                          />
+                        </div>
+                      </div>
+
+                      <h2 className="text-center text-base font-bold tracking-tight text-white">
+                        One less interruption.
+                      </h2>
+                      <p className="text-center text-[11px] text-slate-400 mt-0.5 mb-2">
+                        Delivery call &bull; Arun
+                      </p>
+
+                      {/* Animated Equalizer Soundwave Bars */}
+                      <div className="flex items-center justify-center gap-[3px] h-12 my-1" aria-hidden="true">
+                        {WAVE_HEIGHTS.slice(0, 30).map((h, wIdx) => (
+                          <span
+                            key={wIdx}
+                            className="w-[3px] rounded-full bg-[#087bff] origin-center"
+                            style={{
+                              height: `${h}px`,
+                              animation: `voisage-wave 1.3s ${wIdx * 45}ms ease-in-out infinite alternate`,
+                            }}
+                          />
+                        ))}
+                      </div>
+
+                      {/* Real Call Screen Chat Dialogue */}
+                      <div className="space-y-2.5 mt-2">
+                        <div>
+                          <span className="block text-[8px] font-mono uppercase tracking-wider text-slate-400 mb-0.5">
+                            ASSISTANT
+                          </span>
+                          <p className="bg-[#18191c] border border-slate-800 rounded-xl rounded-bl-sm px-3 py-2 text-[10.5px] text-slate-100 leading-snug">
+                            Hi, I&apos;m Aarav&apos;s assistant. May I know your name and why you&apos;re calling?
+                          </p>
+                        </div>
+
+                        <div className="pl-6">
+                          <span className="block text-[8px] font-mono uppercase tracking-wider text-slate-400 mb-0.5">
+                            ARUN
+                          </span>
+                          <p className="bg-[#23262c] border border-slate-700/80 rounded-xl rounded-br-sm px-3 py-2 text-[10.5px] text-slate-100 leading-snug">
+                            I have a delivery for Aarav.
+                          </p>
+                        </div>
+
+                        <div>
+                          <span className="block text-[8px] font-mono uppercase tracking-wider text-slate-400 mb-0.5">
+                            ASSISTANT
+                          </span>
+                          <p className="bg-[#18191c] border border-slate-800 rounded-xl rounded-bl-sm px-3 py-2 text-[10.5px] text-slate-100 leading-snug">
+                            Thanks, Arun. Let me check if Aarav can join.
+                          </p>
+                        </div>
+                      </div>
                     </div>
-                    <p className="text-[11px] text-slate-300 leading-relaxed">{scenario.dispatchNote}</p>
+
+                    {/* Screen Bottom Footer */}
+                    <div className="pt-3 mt-3 border-t border-slate-800/80 flex items-center gap-2 text-[10px] text-slate-400 font-mono">
+                      <span className="w-2 h-2 rounded-full bg-[#087bff] animate-pulse" />
+                      <span>Sample call</span>
+                      <span className="ml-auto tabular-nums">00:28</span>
+                    </div>
                   </div>
                 </div>
 
-                {/* Official URL Footer inside Console */}
-                <div className="pt-2 border-t border-slate-900 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                  <span className="text-slate-400 font-mono">Engineered by Tech22Blocks Labs</span>
-                  <a
-                    href={VOISAGE_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-sky-400 hover:text-sky-300 font-mono font-semibold"
-                  >
-                    <span>voisage.in</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
+                {/* Overlapping Floating Note Card (Matched to voisage.in .floating-note) */}
+                <a
+                  href={VOISAGE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hidden sm:flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-slate-950/95 hover:bg-slate-900 border border-slate-700 shadow-2xl text-white absolute -bottom-2 -right-4 sm:-right-8 transform -rotate-3 hover:rotate-0 transition-all duration-300 z-20"
+                >
+                  <span className="w-9 h-9 rounded-full bg-[#087bff] text-white flex items-center justify-center flex-shrink-0">
+                    <Phone className="w-4 h-4" />
+                  </span>
+                  <div className="text-left">
+                    <strong className="block text-xs font-bold leading-tight">
+                      Step in when it matters.
+                    </strong>
+                    <span className="block text-[10px] text-slate-300 mt-0.5">
+                      Join the call from your app.
+                    </span>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-sky-400 ml-1" />
+                </a>
+              </div>
+
+              <div className="mt-6 flex items-center gap-2 text-[11px] font-mono text-[var(--text-muted)]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span>A preview of your everyday assistant &bull;</span>
+                <a
+                  href={VOISAGE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[var(--accent)] font-semibold hover:underline inline-flex items-center gap-0.5"
+                >
+                  <span>voisage.in</span>
+                  <ArrowUpRight className="w-3 h-3" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* 2. HEAR YOUR ASSISTANT IN ACTION (MULTILINGUAL + DETAILS THAT MATTER)     */}
+      {/* ========================================================================= */}
+      <section
+        id="hear-it-in-action"
+        className="py-14 sm:py-20 lg:py-24 border-b border-[var(--border)] bg-[var(--canvas)]"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+            <div className="mb-2.5">
+              <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
+                The Sound of a Little More Freedom
+              </span>
+            </div>
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--text-primary)] tracking-tight font-display mb-3">
+              <StaggeredText text="Hear your assistant" />{' '}
+              <StaggeredText text="in action." isShimmer />
+            </h2>
+            <p className="text-xs sm:text-sm lg:text-base text-[var(--text-muted)] leading-relaxed">
+              Everyday calls. Natural conversations. Switch call scenarios and languages to preview how VoiSage keeps you in control.
+            </p>
+          </div>
+
+          {/* Interactive Demo Shell (Scenario + Language Switcher + Details Summary) */}
+          <div className="max-w-6xl mx-auto rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-xl overflow-hidden">
+            {/* Toolbar */}
+            <div className="p-4 sm:p-6 border-b border-[var(--border)] bg-[var(--surface-elevated)]/60 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              {/* Scenario Buttons */}
+              <div className="flex flex-wrap gap-2" role="tablist" aria-label="Demo Call Scenarios">
+                {DEMO_SCENARIOS.map((sc, sIdx) => {
+                  const active = scenarioIdx === sIdx;
+                  return (
+                    <button
+                      key={sc.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setScenarioIdx(sIdx)}
+                      className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                        active
+                          ? 'bg-[var(--accent)] text-white shadow-sm'
+                          : 'bg-[var(--canvas)] text-[var(--text-muted)] border border-[var(--border)] hover:text-[var(--text-primary)]'
+                      }`}
+                    >
+                      {sc.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Language Chips */}
+              <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Supported Languages">
+                {LANGUAGES.map((lang, lIdx) => {
+                  const active = langIdx === lIdx;
+                  return (
+                    <button
+                      key={lang.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setLangIdx(lIdx)}
+                      className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                        active
+                          ? 'bg-[#087bff] text-white shadow-sm'
+                          : 'bg-[var(--canvas)] text-[var(--text-muted)] border border-[var(--border)] hover:text-[var(--text-primary)]'
+                      }`}
+                    >
+                      {lang.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Split Demo Columns: Left Conversation, Right Details That Matter */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border)]">
+              {/* Left Conversation Feed */}
+              <div className="lg:col-span-7 p-6 sm:p-8 space-y-5">
+                <div className="flex items-center justify-between text-xs font-mono text-[var(--text-muted)]">
+                  <span className="uppercase tracking-wider font-semibold text-[var(--accent)]">
+                    Sample conversation &bull; {activeLang.label}
+                  </span>
+                  <span>Duration {activeScenario.duration}</span>
+                </div>
+
+                {/* Language Greeting Highlight */}
+                {langIdx !== 0 && (
+                  <div className="p-3.5 rounded-2xl bg-[var(--accent)]/10 border border-[var(--accent)]/25 text-xs text-[var(--text-primary)] leading-relaxed">
+                    <span className="block font-mono text-[10px] font-bold uppercase text-[var(--accent)] mb-1">
+                      Localized Opening Prompt ({activeLang.label})
+                    </span>
+                    &ldquo;{activeLang.greeting}&rdquo;
+                  </div>
+                )}
+
+                <div className="space-y-3.5">
+                  {activeScenario.dialogues.map((turn, tIdx) => (
+                    <div
+                      key={tIdx}
+                      className={`p-4 rounded-2xl border ${
+                        turn.speaker === 'Assistant'
+                          ? 'bg-[var(--canvas)] border-[var(--border)]'
+                          : 'bg-[var(--surface-elevated)] border-[var(--accent)]/30 ml-4 sm:ml-8'
+                      }`}
+                    >
+                      <span
+                        className={`block text-[10px] font-mono font-bold uppercase tracking-wider mb-1 ${
+                          turn.speaker === 'Assistant' ? 'text-[var(--accent)]' : 'text-[var(--text-muted)]'
+                        }`}
+                      >
+                        {turn.name}
+                      </span>
+                      <p className="text-xs sm:text-sm text-[var(--text-primary)] leading-relaxed">
+                        {turn.line}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Right Details That Matter Summary Card */}
+              <div className="lg:col-span-5 p-6 sm:p-8 bg-[var(--canvas)]/60 flex flex-col justify-between space-y-6">
+                <div className="space-y-4">
+                  <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[var(--accent)]">
+                    The Details That Matter
+                  </span>
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] font-display">
+                    {activeScenario.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[var(--text-muted)]">
+                    A useful executive brief — without a whole call to catch up on.
+                  </p>
+
+                  <div className="rounded-2xl bg-[var(--surface)] border border-[var(--border)] divide-y divide-[var(--border)]">
+                    <div className="p-3.5 flex items-center justify-between gap-2 text-xs">
+                      <span className="text-[var(--text-muted)] font-mono">Caller</span>
+                      <span className="font-bold text-[var(--text-primary)]">{activeScenario.caller}</span>
+                    </div>
+                    <div className="p-3.5 flex items-center justify-between gap-2 text-xs">
+                      <span className="text-[var(--text-muted)] font-mono">Reason for calling</span>
+                      <span className="font-semibold text-[var(--text-primary)] text-right">
+                        {activeScenario.reason}
+                      </span>
+                    </div>
+                    <div className="p-3.5 flex items-center justify-between gap-2 text-xs">
+                      <span className="text-[var(--text-muted)] font-mono">Next step</span>
+                      <span className="font-semibold text-[var(--accent)] text-right">
+                        {activeScenario.nextStep}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Live Handover Preview Box */}
+                <div className="p-4 sm:p-5 rounded-2xl bg-slate-950 border border-slate-800 text-white space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold font-display">
+                      {handoverJoined ? 'Live Bridge Connected' : 'Your assistant needs you'}
+                    </span>
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  </div>
+                  <p className="text-[11px] text-slate-300 leading-relaxed">
+                    {handoverJoined
+                      ? 'You stepped directly into the call. Caller context remained seamless without restarting.'
+                      : 'Choose to join the active call yourself, or let your assistant finish politely.'}
+                  </p>
+                  <div className="flex items-center gap-2.5 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => setHandoverJoined((j) => !j)}
+                      className="px-4 py-2 rounded-xl bg-[#087bff] hover:bg-sky-500 text-white text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1.5"
+                    >
+                      <PhoneCall className="w-3.5 h-3.5" />
+                      <span>{handoverJoined ? 'Reset Handover Preview' : 'Join Call Preview'}</span>
+                    </button>
+                    <a
+                      href={VOISAGE_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs font-mono text-sky-400 hover:underline inline-flex items-center gap-1"
+                    >
+                      <span>Try on voisage.in</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -672,81 +844,80 @@ export default function VoiSageProductPage() {
       </section>
 
       {/* ========================================================================= */}
-      {/* 2. INTERACTIVE CAPABILITIES (.ms-coin-box + .ms-term-box)                 */}
+      {/* 3. LESS INTERRUPTION. MORE INTENTION. (01..06 INTERACTIVE MEDALLION)       */}
       {/* ========================================================================= */}
-      <section className="relative py-14 sm:py-20 lg:py-24 border-b border-[var(--border)] bg-[var(--canvas)] overflow-hidden">
-        <SectionTransitionShape position="top" variant="stepped-left" fillColor="var(--surface)" />
+      <section className="relative py-14 sm:py-20 lg:py-24 border-b border-[var(--border)] bg-[var(--surface)] overflow-hidden">
+        <SectionTransitionShape position="top" variant="stepped-left" fillColor="var(--canvas)" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
             <div className="mb-2.5">
               <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
-                Product Capabilities
+                Less Interruption. More Intention.
               </span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-[var(--text-primary)] tracking-tight font-display mb-3">
-              <StaggeredText text="Protecting Executive Focus" />{' '}
-              <StaggeredText text="In Real Time" isShimmer />
+              <StaggeredText text="Only the calls you choose." />{' '}
+              <StaggeredText text="All the details you need." isShimmer />
             </h2>
             <p className="text-xs sm:text-sm lg:text-base text-[var(--text-muted)] leading-relaxed">
-              {product.problem} {product.solution}
+              Let your assistant handle unknown incoming conversations while keeping your day moving uninterrupted.
             </p>
           </div>
 
           <div className="max-w-5xl mx-auto">
-            {/* Pill Tabs */}
-            <div className="flex flex-wrap items-center justify-center gap-2 p-1.5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] mb-8">
-              {CAPABILITY_TABS.map((tab, idx) => {
-                const isActive = activeCapTab === idx;
+            <div className="flex flex-wrap items-center justify-center gap-2 p-1.5 rounded-2xl bg-[var(--canvas)] border border-[var(--border)] mb-8">
+              {FEATURE_CONTROLS.map((fc, idx) => {
+                const isActive = activeFeatureIdx === idx;
                 return (
                   <button
-                    key={tab.title}
+                    key={fc.num}
                     type="button"
-                    onClick={() => setActiveCapTab(idx)}
-                    className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                    onClick={() => setActiveFeatureIdx(idx)}
+                    className={`px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                       isActive
                         ? 'bg-[var(--accent)] text-white shadow-md'
                         : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-elevated)]'
                     }`}
                   >
-                    {tab.title}
+                    <span className="font-mono opacity-75 mr-1.5">{fc.num}</span>
+                    {fc.title.replace(/\.$/, '')}
                   </button>
                 );
               })}
             </div>
 
-            {/* Active Medallion + Terminal Showcase */}
-            <div className="p-6 sm:p-10 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xl grid grid-cols-1 md:grid-cols-12 gap-8 items-center transition-all duration-300">
+            <div className="p-6 sm:p-10 rounded-3xl bg-[var(--canvas)] border border-[var(--border)] shadow-xl grid grid-cols-1 md:grid-cols-12 gap-8 items-center transition-all duration-300">
               <div className="md:col-span-4 flex flex-col items-center gap-3.5">
                 <div className="ms-coin-box">
-                  <VoiSageCapEmblem tabIndex={activeCapTab} />
+                  <VoiSageFeatureEmblem idx={activeFeatureIdx} />
                 </div>
-                <span className="px-3.5 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--accent)] bg-[var(--accent)]/10 border border-[var(--accent)]/25 text-center leading-snug max-w-[200px]">
-                  {activeCap.badge}
+                <span className="px-3.5 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--accent)] bg-[var(--accent)]/10 border border-[var(--accent)]/25 text-center leading-snug max-w-[220px]">
+                  {activeFeature.badge}
                 </span>
               </div>
 
               <div className="md:col-span-8 space-y-4">
                 <div>
                   <span className="text-xs font-mono text-[var(--accent)] font-semibold block mb-1">
-                    {activeCap.subtitle}
+                    {activeFeature.num} &bull; {activeFeature.subtitle}
                   </span>
                   <h3 className="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] font-display">
-                    {activeCap.title}
+                    {activeFeature.title}
                   </h3>
                 </div>
 
                 <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
-                  {activeCap.description}
+                  {activeFeature.description}
                 </p>
 
                 <div className="flex flex-wrap gap-2 pt-1">
-                  {activeCap.features.map((feat, fIdx) => (
+                  {activeFeature.features.map((chip) => (
                     <span
-                      key={fIdx}
-                      className="px-3 py-1 rounded-full text-xs font-semibold bg-[var(--surface-elevated)] text-[var(--text-primary)] border border-[var(--border)]"
+                      key={chip}
+                      className="px-3 py-1 rounded-full text-xs font-semibold bg-[var(--surface)] text-[var(--text-primary)] border border-[var(--border)]"
                     >
-                      {feat}
+                      {chip}
                     </span>
                   ))}
                 </div>
@@ -754,7 +925,7 @@ export default function VoiSageProductPage() {
                 <div className="pt-2">
                   <div className="ms-term-box">
                     <pre className="text-xs leading-relaxed overflow-x-auto">
-                      <code>{activeCap.code}</code>
+                      <code>{activeFeature.code}</code>
                     </pre>
                   </div>
                 </div>
@@ -765,112 +936,7 @@ export default function VoiSageProductPage() {
       </section>
 
       {/* ========================================================================= */}
-      {/* 3. INTERACTIVE VOICE PIPELINE + PRODUCT VISUAL (MOBILE SHOWCASE STYLE)    */}
-      {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 lg:py-24 border-b border-[var(--border)] bg-[var(--surface)] overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-            <div className="mb-2.5">
-              <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
-                Interactive Call Lifecycle
-              </span>
-            </div>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[var(--text-primary)] tracking-tight font-display mb-3">
-              <StaggeredText text="How VoiSage Screens" />{' '}
-              <StaggeredText text="Every Call" isShimmer />
-            </h2>
-            <p className="text-xs sm:text-sm lg:text-base text-[var(--text-muted)] leading-relaxed">
-              Click any stage in the real-time voice loop to inspect what happens from incoming ring to executive brief delivery.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Left Interactive Image Artwork */}
-            <div className="lg:col-span-6">
-              <div className="relative rounded-3xl overflow-hidden border border-[var(--border)] shadow-2xl bg-slate-950">
-                <div className="relative aspect-[16/10] w-full">
-                  <Image
-                    src={getAssetUrl('/images/products/voisage-ai-card.jpg')}
-                    alt="VoiSage AI Acoustic Voice Sphere & Screening System"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent" />
-                </div>
-
-                {/* Live Active Pipeline Node Overlay */}
-                <div className="p-5 sm:p-6 bg-slate-950 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div>
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-sky-400 font-bold">
-                      Stage {PIPELINE_NODES[activePipelineIdx]?.id} Active
-                    </span>
-                    <h3 className="text-base sm:text-lg font-bold text-white font-display mt-0.5">
-                      {PIPELINE_NODES[activePipelineIdx]?.title}
-                    </h3>
-                    <p className="text-xs text-slate-300 mt-1 leading-relaxed">
-                      {PIPELINE_NODES[activePipelineIdx]?.detail}
-                    </p>
-                  </div>
-                  <a
-                    href={VOISAGE_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-4 py-2.5 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-bold inline-flex items-center gap-1.5 flex-shrink-0 transition-all shadow-md"
-                  >
-                    <span>Open voisage.in</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Clickable Pipeline Steps */}
-            <div className="lg:col-span-6 space-y-3.5">
-              {PIPELINE_NODES.map((node, idx) => {
-                const isActive = activePipelineIdx === idx;
-                return (
-                  <button
-                    key={node.id}
-                    type="button"
-                    onClick={() => setActivePipelineIdx(idx)}
-                    className={`w-full text-left p-5 rounded-2xl border transition-all duration-200 cursor-pointer flex items-start gap-4 ${
-                      isActive
-                        ? 'bg-[var(--canvas)] border-[var(--accent)] shadow-lg -translate-y-0.5'
-                        : 'bg-[var(--surface-elevated)] border-[var(--border)] hover:border-[var(--accent)]/50'
-                    }`}
-                  >
-                    <span
-                      className={`w-10 h-10 rounded-xl font-mono font-extrabold text-sm flex items-center justify-center flex-shrink-0 transition-colors ${
-                        isActive
-                          ? 'bg-[var(--accent)] text-white'
-                          : 'bg-[var(--surface)] border border-[var(--border)] text-[var(--accent)]'
-                      }`}
-                    >
-                      {node.id}
-                    </span>
-                    <div>
-                      <h4
-                        className={`text-sm sm:text-base font-bold font-display ${
-                          isActive ? 'text-[var(--accent)]' : 'text-[var(--text-primary)]'
-                        }`}
-                      >
-                        {node.title}
-                      </h4>
-                      <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-1 leading-relaxed">
-                        {node.summary}
-                      </p>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ========================================================================= */}
-      {/* 4. REAL-WORLD USE CASES (STICKY STACKING CARDS - NO overflow-hidden!)     */}
+      {/* 4. OPERATIONAL IMPACT (STICKY NAV + BUILT FOR HIGH-FOCUS DECISION MAKERS) */}
       {/* ========================================================================= */}
       <section className="py-14 sm:py-20 lg:py-24 border-b border-[var(--border)] bg-[var(--canvas)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -974,7 +1040,7 @@ export default function VoiSageProductPage() {
       </section>
 
       {/* ========================================================================= */}
-      {/* 5. DEEP TECHNICAL ARCHITECTURE (6 CORNER-GLOW CARDS)                      */}
+      {/* 5. DEEP TECHNICAL ARCHITECTURE (TECH22BLOCKS ENGINEERING RIGOR)         */}
       {/* ========================================================================= */}
       <section className="py-14 sm:py-20 lg:py-24 border-b border-[var(--border)] bg-[var(--surface)] overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -989,7 +1055,7 @@ export default function VoiSageProductPage() {
               <StaggeredText text="VoiSage AI" isShimmer />
             </h2>
             <p className="text-xs sm:text-sm lg:text-base text-[var(--text-muted)] leading-relaxed">
-              Engineered with low-latency streaming telephony, multi-accent acoustic models, and end-to-end encrypted infrastructure.
+              Engineered in-house by Tech22Blocks with ultra-low latency streaming telephony, multi-accent speech recognition, and encrypted storage.
             </p>
           </div>
 
@@ -1029,7 +1095,7 @@ export default function VoiSageProductPage() {
       </section>
 
       {/* ========================================================================= */}
-      {/* 6. CORE TECHNOLOGY STACK (COLORED LOGOS MATCHING WEB & SERVICE STANDARDS) */}
+      {/* 6. CORE TECHNOLOGY STACK                                                  */}
       {/* ========================================================================= */}
       <section className="py-14 sm:py-20 border-b border-[var(--border)] bg-[var(--canvas)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1043,9 +1109,6 @@ export default function VoiSageProductPage() {
               <StaggeredText text="Powering" />{' '}
               <StaggeredText text="VoiSage Stack" isShimmer />
             </h2>
-            <p className="text-xs sm:text-sm lg:text-base text-[var(--text-muted)] leading-relaxed">
-              Battle-tested real-time voice streaming, observability, and zero-trust security components.
-            </p>
           </div>
 
           <div
@@ -1076,11 +1139,7 @@ export default function VoiSageProductPage() {
 
           <ul className="flex flex-wrap justify-center gap-4 sm:gap-6 max-w-4xl mx-auto">
             {VOISAGE_TECH_TABS[activeTechTab]?.items.map((tech) => (
-              <li
-                key={tech.name}
-                className="flex flex-col items-center gap-2 group"
-                title={tech.name}
-              >
+              <li key={tech.name} className="flex flex-col items-center gap-2 group" title={tech.name}>
                 <span className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white border border-[var(--border)] shadow-sm group-hover:shadow-md group-hover:-translate-y-1 transition-all duration-200 flex items-center justify-center p-3">
                   <Image
                     src={getAssetUrl(tech.icon)}
@@ -1100,7 +1159,7 @@ export default function VoiSageProductPage() {
       </section>
 
       {/* ========================================================================= */}
-      {/* 7. OFFICIAL PLATFORM SPOTLIGHT BANNER (https://voisage.in/)               */}
+      {/* 7. OFFICIAL PLATFORM BANNER (https://voisage.in/)                         */}
       {/* ========================================================================= */}
       <section className="py-12 sm:py-16 border-b border-[var(--border)] bg-[var(--surface)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1108,14 +1167,13 @@ export default function VoiSageProductPage() {
             <div className="space-y-2.5 max-w-2xl relative z-10">
               <div className="inline-flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-widest text-sky-400">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>Official Product Website</span>
+                <span>A little less ringing. A lot more room for your day.</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight font-display">
-                Explore VoiSage AI Live at{' '}
-                <span className="text-sky-400">voisage.in</span>
+                Explore VoiSage AI Live at <span className="text-sky-400">voisage.in</span>
               </h2>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Visit the dedicated VoiSage AI website to learn more about onboarding, live screening workflows, and pricing updates, or connect with our Tech22Blocks engineers for custom SIP/CRM enterprise deployments.
+                Visit the official VoiSage AI website to preview audio conversations, join early access, or connect with our Tech22Blocks team for custom SIP/CRM enterprise rollouts.
               </p>
             </div>
 
@@ -1124,7 +1182,7 @@ export default function VoiSageProductPage() {
                 href={VOISAGE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-3.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs sm:text-sm font-extrabold transition-all shadow-lg inline-flex items-center gap-2"
+                className="px-6 py-3.5 rounded-xl bg-[#087bff] hover:bg-sky-500 text-white text-xs sm:text-sm font-extrabold transition-all shadow-lg inline-flex items-center gap-2"
               >
                 <Globe className="w-4 h-4" />
                 <span>Visit https://voisage.in/</span>
@@ -1143,24 +1201,24 @@ export default function VoiSageProductPage() {
       </section>
 
       {/* ========================================================================= */}
-      {/* 8. PRODUCT FAQ ACCORDION                                                  */}
+      {/* 8. AUTHENTIC VOISAGE FAQS (FROM https://voisage.in/)                      */}
       {/* ========================================================================= */}
       <section className="py-14 sm:py-20 bg-[var(--surface-elevated)] border-b border-[var(--border)]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
             <div className="mb-2.5">
               <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
-                Product Clarity
+                A Few Things You Might Ask
               </span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-[var(--text-primary)] tracking-tight font-display">
-              <StaggeredText text="VoiSage AI" />{' '}
-              <StaggeredText text="Questions" isShimmer />
+              <StaggeredText text="Good questions." />{' '}
+              <StaggeredText text="Clear answers." isShimmer />
             </h2>
           </div>
 
           <div className="space-y-3.5">
-            {VOISAGE_FAQS.map((faq, idx) => {
+            {VOISAGE_REAL_FAQS.map((faq, idx) => {
               const isOpen = openFaqIndex === idx;
               return (
                 <div

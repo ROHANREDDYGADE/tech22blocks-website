@@ -43,6 +43,7 @@ export default function WebAppServicePage() {
 
   // 2. Web Application Development Services 3D Cover Flow State
   const [activeServiceFlow, setActiveServiceFlow] = useState<number>(2);
+  const [isServiceFlowPaused, setIsServiceFlowPaused] = useState<boolean>(false);
   const serviceFlowRef = useRef<HTMLDivElement>(null);
   const dragStartX = useRef<number | null>(null);
   const dragMoved = useRef<boolean>(false);
@@ -167,10 +168,20 @@ export default function WebAppServicePage() {
     },
   ];
 
+  // Auto-advance Web Services Cover Flow every 1.8s (pauses on hover/drag)
+  useEffect(() => {
+    if (isServiceFlowPaused) return;
+    const timer = window.setInterval(() => {
+      setActiveServiceFlow((prev) => (prev + 1) % webServices.length);
+    }, 1800);
+    return () => window.clearInterval(timer);
+  }, [isServiceFlowPaused, webServices.length]);
+
   // Cover Flow Navigation Handlers
   const goServiceFlow = useCallback(
     (idx: number) => {
-      setActiveServiceFlow(Math.max(0, Math.min(webServices.length - 1, idx)));
+      const len = webServices.length;
+      setActiveServiceFlow(((idx % len) + len) % len);
     },
     [webServices.length]
   );
@@ -741,7 +752,7 @@ export default function WebAppServicePage() {
                 <i />
               </span>
 
-              <span className="wd-url font-mono">nexusflow.tech22blocks.com</span>
+              <span className="wd-url font-mono">aparnanursinghome.in</span>
 
               <div aria-label="Preview size" className="wd-sizes" role="group">
                 <button
@@ -866,113 +877,130 @@ export default function WebAppServicePage() {
 
           {/* 3D Cover Flow Carousel (.ms-flow) */}
           <div
-            ref={serviceFlowRef}
-            className="ms-flow focus:outline-none"
-            tabIndex={0}
-            onKeyDown={handleFlowKeyDown}
-            onPointerDown={handleFlowPointerDown}
-            onPointerMove={handleFlowPointerMove}
-            onPointerUp={handleFlowPointerUp}
-            onPointerCancel={handleFlowPointerUp}
-            onPointerLeave={handleFlowPointerUp}
+            onMouseEnter={() => setIsServiceFlowPaused(true)}
+            onMouseLeave={() => setIsServiceFlowPaused(false)}
+            onFocusCapture={() => setIsServiceFlowPaused(true)}
+            onBlurCapture={() => setIsServiceFlowPaused(false)}
           >
-            <ul className="ms-flow-track">
-              {webServices.map((svc, idx) => {
-                const off = idx - activeServiceFlow;
-                const abs = Math.abs(off);
-                const isFar = abs > 3;
+            <div
+              ref={serviceFlowRef}
+              className="ms-flow focus:outline-none"
+              tabIndex={0}
+              onKeyDown={handleFlowKeyDown}
+              onPointerDown={(e) => {
+                setIsServiceFlowPaused(true);
+                handleFlowPointerDown(e);
+              }}
+              onPointerMove={handleFlowPointerMove}
+              onPointerUp={() => {
+                handleFlowPointerUp();
+                setIsServiceFlowPaused(false);
+              }}
+              onPointerCancel={() => {
+                handleFlowPointerUp();
+                setIsServiceFlowPaused(false);
+              }}
+              onPointerLeave={() => {
+                handleFlowPointerUp();
+                setIsServiceFlowPaused(false);
+              }}
+            >
+              <ul className="ms-flow-track">
+                {webServices.map((svc, idx) => {
+                  const off = idx - activeServiceFlow;
+                  const abs = Math.abs(off);
+                  const isFar = abs > 3;
 
-                return (
-                  <li
-                    key={idx}
-                    onClick={() => {
-                      if (!dragMoved.current && idx !== activeServiceFlow) {
-                        goServiceFlow(idx);
+                  return (
+                    <li
+                      key={idx}
+                      onClick={() => {
+                        if (!dragMoved.current && idx !== activeServiceFlow) {
+                          goServiceFlow(idx);
+                        }
+                      }}
+                      className={`ms-flow-card ${isFar ? 'far' : ''}`}
+                      aria-hidden={off !== 0}
+                      style={
+                        {
+                          '--off': off,
+                          '--abs': abs,
+                          transform: `translateX(calc(${off} * 58%)) translateZ(calc(${abs} * -170px)) rotateY(calc(${off} * -38deg))`,
+                          opacity: isFar ? 0 : Math.max(0, 1 - abs * 0.22),
+                          zIndex: Math.max(1, 20 - abs),
+                          filter: `brightness(${Math.max(0.45, 1 - abs * 0.14)})`,
+                        } as React.CSSProperties
                       }
-                    }}
-                    className={`ms-flow-card ${isFar ? 'far' : ''}`}
-                    aria-hidden={off !== 0}
-                    style={
-                      {
-                        '--off': off,
-                        '--abs': abs,
-                        transform: `translateX(calc(${off} * 58%)) translateZ(calc(${abs} * -170px)) rotateY(calc(${off} * -38deg))`,
-                        opacity: isFar ? 0 : Math.max(0, 1 - abs * 0.22),
-                        zIndex: Math.max(1, 20 - abs),
-                        filter: `brightness(${Math.max(0.45, 1 - abs * 0.14)})`,
-                      } as React.CSSProperties
-                    }
-                  >
-                    <Image
-                      src={getAssetUrl(svc.image)}
-                      alt={svc.title}
-                      fill
-                      sizes="(max-width: 640px) 250px, 420px"
-                      className="object-cover"
-                      priority={idx === 2}
-                    />
-                    <b>{svc.title}</b>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-
-          {/* Synchronized Side-by-Side / Center Caption Controls matching Mobile App page */}
-          <div className="max-w-2xl mx-auto mt-8 flex flex-col items-center">
-            <div className="flex items-center justify-between w-full gap-4">
-              <button
-                type="button"
-                onClick={() => goServiceFlow(activeServiceFlow - 1)}
-                disabled={activeServiceFlow === 0}
-                className="w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--text-primary)] disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-sm flex-shrink-0"
-                aria-label="Previous web development service"
-              >
-                <ChevronLeft className="w-5 h-5" />
-              </button>
-
-              <div className="text-center px-2 sm:px-4 flex-1">
-                <h3 className="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] font-display">
-                  {webServices[activeServiceFlow]?.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-2 leading-relaxed">
-                  {webServices[activeServiceFlow]?.desc}
-                </p>
-                <Link
-                  href="/contact/"
-                  className="mt-3 inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[var(--accent)] hover:underline"
-                >
-                  <span>{webServices[activeServiceFlow]?.cta}</span>
-                  <span aria-hidden="true">→</span>
-                </Link>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => goServiceFlow(activeServiceFlow + 1)}
-                disabled={activeServiceFlow === webServices.length - 1}
-                className="w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--text-primary)] disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-sm flex-shrink-0"
-                aria-label="Next web development service"
-              >
-                <ChevronRight className="w-5 h-5" />
-              </button>
+                    >
+                      <Image
+                        src={getAssetUrl(svc.image)}
+                        alt={svc.title}
+                        fill
+                        sizes="(max-width: 640px) 250px, 420px"
+                        className="object-cover"
+                        priority={idx === 2}
+                      />
+                      <b>{svc.title}</b>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
 
-            {/* Dots */}
-            <div className="flex items-center justify-center gap-2 mt-6">
-              {webServices.map((_, dotIdx) => (
+            {/* Synchronized Side-by-Side / Center Caption Controls matching Mobile App page */}
+            <div className="max-w-2xl mx-auto mt-8 flex flex-col items-center">
+              <div className="flex items-center justify-between w-full gap-4">
                 <button
-                  key={dotIdx}
                   type="button"
-                  onClick={() => goServiceFlow(dotIdx)}
-                  className={`h-2 rounded-full transition-all ${
-                    dotIdx === activeServiceFlow
-                      ? 'w-6 bg-[var(--accent)]'
-                      : 'w-2 bg-[var(--border)] hover:bg-[var(--text-muted)]'
-                  }`}
-                  aria-label={`Jump to service ${dotIdx + 1}`}
-                />
-              ))}
+                  onClick={() => goServiceFlow(activeServiceFlow - 1)}
+                  className="w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--text-primary)] transition-all shadow-sm flex-shrink-0 cursor-pointer"
+                  aria-label="Previous web development service"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+
+                <div className="text-center px-2 sm:px-4 flex-1">
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] font-display">
+                    {webServices[activeServiceFlow]?.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-2 leading-relaxed">
+                    {webServices[activeServiceFlow]?.desc}
+                  </p>
+                  <Link
+                    href="/contact/"
+                    className="mt-3 inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[var(--accent)] hover:underline"
+                  >
+                    <span>{webServices[activeServiceFlow]?.cta}</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => goServiceFlow(activeServiceFlow + 1)}
+                  className="w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--text-primary)] transition-all shadow-sm flex-shrink-0 cursor-pointer"
+                  aria-label="Next web development service"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
+              </div>
+
+              {/* Dots */}
+              <div className="flex items-center justify-center gap-2 mt-6">
+                {webServices.map((_, dotIdx) => (
+                  <button
+                    key={dotIdx}
+                    type="button"
+                    onClick={() => goServiceFlow(dotIdx)}
+                    className={`h-2 rounded-full transition-all cursor-pointer ${
+                      dotIdx === activeServiceFlow
+                        ? 'w-6 bg-[var(--accent)]'
+                        : 'w-2 bg-[var(--border)] hover:bg-[var(--text-muted)]'
+                    }`}
+                    aria-label={`Jump to service ${dotIdx + 1}`}
+                  />
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -1282,7 +1310,7 @@ export default function WebAppServicePage() {
       </section>
 
       {/* ========================================================================= */}
-      {/* 5. OUR WORKS (ONLY 2 DUMMY ITEMS SIMILAR TO REFERENCE)                    */}
+      {/* 5. OUR WORKS (REAL LIVE CLIENT DEPLOYMENTS LINKED TO PORTFOLIO)           */}
       {/* ========================================================================= */}
       <section
         id="our-works"
@@ -1292,7 +1320,7 @@ export default function WebAppServicePage() {
           <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-20">
             <div className="mb-2">
               <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
-                Selected Concept Works
+                Live Client Deployments
               </span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-[var(--text-primary)] tracking-tight font-display mb-3">
@@ -1300,13 +1328,12 @@ export default function WebAppServicePage() {
               <StaggeredText text="Works" isShimmer />
             </h2>
             <p className="text-xs sm:text-sm lg:text-base text-[var(--text-muted)] leading-relaxed">
-              Web platforms and enterprise systems designed with clean UX and sub-second response
-              times.
+              Production websites and D2C storefronts engineered for patient trust, conversion speed, and organic search visibility.
             </p>
           </div>
 
           <div className="space-y-16 sm:space-y-24">
-            {/* DUMMY WORK 01 */}
+            {/* LIVE CLIENT WORK 01: Aparna Nursing Home */}
             <article className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
               <div className="lg:col-span-6">
                 <div className="wd-browser-window relative group">
@@ -1317,63 +1344,49 @@ export default function WebAppServicePage() {
                       <span className="bg-emerald-500/80" />
                     </div>
                     <span className="text-xs font-mono text-[var(--text-muted)]">
-                      nexusflow.tech22blocks.com
+                      aparnanursinghome.in
                     </span>
                     <span className="text-[10px] font-mono text-emerald-500 font-bold">
-                      ● DUMMY WORK 01
+                      ● LIVE CLIENT 01
                     </span>
                   </div>
 
-                  {/* Interactive Vertical Scrollable Preview Window */}
+                  {/* Interactive Preview Window */}
                   <div className="bg-slate-950 p-5 sm:p-6 text-white space-y-4 h-[340px] overflow-y-auto scrollbar-thin">
                     <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-                      <div>
-                        <div className="text-xs text-slate-400">Enterprise B2B Portal</div>
-                        <div className="text-base font-bold">NexusFlow Industrial Portal</div>
+                      <div className="inline-flex items-center bg-white/95 px-2.5 py-1 rounded-lg">
+                        <Image
+                          src={getAssetUrl('/images/clients/aparna-logo.png')}
+                          alt="Aparna Nursing Home"
+                          width={130}
+                          height={32}
+                          className="h-6 w-auto object-contain"
+                        />
                       </div>
                       <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/20 text-emerald-400">
-                        Sub-0.6s LCP
+                        24/7 Emergency Ready
                       </span>
+                    </div>
+
+                    <div className="relative h-36 rounded-xl overflow-hidden border border-slate-800">
+                      <Image
+                        src={getAssetUrl('/images/clients/aparna-clinic-hero.png')}
+                        alt="Aparna Nursing Home Women's & Fertility Care"
+                        fill
+                        sizes="480px"
+                        className="object-cover object-center"
+                      />
                     </div>
 
                     <div className="grid grid-cols-2 gap-3 text-xs font-mono">
                       <div className="p-3 rounded-lg bg-slate-900 border border-slate-800">
-                        <div className="text-slate-400 text-[10px]">Real-Time Catalog</div>
-                        <div className="font-bold text-white text-sm mt-1">12,400+ SKUs</div>
+                        <div className="text-slate-400 text-[10px]">Clinical Verticals</div>
+                        <div className="font-bold text-white text-sm mt-1">IVF, Maternity &amp; Laparoscopy</div>
                       </div>
                       <div className="p-3 rounded-lg bg-slate-900 border border-slate-800">
-                        <div className="text-slate-400 text-[10px]">Auto Invoicing</div>
-                        <div className="font-bold text-white text-sm mt-1">Stripe Webhooks</div>
+                        <div className="text-slate-400 text-[10px]">OP Hours</div>
+                        <div className="font-bold text-white text-sm mt-1">11:00 AM – 7:00 PM</div>
                       </div>
-                    </div>
-
-                    <div className="p-3.5 rounded-lg bg-slate-900 border border-slate-800 space-y-2 text-xs">
-                      <div className="flex items-center justify-between font-bold text-slate-200">
-                        <span>Wholesale Order Pipeline</span>
-                        <span className="text-sky-400">Active Sync</span>
-                      </div>
-                      <div className="space-y-1.5 text-[11px] text-slate-400 font-mono">
-                        <div className="flex justify-between">
-                          <span>PO #8821 — Bulk Switchgear</span>
-                          <span className="text-emerald-400">Dispatched</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span>PO #8822 — Grid Controllers</span>
-                          <span className="text-amber-400">Processing</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span>PO #8823 — Telemetry Gateways</span>
-                          <span className="text-sky-400">Quoted</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="p-3.5 rounded-lg bg-slate-900 border border-slate-800 text-xs space-y-1">
-                      <div className="font-bold text-slate-200">Multi-Role Access Control</div>
-                      <p className="text-[11px] text-slate-400 leading-relaxed">
-                        Department buyer budgets, manager sign-off gates, and instant ERP inventory
-                        reservations.
-                      </p>
                     </div>
                   </div>
                 </div>
@@ -1384,15 +1397,13 @@ export default function WebAppServicePage() {
                   01
                 </span>
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--accent)] block">
-                  Enterprise Portal &amp; B2B SaaS
+                  Healthcare &amp; Fertility Web Platform
                 </span>
                 <h3 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] font-display tracking-tight">
-                  NexusFlow Enterprise Portal
+                  Aparna Nursing Home
                 </h3>
                 <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
-                  A high-throughput B2B customer self-service platform engineered to replace manual
-                  email ordering with live wholesale pricing, automated invoicing, and multi-tier
-                  team permissions.
+                  A responsive, trust-driven digital hospital platform for Hanamkonda&apos;s established women&apos;s healthcare and fertility center (Est. 2014)—structuring IVF/IUI treatments, doctor consultation timings, and instant appointment flows.
                 </p>
 
                 <div className="pt-2">
@@ -1401,35 +1412,47 @@ export default function WebAppServicePage() {
                   </div>
                   <dl className="space-y-1 border-t border-[var(--border)] pt-2 text-xs sm:text-sm">
                     <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 py-1.5 border-b border-[var(--border)]/60">
-                      <dt className="font-bold text-[var(--text-primary)] col-span-1">Catalog</dt>
+                      <dt className="font-bold text-[var(--text-primary)] col-span-1">Specialties</dt>
                       <dd className="text-[var(--text-muted)] col-span-2 sm:col-span-3">
-                        Real-time stock, tiered wholesale pricing &amp; backorders
+                        Fertility Care (IVF/ICSI), Maternity, Minimally Invasive Surgery &amp; Gynaecology
                       </dd>
                     </div>
                     <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 py-1.5 border-b border-[var(--border)]/60">
-                      <dt className="font-bold text-[var(--text-primary)] col-span-1">Invoicing</dt>
+                      <dt className="font-bold text-[var(--text-primary)] col-span-1">Appointments</dt>
                       <dd className="text-[var(--text-muted)] col-span-2 sm:col-span-3">
-                        Instant PDF billing generation &amp; Stripe payment gateway
+                        Mobile-friendly patient booking &amp; 24/7 emergency access routing
                       </dd>
                     </div>
                     <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 py-1.5 border-b border-[var(--border)]/60">
-                      <dt className="font-bold text-[var(--text-primary)] col-span-1">Security</dt>
+                      <dt className="font-bold text-[var(--text-primary)] col-span-1">Local SEO</dt>
                       <dd className="text-[var(--text-muted)] col-span-2 sm:col-span-3">
-                        Multi-tenant isolation &amp; role-based RBAC permissions
-                      </dd>
-                    </div>
-                    <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 py-1.5 border-b border-[var(--border)]/60">
-                      <dt className="font-bold text-[var(--text-primary)] col-span-1">Speed</dt>
-                      <dd className="text-[var(--text-muted)] col-span-2 sm:col-span-3">
-                        Sub-second LCP (0.6s) across global edge CDN
+                        Structured doctor directory &amp; regional Warangal/Hanamkonda visibility
                       </dd>
                     </div>
                   </dl>
                 </div>
+
+                <div className="pt-3 flex flex-wrap items-center gap-3">
+                  <Link
+                    href="/portfolio/#aparna-nursing-home"
+                    className="btn-offset inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-mono font-bold uppercase tracking-wider shadow-sm"
+                  >
+                    <span>View Case Study</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                  <a
+                    href="https://aparnanursinghome.in/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[var(--surface-elevated)] hover:bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--accent)] text-xs font-mono font-semibold text-[var(--text-primary)] transition-all"
+                  >
+                    <span>Visit aparnanursinghome.in</span>
+                  </a>
+                </div>
               </div>
             </article>
 
-            {/* DUMMY WORK 02 */}
+            {/* LIVE CLIENT WORK 02: Bare Boho Living */}
             <article className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
               <div className="lg:col-span-6 lg:order-2">
                 <div className="wd-browser-window">
@@ -1440,44 +1463,46 @@ export default function WebAppServicePage() {
                       <span className="bg-emerald-500/80" />
                     </div>
                     <span className="text-xs font-mono text-[var(--text-muted)]">
-                      analytics.tech22blocks.com
+                      bareboholiving.com
                     </span>
                     <span className="text-[10px] font-mono text-emerald-500 font-bold">
-                      ● DUMMY WORK 02
+                      ● LIVE CLIENT 02
                     </span>
                   </div>
 
                   <div className="bg-slate-950 p-5 sm:p-6 text-white space-y-4 h-[340px] overflow-y-auto scrollbar-thin">
                     <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-                      <div>
-                        <div className="text-xs text-slate-400">BI Telemetry Platform</div>
-                        <div className="text-base font-bold">ApexAnalytics Cloud Console</div>
-                      </div>
+                      <Image
+                        src={getAssetUrl('/images/clients/bareboho-logo-white.png')}
+                        alt="Bare Boho Living"
+                        width={120}
+                        height={32}
+                        className="h-7 w-auto object-contain"
+                      />
                       <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-sky-500/20 text-sky-400">
-                        100k+ Pts/Sec
+                        #1 ChatGPT GEO Pick
                       </span>
+                    </div>
+
+                    <div className="relative h-36 rounded-xl overflow-hidden border border-slate-800">
+                      <Image
+                        src={getAssetUrl('/images/clients/bareboho-decor.png')}
+                        alt="Bare Boho Living Handcrafted Decor Storefront"
+                        fill
+                        sizes="480px"
+                        className="object-cover object-center"
+                      />
                     </div>
 
                     <div className="grid grid-cols-2 gap-3 text-xs font-mono">
                       <div className="p-3 rounded-lg bg-slate-900 border border-slate-800">
-                        <div className="text-slate-400 text-[10px]">Vector Rendering</div>
-                        <div className="font-bold text-white text-sm mt-1">60 FPS Smooth</div>
+                        <div className="text-slate-400 text-[10px]">ScamAdviser Score</div>
+                        <div className="font-bold text-emerald-400 text-sm mt-1">66% &rarr; 70%+ Lift</div>
                       </div>
                       <div className="p-3 rounded-lg bg-slate-900 border border-slate-800">
-                        <div className="text-slate-400 text-[10px]">Uptime SLA</div>
-                        <div className="font-bold text-white text-sm mt-1">99.99% Global</div>
+                        <div className="text-slate-400 text-[10px]">APIVoid Rating</div>
+                        <div className="font-bold text-white text-sm mt-1">80% Credibility</div>
                       </div>
-                    </div>
-
-                    <div className="p-3.5 rounded-lg bg-slate-900 border border-slate-800 space-y-2 text-xs">
-                      <div className="flex items-center justify-between font-bold text-slate-200">
-                        <span>Automated Compliance Digest</span>
-                        <span className="text-emerald-400">SOC2 Ready</span>
-                      </div>
-                      <p className="text-[11px] text-slate-400 leading-relaxed">
-                        Weekly scheduled PDF executive reports, multi-currency rollups, and live
-                        filter bookmarks across distributed cloud nodes.
-                      </p>
                     </div>
                   </div>
                 </div>
@@ -1488,14 +1513,13 @@ export default function WebAppServicePage() {
                   02
                 </span>
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--accent)] block">
-                  Analytics &amp; Cloud Platform
+                  D2C E-Commerce Storefront · SEO &amp; TrustOps
                 </span>
                 <h3 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] font-display tracking-tight">
-                  ApexAnalytics SaaS Platform
+                  Bare Boho Living
                 </h3>
                 <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
-                  A real-time telemetry and reporting web application processing daily streaming
-                  metrics with interactive charts, instant filtering, and automated team exports.
+                  Scaled organic store authority, elevated ScamAdviser domain trust from 66% to 70%+ in Month 1, and implemented Generative Engine Optimization (GEO) positioning Bare Boho Living as #1 in ChatGPT sustainable boho décor recommendations.
                 </p>
 
                 <div className="pt-2">
@@ -1504,30 +1528,42 @@ export default function WebAppServicePage() {
                   </div>
                   <dl className="space-y-1 border-t border-[var(--border)] pt-2 text-xs sm:text-sm">
                     <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 py-1.5 border-b border-[var(--border)]/60">
-                      <dt className="font-bold text-[var(--text-primary)] col-span-1">Engine</dt>
+                      <dt className="font-bold text-[var(--text-primary)] col-span-1">TrustOps</dt>
                       <dd className="text-[var(--text-muted)] col-span-2 sm:col-span-3">
-                        100k+ data points rendered with responsive vector charts
+                        Business verification, security signals &amp; ScamAdviser trust recovery
                       </dd>
                     </div>
                     <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 py-1.5 border-b border-[var(--border)]/60">
-                      <dt className="font-bold text-[var(--text-primary)] col-span-1">Reporting</dt>
+                      <dt className="font-bold text-[var(--text-primary)] col-span-1">AI GEO</dt>
                       <dd className="text-[var(--text-muted)] col-span-2 sm:col-span-3">
-                        Multi-parameter filtering &amp; scheduled CSV/PDF export
+                        Structured eco-friendly &amp; COD attributes ranked #1 in ChatGPT
                       </dd>
                     </div>
                     <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 py-1.5 border-b border-[var(--border)]/60">
-                      <dt className="font-bold text-[var(--text-primary)] col-span-1">Caching</dt>
+                      <dt className="font-bold text-[var(--text-primary)] col-span-1">Store SEO</dt>
                       <dd className="text-[var(--text-muted)] col-span-2 sm:col-span-3">
-                        Global Edge KV caching for sub-50ms query responses
-                      </dd>
-                    </div>
-                    <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 py-1.5 border-b border-[var(--border)]/60">
-                      <dt className="font-bold text-[var(--text-primary)] col-span-1">Audit</dt>
-                      <dd className="text-[var(--text-muted)] col-span-2 sm:col-span-3">
-                        Append-only immutable action log across teams
+                        Category optimization across wall decor, swings, lighting &amp; furniture
                       </dd>
                     </div>
                   </dl>
+                </div>
+
+                <div className="pt-3 flex flex-wrap items-center gap-3">
+                  <Link
+                    href="/portfolio/#bare-boho-living"
+                    className="btn-offset inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-mono font-bold uppercase tracking-wider shadow-sm"
+                  >
+                    <span>View Case Study</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                  <a
+                    href="https://www.bareboholiving.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[var(--surface-elevated)] hover:bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--accent)] text-xs font-mono font-semibold text-[var(--text-primary)] transition-all"
+                  >
+                    <span>Visit bareboholiving.com</span>
+                  </a>
                 </div>
               </div>
             </article>

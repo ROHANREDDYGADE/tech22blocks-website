@@ -11,10 +11,13 @@ import {
   Lock,
   Layers,
   Gauge,
+  TrendingUp,
+  Search,
+  Sparkles,
 } from 'lucide-react';
 
 interface ServiceHeroShowcaseProps {
-  slug: 'uiux-design' | 'custom-software' | 'it-consulting' | 'web3';
+  slug: 'uiux-design' | 'custom-software' | 'it-consulting' | 'web3' | 'digital-marketing';
   spotlightImage: string;
 }
 
@@ -34,6 +37,9 @@ export default function ServiceHeroShowcase({ slug, spotlightImage }: ServiceHer
 
   // Web3 Protocol Switcher State
   const [web3Mode, setWeb3Mode] = useState<number>(0);
+
+  // Digital Marketing SEO / GEO / Trust Switcher State
+  const [mktMode, setMktMode] = useState<number>(0);
 
   useEffect(() => {
     if (slug !== 'uiux-design') return;
@@ -456,7 +462,110 @@ export default function ServiceHeroShowcase({ slug, spotlightImage }: ServiceHer
   }
 
   // -------------------------------------------------------------------------
-  // 4. WEB3: Interactive Smart Contract & Node Telemetry Console
+  // 4. DIGITAL MARKETING: Live Branded SERP, GEO AI Search & TrustOps Console
+  // -------------------------------------------------------------------------
+  if (slug === 'digital-marketing') {
+    const mktModes = [
+      {
+        label: 'Branded SERP',
+        badge: '90-Day Result',
+        metrics: [
+          { k: 'Official Brand Rank', v: 'Pos #1' },
+          { k: 'Branded Sitelinks', v: '5 Active' },
+          { k: 'Time to Resolve', v: '2–3 Months' },
+        ],
+        note: 'Replaced unrelated keyword confusion with official domain sitelinks and structured category visibility.',
+      },
+      {
+        label: 'GEO AI Search',
+        badge: 'ChatGPT Ready',
+        metrics: [
+          { k: 'AI Engine Pick', v: '#1 Brand' },
+          { k: 'Citation Share', v: 'Primary' },
+          { k: 'Intent Coverage', v: 'High-Intent' },
+        ],
+        note: 'Structured brand ethics, materials, and product authority so conversational AI recommends your brand.',
+      },
+      {
+        label: 'Trust ScoreOps',
+        badge: 'Verified Safe',
+        metrics: [
+          { k: 'ScamAdviser Lift', v: '66% → 70%+' },
+          { k: 'APIVoid Rating', v: '80%+ Clean' },
+          { k: 'Schema Health', v: '100% Valid' },
+        ],
+        note: 'Strengthens domain credibility, merchant trust signals, and Search Console indexing while protecting rank.',
+      },
+    ];
+    const currentMkt = mktModes[mktMode];
+
+    return (
+      <div className="w-full max-w-[480px] mx-auto rounded-3xl bg-[var(--surface-elevated)] border border-[var(--border)] p-5 sm:p-6 shadow-2xl">
+        <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-[var(--border)]">
+          <div className="flex items-center gap-2">
+            <TrendingUp className="w-4 h-4 text-[var(--accent)]" />
+            <span className="font-mono text-xs font-bold text-[var(--text-primary)]">
+              seo-geo-growth-telemetry
+            </span>
+          </div>
+          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-500 border border-emerald-500/25">
+            {currentMkt.badge}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-3 gap-2 mb-4">
+          {mktModes.map((m, idx) => (
+            <button
+              key={m.label}
+              type="button"
+              onClick={() => setMktMode(idx)}
+              className={`px-2 py-2 rounded-xl text-[11px] font-mono font-bold transition-all cursor-pointer border ${
+                mktMode === idx
+                  ? 'bg-[var(--accent)] text-white border-[var(--accent)] shadow-md'
+                  : 'bg-[var(--surface)] text-[var(--text-muted)] border-[var(--border)] hover:text-[var(--text-primary)]'
+              }`}
+            >
+              {m.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-3 gap-2.5 mb-4">
+          {currentMkt.metrics.map((m) => (
+            <div
+              key={m.k}
+              className="p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-center"
+            >
+              <div className="text-[10px] font-mono text-[var(--text-muted)]">{m.k}</div>
+              <div className="text-xs sm:text-sm font-extrabold font-mono text-[var(--text-primary)] mt-1">
+                {m.v}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="p-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] flex items-start gap-2.5">
+          {mktMode === 1 ? (
+            <Sparkles className="w-4 h-4 text-[var(--accent)] flex-shrink-0 mt-0.5" />
+          ) : (
+            <Search className="w-4 h-4 text-[var(--accent)] flex-shrink-0 mt-0.5" />
+          )}
+          <p className="text-xs text-[var(--text-muted)] leading-relaxed">{currentMkt.note}</p>
+        </div>
+
+        <div className="mt-4 pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs font-mono">
+          <span className="text-[var(--text-muted)]">Data Ownership:</span>
+          <span className="text-emerald-500 font-bold flex items-center gap-1">
+            <CheckCircle2 className="w-3.5 h-3.5" />
+            <span>100% First-Party GSC + GA4</span>
+          </span>
+        </div>
+      </div>
+    );
+  }
+
+  // -------------------------------------------------------------------------
+  // 5. WEB3: Interactive Smart Contract & Node Telemetry Console
   // -------------------------------------------------------------------------
   const web3Modes = [
     {

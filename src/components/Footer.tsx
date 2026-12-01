@@ -76,7 +76,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Services — Exactly the 6 Official Services */}
+          {/* Services — All 7 Official Services */}
           <div className="space-y-4">
             <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-white">Our Services</h3>
             <ul className="space-y-2.5 text-sm">
@@ -87,6 +87,7 @@ export default function Footer() {
                 { href: '/services/custom-software/', label: 'Custom Software Development' },
                 { href: '/services/it-consulting/', label: 'IT Consulting & Advisory' },
                 { href: '/services/web3/', label: 'Web3.0 (Coming Soon)' },
+                { href: '/services/digital-marketing/', label: 'Digital Marketing & SEO / GEO' },
               ].map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="text-sky-100/90 hover:text-white hover:translate-x-0.5 inline-block transition-all duration-150">

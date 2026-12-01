@@ -4,7 +4,7 @@ import React, { useRef, useState } from 'react';
 import { HotspotNode } from '@/data/serviceInteractiveConfig';
 
 interface ServiceBlueprintDiagramProps {
-  slug: 'uiux-design' | 'custom-software' | 'it-consulting' | 'web3';
+  slug: 'uiux-design' | 'custom-software' | 'it-consulting' | 'web3' | 'digital-marketing';
   hotspots: HotspotNode[];
 }
 
@@ -73,6 +73,15 @@ export default function ServiceBlueprintDiagram({
       subHeader: 'ERC-4337 + Safe',
       rightTopTitle: 'RPC Mesh',
       pillColors: ['#0A85B1', '#7C3AED', '#38BDF8'],
+    },
+    'digital-marketing': {
+      score: '98',
+      topLabel: 'SEO + GEO',
+      bottomLabel: '#1 Brand',
+      mainHeader: 'Organic Search, Trust & GEO Engine',
+      subHeader: 'Schema + E-E-A-T + AI Citations',
+      rightTopTitle: 'SERP Live',
+      pillColors: ['#0A85B1', '#10B981', '#F59E0B'],
     },
   }[slug];
 

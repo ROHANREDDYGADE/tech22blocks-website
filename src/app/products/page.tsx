@@ -5,7 +5,6 @@ import Image from 'next/image';
 import {
   ArrowRight,
   ArrowUpRight,
-  ChevronRight,
   Cpu,
   ExternalLink,
   Globe,
@@ -78,35 +77,25 @@ export default function ProductsPage() {
               When we encounter deep daily operational frustrations, we build technology to solve them. Here is a look at what our engineering team is actively building.
             </p>
 
-            {/* Quick Navigation & Breadcrumb */}
-            <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
-              <div className="flex flex-wrap items-center gap-3">
-                <a
-                  href="#featured-products"
-                  className="btn-offset px-5 py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] shadow-md shadow-[var(--accent)]/20 transition-all inline-flex items-center gap-2"
-                >
-                  <span>Explore Our Products</span>
-                  <ArrowRight className="w-4 h-4" />
-                </a>
-                <a
-                  href="https://voisage.in/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold text-[var(--text-primary)] bg-[var(--surface-elevated)] hover:bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--accent)] transition-all inline-flex items-center gap-2"
-                >
-                  <Globe className="w-4 h-4 text-[var(--accent)]" />
-                  <span>voisage.in</span>
-                  <ExternalLink className="w-3.5 h-3.5 text-[var(--text-muted)]" />
-                </a>
-              </div>
-
-              <div className="flex items-center gap-2 text-xs font-mono text-[var(--text-muted)]">
-                <Link href="/" className="hover:text-[var(--accent)] transition-colors">
-                  Home
-                </Link>
-                <ChevronRight className="w-3 h-3 text-[var(--border)]" />
-                <span className="text-[var(--text-primary)] font-bold">Products</span>
-              </div>
+            {/* Quick Navigation Actions */}
+            <div className="pt-2 flex flex-wrap items-center gap-3">
+              <a
+                href="#featured-products"
+                className="btn-offset px-5 py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] shadow-md shadow-[var(--accent)]/20 transition-all inline-flex items-center gap-2"
+              >
+                <span>Explore Our Products</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+              <a
+                href="https://voisage.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold text-[var(--text-primary)] bg-[var(--surface-elevated)] hover:bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--accent)] transition-all inline-flex items-center gap-2"
+              >
+                <Globe className="w-4 h-4 text-[var(--accent)]" />
+                <span>voisage.in</span>
+                <ExternalLink className="w-3.5 h-3.5 text-[var(--text-muted)]" />
+              </a>
             </div>
           </div>
         </div>

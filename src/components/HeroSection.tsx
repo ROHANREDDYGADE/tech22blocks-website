@@ -36,10 +36,10 @@ export default function HeroSection() {
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-center">
           
           {/* Left Column: Premium Architectural Typography */}
-          <div className="lg:col-span-7 space-y-8 lg:space-y-9">
+          <div className="md:col-span-7 space-y-8 lg:space-y-9">
 
             {/* Core Typography with Stagger and Clean Leading */}
             <div className="space-y-5 group/heading">
@@ -84,31 +84,20 @@ export default function HeroSection() {
 
           </div>
 
-          {/* Right Column: 3D Gyroscopic Star Engine (Desktop view, Intact via CSS Keyframes) */}
-          <div className="hidden lg:flex lg:col-span-5 justify-center relative">
-            
-            {/* Radial Vignette directly behind the Star Engine */}
-            <div 
-              className="absolute inset-0 pointer-events-none rounded-full"
-              style={{
-                background: 'radial-gradient(circle at 50% 50%, transparent 15%, var(--canvas) 75%)',
-                filter: 'blur(10px)',
-              }}
+          {/* Right Column: Interactive Rotating 3D Woven Star Engine (All Screens) */}
+          <div className="md:col-span-5 flex justify-center relative mt-2 md:mt-0">
+            {/* Soft Ambient Aura */}
+            <div
+              className="w-[220px] h-[220px] md:w-[320px] md:h-[320px] lg:w-[480px] lg:h-[480px] absolute bg-sky-500/[0.12] rounded-full blur-[90px] pointer-events-none"
               aria-hidden="true"
             />
 
-            {/* Soft Ambient Aura */}
-            <div 
-              className="absolute w-[300px] h-[300px] sm:w-[500px] sm:h-[500px] bg-sky-500/[0.12] rounded-full blur-[90px] pointer-events-none"
-              aria-hidden="true" 
-            />
-
-            {/* 3D Star Engine */}
-            <div className="relative z-10 w-full max-w-[280px] h-[280px] sm:max-w-[420px] sm:h-[420px] lg:max-w-[480px] lg:h-[480px] flex items-center justify-center">
-              <Star3DEngine size={280} interactive={true} autoRotateSpeed={24} className="sm:hidden" />
-              <Star3DEngine size={460} interactive={true} autoRotateSpeed={24} className="hidden sm:flex" />
+            {/* Interactive Rotating Star Engine */}
+            <div className="relative z-10 w-full max-w-[230px] h-[230px] md:max-w-[320px] md:h-[320px] lg:max-w-[480px] lg:h-[480px] flex items-center justify-center">
+              <Star3DEngine size={220} interactive={true} autoRotateSpeed={16} showCoordinates={false} className="md:hidden" />
+              <Star3DEngine size={320} interactive={true} autoRotateSpeed={16} className="hidden md:flex lg:hidden" />
+              <Star3DEngine size={460} interactive={true} autoRotateSpeed={16} className="hidden lg:flex" />
             </div>
-
           </div>
 
         </div>

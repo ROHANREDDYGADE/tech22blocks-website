@@ -1,3 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 185 180" fill="currentColor">
-  <path fill-rule="evenodd" d="M 91 10 L 88 10 L 85 12 L 85 13 L 83 15 L 49 73 L 46 76 L 43 75 L 43 72 L 57 49 L 21 49 L 19 51 L 18 53 L 19 58 L 30 78 L 36 87 L 50 114 L 52 116 L 53 119 L 51 121 L 49 121 L 47 119 L 43 110 L 35 96 L 15 129 L 15 132 L 16 134 L 19 136 L 94 137 L 93 141 L 65 141 L 81 171 L 85 175 L 88 175 L 91 173 L 91 172 L 95 167 L 103 154 L 110 141 L 116 133 L 118 128 L 126 115 L 128 113 L 128 112 L 132 112 L 132 115 L 119 136 L 155 137 L 159 134 L 159 129 L 146 107 L 124 66 L 125 63 L 129 64 L 137 80 L 139 82 L 142 89 L 144 87 L 148 79 L 160 61 L 162 57 L 162 52 L 158 49 L 83 48 L 84 44 L 111 44 L 108 37 L 98 19 L 96 17 L 94 12 Z" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <mask id="t22-woven-star-mask">
+      <rect width="240" height="240" fill="black" />
+      <path d="M 113.50 27.25 Q 120.00 16.00 126.50 27.25 L 203.57 160.75 Q 210.07 172.00 197.08 172.00 L 42.92 172.00 Q 29.93 172.00 36.43 160.75 Z" fill="white" />
+      <path d="M 197.08 68.00 Q 210.07 68.00 203.57 79.25 L 126.50 212.75 Q 120.00 224.00 113.50 212.75 L 36.43 79.25 Q 29.93 68.00 42.92 68.00 Z" fill="white" />
+      <line x1="110" y1="68" x2="147.5" y2="68" stroke="black" stroke-width="5.2" stroke-linecap="round" transform="rotate(0 120 120)" /><line x1="110" y1="68" x2="147.5" y2="68" stroke="black" stroke-width="5.2" stroke-linecap="round" transform="rotate(60 120 120)" /><line x1="110" y1="68" x2="147.5" y2="68" stroke="black" stroke-width="5.2" stroke-linecap="round" transform="rotate(120 120 120)" /><line x1="110" y1="68" x2="147.5" y2="68" stroke="black" stroke-width="5.2" stroke-linecap="round" transform="rotate(180 120 120)" /><line x1="110" y1="68" x2="147.5" y2="68" stroke="black" stroke-width="5.2" stroke-linecap="round" transform="rotate(240 120 120)" /><line x1="110" y1="68" x2="147.5" y2="68" stroke="black" stroke-width="5.2" stroke-linecap="round" transform="rotate(300 120 120)" />
+    </mask>
+  </defs>
+  <rect width="240" height="240" fill="currentColor" mask="url(#t22-woven-star-mask)" />
 </svg>

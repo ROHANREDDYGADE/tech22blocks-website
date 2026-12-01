@@ -63,6 +63,7 @@ const TEAM_MEMBERS: TeamMember[] = [
 
 export default function AboutLeadershipTeam() {
   const [flippedCards, setFlippedCards] = useState<Record<string, boolean>>({});
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
   const { foundersVision } = COMPANY;
 
   const toggleFlip = (id: string) => {
@@ -200,12 +201,14 @@ export default function AboutLeadershipTeam() {
         {/* 4 Interactive 3D Flip Cards (SVSS ab-team) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {TEAM_MEMBERS.map((member) => {
-            const isFlipped = !!flippedCards[member.id];
+            const isFlipped = hoveredId === member.id || !!flippedCards[member.id];
 
             return (
               <div 
                 key={member.id} 
                 className="ab-team-card w-full"
+                onMouseEnter={() => setHoveredId(member.id)}
+                onMouseLeave={() => setHoveredId((prev) => (prev === member.id ? null : prev))}
               >
                 <div 
                   className={`ab-team-flipper cursor-pointer ${isFlipped ? 'flipped' : ''}`}
@@ -219,7 +222,7 @@ export default function AboutLeadershipTeam() {
                     }
                   }}
                   aria-expanded={isFlipped}
-                  aria-label={`${member.name}, ${member.role}. Tap to read more.`}
+                  aria-label={`${member.name}, ${member.role}. Hover or tap to read more.`}
                 >
                   
                   {/* FRONT FACE (SVSS ab-person-front) */}
@@ -242,9 +245,9 @@ export default function AboutLeadershipTeam() {
                       </a>
                     </div>
 
-                    {/* Monogram / Avatar */}
-                    <div className="my-auto py-2">
-                      <div className={`w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-tr ${member.colorScheme} flex items-center justify-center text-white text-xl sm:text-2xl font-bold font-mono shadow-lg ring-4 ring-[var(--accent)]/20`}>
+                    {/* Centered Monogram Circle & Details */}
+                    <div className="my-auto py-2 w-full flex flex-col items-center justify-center">
+                      <div className={`w-20 h-20 sm:w-24 sm:h-24 mx-auto rounded-full bg-gradient-to-tr ${member.colorScheme} flex items-center justify-center text-white text-xl sm:text-2xl font-bold font-mono shadow-lg ring-4 ring-[var(--accent)]/20`}>
                         {member.monogram}
                       </div>
                       
@@ -260,7 +263,7 @@ export default function AboutLeadershipTeam() {
                     {/* Bottom Action Hint */}
                     <div className="w-full pt-3 border-t border-[var(--border)]/70 flex items-center justify-center gap-1.5 text-xs text-[var(--text-muted)] font-mono font-medium">
                       <RotateCw className="w-3.5 h-3.5 text-[var(--accent)]" />
-                      <span>Tap to read bio</span>
+                      <span>Hover card to read bio</span>
                     </div>
 
                   </div>

@@ -208,6 +208,31 @@ const SERVICES_DATA: ServiceItem[] = [
       'Continuous maintenance & zero-downtime SLA',
     ],
   },
+  {
+    id: 'digital-marketing',
+    code: '07',
+    category: 'Digital Experience',
+    title: 'Digital Marketing & SEO / GEO',
+    shortDesc: 'Technical SEO, branded SERP sitelink authority, TrustOps optimization, and Generative Engine Optimization (GEO) for AI search.',
+    href: '/services/digital-marketing/',
+    accentGradient: 'from-rose-500 to-amber-500',
+    glowColor: 'rgba(244, 63, 94, 0.35)',
+    cornerGradient: 'from-rose-500/25 via-amber-500/15 to-transparent',
+    iconSvg: (
+      <svg className="w-10 h-10" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="10" width="48" height="44" rx="8" fill="#FFE4E6" stroke="#0F172A" strokeWidth="2.5" />
+        <rect x="16" y="34" width="7" height="12" rx="2" fill="#38BDF8" stroke="#0F172A" strokeWidth="2" />
+        <rect x="28" y="26" width="7" height="20" rx="2" fill="#F59E0B" stroke="#0F172A" strokeWidth="2" />
+        <rect x="40" y="18" width="7" height="28" rx="2" fill="#34D399" stroke="#0F172A" strokeWidth="2" />
+        <path d="M15 24L27 16L37 21L48 13" stroke="#0F172A" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
+    features: [
+      'Technical SEO & Google branded sitelinks',
+      'Generative Engine Optimization (ChatGPT/AI)',
+      'ScamAdviser trust signal & CRO growth',
+    ],
+  },
 ];
 
 export default function ServicesOverview() {
@@ -238,16 +263,26 @@ export default function ServicesOverview() {
             </h2>
           </div>
           <p className="mt-4 text-base sm:text-lg text-[var(--text-muted)] leading-relaxed font-normal">
-            End-to-end software engineering capabilities tailored for ambitious product founders, modern businesses, and enterprise systems.
+            End-to-end software engineering and organic growth capabilities tailored for ambitious product founders, modern businesses, and enterprise systems.
           </p>
         </div>
 
-        {/* 6-Service Grid with Vibrant Ambient Glow, Curved Semi-Circle Accent & High-Impact Hover States */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {SERVICES_DATA.map((service) => (
+        {/* Balanced Responsive 7-Service Flex Grid:
+            - Mobile (< md): 1 card per column
+            - Tablet (md): 2 columns (2+2+2) + full-width 7th featured card
+            - Medium Desktop (lg): 3 cols (3+3) + centered wide 7th card
+            - Large Desktop (xl+): 4 cards in Row 1 + 3 cards centered in Row 2 */}
+        <div className="flex flex-wrap justify-center gap-6 sm:gap-7">
+          {SERVICES_DATA.map((service, idx) => {
+            const isSeventh = idx === SERVICES_DATA.length - 1;
+            return (
             <div
               key={service.id}
-              className="group card-surface p-7 sm:p-8 flex flex-col justify-between hover:border-[var(--accent)] hover:shadow-2xl transition-all duration-500 ease-out relative rounded-tl-[26px] rounded-bl-[26px] rounded-br-[30px] rounded-tr-[10px] overflow-hidden hover:-translate-y-2 cursor-pointer"
+              className={`group card-surface p-6 sm:p-7 flex flex-col justify-between hover:border-[var(--accent)] hover:shadow-2xl transition-all duration-500 ease-out relative rounded-tl-[26px] rounded-bl-[26px] rounded-br-[30px] rounded-tr-[10px] overflow-hidden hover:-translate-y-2 cursor-pointer w-full ${
+                isSeventh
+                  ? 'md:w-full lg:w-[calc(50%-14px)] xl:w-[calc(25%-21px)]'
+                  : 'md:w-[calc(50%-14px)] lg:w-[calc(33.333%-19px)] xl:w-[calc(25%-21px)]'
+              }`}
               style={{
                 ['--service-glow' as any]: service.glowColor,
               }}
@@ -309,7 +344,7 @@ export default function ServicesOverview() {
                 </span>
 
                 {/* Service Title */}
-                <h3 className="text-xl sm:text-2xl font-bold text-[var(--text-primary)] mb-3 leading-snug group-hover:text-[var(--accent)] transition-colors font-display">
+                <h3 className="text-xl sm:text-2xl xl:text-[1.3rem] font-bold text-[var(--text-primary)] mb-3 leading-snug group-hover:text-[var(--accent)] transition-colors font-display">
                   <Link href={service.href} className="hover:underline">
                     {service.title}
                   </Link>
@@ -346,7 +381,8 @@ export default function ServicesOverview() {
               </div>
 
             </div>
-          ))}
+            );
+          })}
         </div>
 
       </div>

@@ -17,6 +17,7 @@ import {
   Code2, 
   Compass, 
   Layers,
+  TrendingUp,
   ArrowRight
 } from 'lucide-react';
 import { getAssetUrl } from '@/utils/assets';
@@ -38,6 +39,8 @@ const getServiceIcon = (id: string) => {
       return <Compass className="w-4 h-4 text-amber-500" />;
     case 'web3':
       return <Layers className="w-4 h-4 text-purple-500" />;
+    case 'digital-marketing':
+      return <TrendingUp className="w-4 h-4 text-rose-500" />;
     default:
       return <Code2 className="w-4 h-4 text-sky-500" />;
   }

@@ -92,17 +92,35 @@ export const TECH_SKILL_LOGO: Record<string, string> = {
   'OpenZeppelin Contracts': '/images/tech-logos/openzeppelin.svg',
   'ERC-4337 Bundlers': '/images/tech-logos/erc4337.svg',
   'Ledger / Trezor HSM': '/images/tech-logos/ledger.svg',
+
+  // Digital Marketing & SEO / GEO
+  'Google Search Console': '/images/tech-logos/googlesearchconsole.svg',
+  SEMrush: '/images/tech-logos/semrush.svg',
+  Ahrefs: '/images/tech-logos/ahrefs.svg',
+  'Schema.org JSON-LD': '/images/tech-logos/schema.svg',
+  'ChatGPT / GEO Testing': '/images/tech-logos/openai.svg',
+  'Perplexity Search': '/images/tech-logos/perplexity.svg',
+  'Cloudflare Edge SEO': '/images/tech-logos/cloudflare.svg',
+  'Lighthouse Core Vitals': '/images/tech-logos/lighthouse.svg',
+  'Google Analytics 4': '/images/tech-logos/googleanalytics.svg',
+  'Google Tag Manager': '/images/tech-logos/googletagmanager.svg',
+  'Google Ads': '/images/tech-logos/googleads.svg',
+  'Meta Business Suite': '/images/tech-logos/meta.svg',
+  'Shopify Growth SEO': '/images/tech-logos/shopify.svg',
+  'WordPress Technical SEO': '/images/tech-logos/wordpress.svg',
+  'Yoast / RankMath SEO': '/images/tech-logos/yoast.svg',
+  'HubSpot CRM': '/images/tech-logos/hubspot.svg',
 };
 
 /**
  * Unique multi-color 64x64 emblem for EACH tab inside the Architectural Breadth
- * section (6 tabs × 4 services = 24 unique colored symbols).
+ * section (6 tabs × 5 services = 30 unique colored symbols).
  */
 export function DisciplineCoinEmblem({
   slug,
   tabIndex,
 }: {
-  slug: 'uiux-design' | 'custom-software' | 'it-consulting' | 'web3';
+  slug: 'uiux-design' | 'custom-software' | 'it-consulting' | 'web3' | 'digital-marketing';
   tabIndex: number;
 }) {
   if (slug === 'uiux-design') {
@@ -225,6 +243,47 @@ export function DisciplineCoinEmblem({
         <rect x="14" y="10" width="28" height="38" rx="4" fill="#FDE68A" stroke="#0F172A" strokeWidth="2.5" />
         <circle cx="43" cy="43" r="10" fill="#38BDF8" stroke="#0F172A" strokeWidth="2.4" />
         <path d="M50 50l6 6" stroke="#0F172A" strokeWidth="3.5" strokeLinecap="round" />
+      </svg>,
+    ];
+    return emblems[tabIndex % emblems.length];
+  }
+
+  if (slug === 'digital-marketing') {
+    const emblems = [
+      // 0: Technical SEO & Indexing (Search Magnifier + Code Node)
+      <svg key="m0" className="w-16 h-16" viewBox="0 0 64 64" fill="none">
+        <circle cx="28" cy="28" r="16" fill="#E0F2FE" stroke="#0F172A" strokeWidth="2.5" />
+        <path d="M40 40l13 13" stroke="#0F172A" strokeWidth="4" strokeLinecap="round" />
+        <path d="M22 28h12M28 22v12" stroke="#0A85B1" strokeWidth="2.8" strokeLinecap="round" />
+      </svg>,
+      // 1: Branded Search & Knowledge Entity (Crown/Star + Sitelink Rows)
+      <svg key="m1" className="w-16 h-16" viewBox="0 0 64 64" fill="none">
+        <rect x="10" y="12" width="44" height="40" rx="7" fill="#FEF3C7" stroke="#0F172A" strokeWidth="2.5" />
+        <rect x="16" y="19" width="32" height="8" rx="3" fill="#0A85B1" stroke="#0F172A" strokeWidth="2" />
+        <rect x="16" y="32" width="14" height="12" rx="3" fill="#34D399" stroke="#0F172A" strokeWidth="2" />
+        <rect x="34" y="32" width="14" height="12" rx="3" fill="#38BDF8" stroke="#0F172A" strokeWidth="2" />
+      </svg>,
+      // 2: Generative Engine Optimization GEO (AI Spark + Orbit)
+      <svg key="m2" className="w-16 h-16" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="20" fill="#EDE9FE" stroke="#0F172A" strokeWidth="2.5" />
+        <path d="M32 16l4 12 12 4-12 4-4 12-4-12-12-4 12-4 4-12z" fill="#10A37F" stroke="#0F172A" strokeWidth="2.2" strokeLinejoin="round" />
+      </svg>,
+      // 3: Trust Signal & Reputation (Verified Green Shield)
+      <svg key="m3" className="w-16 h-16" viewBox="0 0 64 64" fill="none">
+        <path d="M32 10l18 7v14c0 11-8 19-18 23-10-4-18-12-18-23V17l18-7z" fill="#34D399" stroke="#0F172A" strokeWidth="2.5" />
+        <path d="M24 32l6 6 11-11" stroke="#0F172A" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>,
+      // 4: High-Intent Content & Keywords (Megaphone / Signal Waves)
+      <svg key="m4" className="w-16 h-16" viewBox="0 0 64 64" fill="none">
+        <rect x="10" y="14" width="44" height="36" rx="7" fill="#CCFBF1" stroke="#0F172A" strokeWidth="2.5" />
+        <path d="M18 40l10-12 7 7 11-13" stroke="#0F172A" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="46" cy="22" r="4.5" fill="#F59E0B" stroke="#0F172A" strokeWidth="2" />
+      </svg>,
+      // 5: Performance Analytics & CRO (Rising Bar Funnel)
+      <svg key="m5" className="w-16 h-16" viewBox="0 0 64 64" fill="none">
+        <rect x="12" y="34" width="10" height="18" rx="3" fill="#38BDF8" stroke="#0F172A" strokeWidth="2.3" />
+        <rect x="27" y="24" width="10" height="28" rx="3" fill="#A78BFA" stroke="#0F172A" strokeWidth="2.3" />
+        <rect x="42" y="14" width="10" height="38" rx="3" fill="#34D399" stroke="#0F172A" strokeWidth="2.3" />
       </svg>,
     ];
     return emblems[tabIndex % emblems.length];

@@ -1,12 +1,22 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Target, Compass, Award } from 'lucide-react';
 import { COMPANY } from '@/data/company';
 import { StaggeredText } from '@/components/design-system/KineticTypography';
 
 export default function AboutMissionPrism() {
   const [activeFace, setActiveFace] = useState<number>(0);
+  const [isPaused, setIsPaused] = useState<boolean>(false);
+
+  // Automatically shift between Mission, Vision, and Values every 3.5 seconds
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = window.setInterval(() => {
+      setActiveFace((prev) => (prev + 1) % 3);
+    }, 3500);
+    return () => window.clearInterval(timer);
+  }, [isPaused]);
 
   const PRISM_DATA = [
     {
@@ -58,8 +68,14 @@ export default function AboutMissionPrism() {
           </p>
         </div>
 
-        {/* 3D Turning Prism Scene */}
-        <div className="ab-prism-scene relative">
+        {/* 3D Turning Prism Scene (Auto-cycles every 3.5s, pauses on hover) */}
+        <div
+          className="ab-prism-scene relative"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onFocusCapture={() => setIsPaused(true)}
+          onBlurCapture={() => setIsPaused(false)}
+        >
           <div 
             className="ab-prism-body" 
             style={{ 
@@ -96,8 +112,12 @@ export default function AboutMissionPrism() {
           </div>
         </div>
 
-        {/* Tab Controls (Modeled after SVSS ab-prism-tabs) */}
-        <div className="mt-8 inline-flex items-center gap-1.5 sm:gap-2 p-1.5 rounded-full bg-[var(--surface-elevated)] border border-[var(--border)] shadow-sm">
+        {/* Tab Controls (Modeled after SVSS ab-prism-tabs, pauses auto-cycle on hover) */}
+        <div
+          className="mt-8 inline-flex items-center gap-1.5 sm:gap-2 p-1.5 rounded-full bg-[var(--surface-elevated)] border border-[var(--border)] shadow-sm"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+        >
           {PRISM_DATA.map((item, i) => {
             const isSelected = activeFace === i;
             return (

@@ -33,6 +33,7 @@ export default function MobileAppServicePage() {
   const [activePlatformTab, setActivePlatformTab] = useState<number>(0);
   const [activeStackCard, setActiveStackCard] = useState<number>(0);
   const [activeFlowIndex, setActiveFlowIndex] = useState<number>(2); // Center on Logistics
+  const [isFlowPaused, setIsFlowPaused] = useState<boolean>(false);
   const [activeProcessStep, setActiveProcessStep] = useState<number>(0);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
@@ -319,35 +320,35 @@ self.addEventListener('fetch', (event) => {
       num: '01',
       pct: 20,
       title: 'Planning Stage',
-      image: 'images/svss/proc-planning.webp',
+      image: 'images/services/photos/mobile-planning.jpg',
       desc: 'During this stage, we work together to gain insights into your business objectives, identify your target audience, and define the requirements for your app. Through market research and feasibility studies, we establish a solid groundwork for your custom mobile app development initiative.'
     },
     {
       num: '02',
       pct: 40,
       title: 'Design Stage',
-      image: 'images/svss/proc-design.webp',
+      image: 'images/services/photos/mobile-design.jpg',
       desc: 'Our skilled designers prioritize the development of user-friendly and aesthetically pleasing interfaces. By utilizing wireframes and prototypes, we guarantee that the app design is consistent with your brand identity and provides a smooth user experience on all devices.'
     },
     {
       num: '03',
       pct: 60,
       title: 'Development Stage',
-      image: 'images/svss/proc-dev.webp',
+      image: 'images/services/photos/security-digital.jpg',
       desc: 'Our expert developers leverage cutting-edge technologies such as AI, IoT, and high-performance native engines to create high-performance mobile applications. Whether you need Android app development or cross-platform solutions, we prioritize functionality, speed, and security in every project.'
     },
     {
       num: '04',
       pct: 80,
       title: 'Testing & Quality Assurance Stage',
-      image: 'images/svss/proc-testing.webp',
+      image: 'images/services/photos/analytics-dashboard.jpg',
       desc: 'We conduct thorough testing to detect and resolve bugs, enhance performance, and guarantee that your app adheres to the highest quality benchmarks. Our agile approach to mobile application development ensures that your app is ready for users and free of errors.'
     },
     {
       num: '05',
       pct: 100,
       title: 'Launching Stage',
-      image: 'images/svss/proc-launch.webp',
+      image: 'images/services/photos/mobile-smartphone-app.jpg',
       desc: 'We manage all aspects of the submission process for both the Apple App Store and Google Play Store, as well as providing support after launch. Our mobile app development firm guarantees a seamless deployment experience, ensuring that your app effectively reaches its target audience and achieves desired outcomes.'
     }
   ];
@@ -426,11 +427,21 @@ self.addEventListener('fetch', (event) => {
     }
   };
 
+  // Auto-advance Industry Domains Cover Flow every 1.8s (pauses on hover/drag)
+  useEffect(() => {
+    if (isFlowPaused) return;
+    const timer = window.setInterval(() => {
+      setActiveFlowIndex((prev) => (prev + 1) % appsWeBuildIndustries.length);
+    }, 1800);
+    return () => window.clearInterval(timer);
+  }, [isFlowPaused, appsWeBuildIndustries.length]);
+
   // ---------------------------------------------------------------------------
   // Cover Flow Navigation & Drag Handlers
   // ---------------------------------------------------------------------------
   const goFlow = useCallback((idx: number) => {
-    setActiveFlowIndex(Math.max(0, Math.min(appsWeBuildIndustries.length - 1, idx)));
+    const len = appsWeBuildIndustries.length;
+    setActiveFlowIndex(((idx % len) + len) % len);
   }, [appsWeBuildIndustries.length]);
 
   const handlePointerDown = (e: React.PointerEvent) => {
@@ -888,7 +899,7 @@ self.addEventListener('fetch', (event) => {
       </section>
 
       {/* ========================================================================= */}
-      {/* 4. APPS WE'VE BUILT (PORTFOLIO DUMMY APPS - ONLY 2 AS DIRECTED)           */}
+      {/* 4. APPS WE'VE BUILT (LIVE PROPRIETARY & CLIENT RELEASES)                  */}
       {/* ========================================================================= */}
       <section id="our-apps" className="py-14 sm:py-20 lg:py-24 border-b border-[var(--border)] bg-[var(--canvas)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -904,81 +915,132 @@ self.addEventListener('fetch', (event) => {
               <StaggeredText text="We’ve Built" isShimmer />
             </h2>
             <p className="text-xs sm:text-sm lg:text-base text-[var(--text-muted)] leading-relaxed">
-              Explore 2 benchmark applications engineered by our team, delivering high-speed native UX, offline resiliency, and store-approved excellence.
+              Explore live proprietary and client mobile applications engineered by our team for low-latency intelligence, privacy compliance, and production reliability.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             
-            {/* App 1: VoiSage AI Companion */}
-            <div className="p-6 sm:p-8 rounded-3xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)]/50 transition-all shadow-md group">
-              <div className="flex items-center justify-between mb-4">
-                <span className="px-3 py-1 rounded-full text-xs font-bold bg-sky-500/10 text-sky-500 border border-sky-500/20">
-                  SwiftUI · Audio Streaming
-                </span>
-                <span className="text-xs font-mono text-[var(--text-muted)]">iOS App</span>
-              </div>
-              <h3 className="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors mb-2">
-                VoiSage AI Mobile Companion
-              </h3>
-              <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed mb-6">
-                Native iOS voice interface featuring 60ms streaming speech synthesis, biometric authentication, and offline audio caching for continuous executive productivity.
-              </p>
-              
-              <div className="grid grid-cols-3 gap-2 p-3 rounded-2xl bg-[var(--surface-elevated)] border border-[var(--border)] mb-6 text-center">
-                <div>
-                  <div className="text-sm sm:text-base font-extrabold font-mono text-[var(--text-primary)]">60ms</div>
-                  <div className="text-[10px] text-[var(--text-muted)]">Voice Latency</div>
+            {/* App 1: VoiSage AI (Proprietary Product) */}
+            <div className="p-6 sm:p-8 rounded-3xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)]/50 transition-all shadow-md group flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <span className="px-3 py-1 rounded-full text-xs font-bold bg-sky-500/10 text-sky-500 border border-sky-500/20">
+                    Autonomous Voice AI · Mobile
+                  </span>
+                  <span className="text-xs font-mono text-[var(--text-muted)]">In-House Product</span>
                 </div>
-                <div>
-                  <div className="text-sm sm:text-base font-extrabold font-mono text-[var(--text-primary)]">120 FPS</div>
-                  <div className="text-[10px] text-[var(--text-muted)]">Waveform UI</div>
-                </div>
-                <div>
-                  <div className="text-sm sm:text-base font-extrabold font-mono text-emerald-500">4.9 ★</div>
-                  <div className="text-[10px] text-[var(--text-muted)]">App Store</div>
+                <h3 className="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors mb-2">
+                  VoiSage AI Mobile Companion
+                </h3>
+                <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed mb-6">
+                  Our proprietary autonomous voice assistant that screens unknown incoming calls in real time, verifies caller intent, and dispatches instant executive summaries to WhatsApp and mobile dashboards.
+                </p>
+                
+                <div className="grid grid-cols-3 gap-2 p-3 rounded-2xl bg-[var(--surface-elevated)] border border-[var(--border)] mb-6 text-center">
+                  <div>
+                    <div className="text-sm sm:text-base font-extrabold font-mono text-[var(--text-primary)]">&lt; 600ms</div>
+                    <div className="text-[10px] text-[var(--text-muted)]">Voice Latency</div>
+                  </div>
+                  <div>
+                    <div className="text-sm sm:text-base font-extrabold font-mono text-[var(--text-primary)]">Real-Time</div>
+                    <div className="text-[10px] text-[var(--text-muted)]">Call Screening</div>
+                  </div>
+                  <div>
+                    <div className="text-sm sm:text-base font-extrabold font-mono text-emerald-500">Live R&amp;D</div>
+                    <div className="text-[10px] text-[var(--text-muted)]">voisage.in</div>
+                  </div>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between text-xs font-bold text-[var(--accent)]">
-                <span>View Architecture Spec</span>
-                <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--border)]">
+                <Link
+                  href="/products/voisage-ai/"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] hover:underline"
+                >
+                  <span>Explore VoiSage AI Product</span>
+                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
+                <a
+                  href="https://voisage.in/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-mono font-semibold text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors"
+                >
+                  voisage.in &nearr;
+                </a>
               </div>
             </div>
 
-            {/* App 2: FleetPulse Field Logistics */}
-            <div className="p-6 sm:p-8 rounded-3xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)]/50 transition-all shadow-md group">
-              <div className="flex items-center justify-between mb-4">
-                <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
-                  Kotlin Compose · Offline DB
-                </span>
-                <span className="text-xs font-mono text-[var(--text-muted)]">Android App</span>
-              </div>
-              <h3 className="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors mb-2">
-                FleetPulse Field Logistics
-              </h3>
-              <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed mb-6">
-                Offline-first Android application designed for remote drivers with geofenced delivery check-ins, local barcode scanning, and SQLite delta sync back to cloud ERP.
-              </p>
+            {/* App 2: Saveiy App (Real Client App) */}
+            <div className="p-6 sm:p-8 rounded-3xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)]/50 transition-all shadow-md group flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center gap-2.5">
+                    <div className="relative w-8 h-8 rounded-xl overflow-hidden border border-[var(--border)] bg-white flex-shrink-0">
+                      <Image
+                        src={getAssetUrl('/images/clients/saveiy-play-icon.png')}
+                        alt="Saveiy App Icon"
+                        fill
+                        sizes="32px"
+                        className="object-cover"
+                      />
+                    </div>
+                    <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+                      UPI AutoPay · Subscription AI
+                    </span>
+                  </div>
+                  <span className="text-xs font-mono text-emerald-500 font-semibold">Google Play Live</span>
+                </div>
+                <h3 className="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors mb-2">
+                  Saveiy — Subscription &amp; Bill Tracker
+                </h3>
+                <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed mb-6">
+                  India-first recurring payment intelligence app helping users track digital subscriptions, detect UPI AutoPay mandates, catch hidden fees, and get free-trial expiry alerts under India&apos;s DPDP Act 2023.
+                </p>
 
-              <div className="grid grid-cols-3 gap-2 p-3 rounded-2xl bg-[var(--surface-elevated)] border border-[var(--border)] mb-6 text-center">
-                <div>
-                  <div className="text-sm sm:text-base font-extrabold font-mono text-[var(--text-primary)]">100%</div>
-                  <div className="text-[10px] text-[var(--text-muted)]">Offline Operation</div>
-                </div>
-                <div>
-                  <div className="text-sm sm:text-base font-extrabold font-mono text-[var(--text-primary)]">0.2s</div>
-                  <div className="text-[10px] text-[var(--text-muted)]">Barcode Scan</div>
-                </div>
-                <div>
-                  <div className="text-sm sm:text-base font-extrabold font-mono text-emerald-500">99.99%</div>
-                  <div className="text-[10px] text-[var(--text-muted)]">Sync Reliability</div>
+                <div className="grid grid-cols-3 gap-2 p-3 rounded-2xl bg-[var(--surface-elevated)] border border-[var(--border)] mb-6 text-center">
+                  <div>
+                    <div className="text-sm sm:text-base font-extrabold font-mono text-[var(--text-primary)]">Android</div>
+                    <div className="text-[10px] text-[var(--text-muted)]">Play Store Live</div>
+                  </div>
+                  <div>
+                    <div className="text-sm sm:text-base font-extrabold font-mono text-[var(--text-primary)]">UPI AutoPay</div>
+                    <div className="text-[10px] text-[var(--text-muted)]">Mandate Alerts</div>
+                  </div>
+                  <div>
+                    <div className="text-sm sm:text-base font-extrabold font-mono text-emerald-500">DPDP 2023</div>
+                    <div className="text-[10px] text-[var(--text-muted)]">Privacy First</div>
+                  </div>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between text-xs font-bold text-[var(--accent)]">
-                <span>View Logistics Case Study</span>
-                <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--border)]">
+                <Link
+                  href="/portfolio/#saveiy-app"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] hover:underline"
+                >
+                  <span>View Saveiy Case Study</span>
+                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
+                <div className="flex items-center gap-3 text-xs font-mono font-semibold">
+                  <a
+                    href="https://saveiy.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors"
+                  >
+                    saveiy.com &nearr;
+                  </a>
+                  <a
+                    href="https://play.google.com/store/apps/details?id=com.saveiy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-emerald-500 hover:underline"
+                  >
+                    Play Store &nearr;
+                  </a>
+                </div>
               </div>
             </div>
 
@@ -1011,138 +1073,155 @@ self.addEventListener('fetch', (event) => {
 
           {/* Authentic SVSS 3D Cover Flow (.ms-flow) */}
           <div
-            ref={flowContainerRef}
-            className="ms-flow focus:outline-none"
-            tabIndex={0}
-            onKeyDown={handleKeyDown}
-            onPointerDown={handlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={handlePointerUp}
-            onPointerCancel={handlePointerUp}
-            onPointerLeave={handlePointerUp}
+            onMouseEnter={() => setIsFlowPaused(true)}
+            onMouseLeave={() => setIsFlowPaused(false)}
+            onFocusCapture={() => setIsFlowPaused(true)}
+            onBlurCapture={() => setIsFlowPaused(false)}
           >
-            <ul className="ms-flow-track">
-              {appsWeBuildIndustries.map((ind, j) => {
-                const off = j - activeFlowIndex;
-                const abs = Math.abs(off);
-                const isFar = abs > 3;
+            <div
+              ref={flowContainerRef}
+              className="ms-flow focus:outline-none"
+              tabIndex={0}
+              onKeyDown={handleKeyDown}
+              onPointerDown={(e) => {
+                setIsFlowPaused(true);
+                handlePointerDown(e);
+              }}
+              onPointerMove={handlePointerMove}
+              onPointerUp={() => {
+                handlePointerUp();
+                setIsFlowPaused(false);
+              }}
+              onPointerCancel={() => {
+                handlePointerUp();
+                setIsFlowPaused(false);
+              }}
+              onPointerLeave={() => {
+                handlePointerUp();
+                setIsFlowPaused(false);
+              }}
+            >
+              <ul className="ms-flow-track">
+                {appsWeBuildIndustries.map((ind, j) => {
+                  const off = j - activeFlowIndex;
+                  const abs = Math.abs(off);
+                  const isFar = abs > 3;
 
-                return (
-                  <li
-                    key={j}
-                    onClick={() => {
-                      if (!dragMoved.current && j !== activeFlowIndex) {
-                        goFlow(j);
-                      }
-                    }}
-                    className={`ms-flow-card ${isFar ? 'far' : ''}`}
-                    aria-hidden={off !== 0}
-                    style={{
-                      '--off': off,
-                      '--abs': abs,
-                      transform: `translateX(calc(${off} * 58%)) translateZ(calc(${abs} * -170px)) rotateY(calc(${off} * -38deg))`,
-                      opacity: isFar ? 0 : Math.max(0, 1 - abs * 0.22),
-                      zIndex: Math.max(1, 20 - abs),
-                      filter: `brightness(${Math.max(0.45, 1 - abs * 0.14)})`
-                    } as React.CSSProperties}
-                  >
-                    <Image
-                      src={getAssetUrl(ind.image)}
-                      alt={ind.title}
-                      fill
-                      sizes="(max-width: 640px) 250px, 420px"
-                      className="object-cover"
-                      priority={j === 2}
-                    />
-                    <b>{ind.title}</b>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
+                  return (
+                    <li
+                      key={j}
+                      onClick={() => {
+                        if (!dragMoved.current && j !== activeFlowIndex) {
+                          goFlow(j);
+                        }
+                      }}
+                      className={`ms-flow-card ${isFar ? 'far' : ''}`}
+                      aria-hidden={off !== 0}
+                      style={{
+                        '--off': off,
+                        '--abs': abs,
+                        transform: `translateX(calc(${off} * 58%)) translateZ(calc(${abs} * -170px)) rotateY(calc(${off} * -38deg))`,
+                        opacity: isFar ? 0 : Math.max(0, 1 - abs * 0.22),
+                        zIndex: Math.max(1, 20 - abs),
+                        filter: `brightness(${Math.max(0.45, 1 - abs * 0.14)})`
+                      } as React.CSSProperties}
+                    >
+                      <Image
+                        src={getAssetUrl(ind.image)}
+                        alt={ind.title}
+                        fill
+                        sizes="(max-width: 640px) 250px, 420px"
+                        className="object-cover"
+                        priority={j === 2}
+                      />
+                      <b>{ind.title}</b>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
 
-          {/* Synchronized Footer with Prev/Next Controls & Dynamic App Metadata */}
-          <div className="max-w-2xl mx-auto mt-8 flex flex-col items-center">
-            
-            {/* Navigation Buttons and Current Text */}
-            <div className="flex items-center justify-between w-full gap-4">
-              <button
-                type="button"
-                onClick={() => goFlow(activeFlowIndex - 1)}
-                disabled={activeFlowIndex === 0}
-                className="w-12 h-12 rounded-full border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--text-primary)] disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-sm"
-                aria-label="Previous industry app"
-              >
-                <ChevronLeft className="w-5 h-5" />
-              </button>
-
-              {/* Dynamic Center Details */}
-              <div className="text-center px-4 flex-1">
-                <h3 className="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] font-display">
-                  {appsWeBuildIndustries[activeFlowIndex]?.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-2 leading-relaxed line-clamp-2">
-                  {appsWeBuildIndustries[activeFlowIndex]?.desc}
-                </p>
-                <Link
-                  href="/contact/"
-                  className="mt-3 inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[var(--accent)] hover:underline"
+            {/* Synchronized Footer with Prev/Next Controls & Dynamic App Metadata */}
+            <div className="max-w-2xl mx-auto mt-8 flex flex-col items-center">
+              
+              {/* Navigation Buttons and Current Text */}
+              <div className="flex items-center justify-between w-full gap-4">
+                <button
+                  type="button"
+                  onClick={() => goFlow(activeFlowIndex - 1)}
+                  className="w-12 h-12 rounded-full border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--text-primary)] transition-all shadow-sm cursor-pointer"
+                  aria-label="Previous industry app"
                 >
-                  <span>{appsWeBuildIndustries[activeFlowIndex]?.cta}</span>
-                  <span aria-hidden="true">→</span>
-                </Link>
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+
+                {/* Dynamic Center Details */}
+                <div className="text-center px-4 flex-1">
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] font-display">
+                    {appsWeBuildIndustries[activeFlowIndex]?.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-2 leading-relaxed line-clamp-2">
+                    {appsWeBuildIndustries[activeFlowIndex]?.desc}
+                  </p>
+                  <Link
+                    href="/contact/"
+                    className="mt-3 inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[var(--accent)] hover:underline"
+                  >
+                    <span>{appsWeBuildIndustries[activeFlowIndex]?.cta}</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => goFlow(activeFlowIndex + 1)}
+                  className="w-12 h-12 rounded-full border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--text-primary)] transition-all shadow-sm cursor-pointer"
+                  aria-label="Next industry app"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
               </div>
 
-              <button
-                type="button"
-                onClick={() => goFlow(activeFlowIndex + 1)}
-                disabled={activeFlowIndex === appsWeBuildIndustries.length - 1}
-                className="w-12 h-12 rounded-full border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--text-primary)] disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-sm"
-                aria-label="Next industry app"
-              >
-                <ChevronRight className="w-5 h-5" />
-              </button>
-            </div>
+              {/* Dots Indicator */}
+              <div className="flex items-center justify-center gap-2 mt-6">
+                {appsWeBuildIndustries.map((_, dotIdx) => (
+                  <button
+                    key={dotIdx}
+                    type="button"
+                    onClick={() => goFlow(dotIdx)}
+                    className={`h-2 rounded-full transition-all cursor-pointer ${
+                      dotIdx === activeFlowIndex
+                        ? 'w-6 bg-[var(--accent)]'
+                        : 'w-2 bg-[var(--border)] hover:bg-[var(--text-muted)]'
+                    }`}
+                    aria-label={`Jump to industry ${dotIdx + 1}`}
+                  />
+                ))}
+              </div>
 
-            {/* Dots Indicator */}
-            <div className="flex items-center justify-center gap-2 mt-6">
-              {appsWeBuildIndustries.map((_, dotIdx) => (
-                <button
-                  key={dotIdx}
-                  type="button"
-                  onClick={() => goFlow(dotIdx)}
-                  className={`h-2 rounded-full transition-all ${
-                    dotIdx === activeFlowIndex
-                      ? 'w-6 bg-[var(--accent)]'
-                      : 'w-2 bg-[var(--border)] hover:bg-[var(--text-muted)]'
-                  }`}
-                  aria-label={`Jump to industry ${dotIdx + 1}`}
-                />
-              ))}
             </div>
-
           </div>
 
         </div>
       </section>
 
       {/* ========================================================================= */}
-      {/* 6. OUR CUSTOM MOBILE APP DEVELOPMENT PROCESS (SCROLL STORY BEHAVIOUR)     */}
+      {/* 6. OUR CUSTOM MOBILE APP DEVELOPMENT PROCESS (NORMAL THEME ADAPTIVE)      */}
       {/* ========================================================================= */}
-      <section className="py-16 sm:py-24 ms-jr-sec text-white border-b border-slate-800 relative" id="process">
+      <section className="py-16 sm:py-24 ms-jr-sec ms-jr-themed border-b border-[var(--border)] relative" id="process">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
             <div className="mb-2">
-              <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-sky-400 font-mono">
+              <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
                 Engineering Process
               </span>
             </div>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight font-display mb-3">
-              Our Custom Mobile App Development Process{' '}
-              <span className="text-sky-400">to Boost Your Business</span>
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-[var(--text-primary)] tracking-tight font-display mb-3">
+              <StaggeredText text="Our Custom Mobile App Development Process" />{' '}
+              <StaggeredText text="to Boost Your Business" isShimmer />
             </h2>
-            <p className="text-xs sm:text-sm lg:text-base text-slate-300 leading-relaxed bg-white/5 border border-white/10 rounded-2xl p-4">
+            <p className="text-xs sm:text-sm lg:text-base text-[var(--text-muted)] leading-relaxed">
               We offer comprehensive custom mobile app development services aimed at empowering businesses to succeed in the digital age. Our approach focuses on developing innovative, user-centered applications specifically designed to meet your requirements.
             </p>
           </div>

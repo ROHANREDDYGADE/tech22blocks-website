@@ -91,6 +91,16 @@ const TECHCO_SERVICES: TechcoServiceItem[] = [
     description: 'Decentralized protocol research, smart contract auditing, cryptographic verification, and 24/7 uptime maintenance with sub-100ms latency.',
     deliverablesSummary: 'Smart contract development, continuous telemetry, and zero-downtime upgrades.'
   },
+  {
+    id: '07',
+    slug: 'digital-marketing',
+    title: 'Digital Marketing & SEO / GEO',
+    href: '/services/digital-marketing/',
+    image: '/images/services/photos/mkt-analytics-team.jpg',
+    categories: ['Technical SEO', 'GEO & AI Search'],
+    description: 'Search engine architecture, branded SERP sitelink dominance, TrustOps verification, and Generative Engine Optimization (GEO) for modern AI discovery.',
+    deliverablesSummary: 'Branded search control, domain trust score uplift, and AI engine visibility.'
+  },
 ];
 
 const WHY_BETTER_POINTS = [
@@ -241,7 +251,7 @@ export default function TechcoServicesSection() {
       </section>
 
       {/* ========================================================================= */}
-      {/* 2. FEATURED SERVICES (6 BIG TECHCO CARDS IN 2-COL GRID)                   */}
+      {/* 2. FEATURED SERVICES (7 BIG TECHCO CARDS IN BALANCED GRID)                */}
       {/* ========================================================================= */}
       <section id="featured-services" className="relative py-12 sm:py-16 lg:py-20 bg-[var(--canvas)]" aria-labelledby="featured-services-heading">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -262,12 +272,16 @@ export default function TechcoServicesSection() {
             </p>
           </div>
 
-          {/* 2-Column Responsive Service Blocks Grid */}
+          {/* 2-Column Responsive Service Blocks Grid with Centered 7th Card */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
-            {TECHCO_SERVICES.map((service) => (
+            {TECHCO_SERVICES.map((service, idx) => (
               <div 
                 key={service.slug}
-                className="service_block group relative rounded-[28px] overflow-hidden bg-slate-950 border border-[var(--border)] shadow-xl hover:shadow-2xl transition-all duration-500"
+                className={`service_block group relative rounded-[28px] overflow-hidden bg-slate-950 border border-[var(--border)] shadow-xl hover:shadow-2xl transition-all duration-500 ${
+                  idx === TECHCO_SERVICES.length - 1
+                    ? 'md:col-span-2 md:max-w-[calc(50%-1rem)] lg:max-w-[calc(50%-1.25rem)] md:mx-auto md:w-full'
+                    : ''
+                }`}
               >
                 {/* Visual Image Container with Techco scale effects */}
                 <div className="service_image relative h-[380px] sm:h-[440px] lg:h-[480px] w-full overflow-hidden transition-transform duration-500 ease-out group-hover:scale-[0.98] rounded-[24px]">
