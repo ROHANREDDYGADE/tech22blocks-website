@@ -1,7 +1,12 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Send, CheckCircle, ShieldCheck } from 'lucide-react';
+import { Send, CheckCircle, ShieldCheck, AlertCircle } from 'lucide-react';
+import { COMPANY } from '@/data/company';
+
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+const WEB3FORMS_ACCESS_KEY =
+  process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? '36a4fa12-3302-45a7-9575-ead3d8fce951';
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -14,15 +19,55 @@ export default function ContactForm() {
     message: ''
   });
 
+  const [botcheck, setBotcheck] = useState(false);
   const [status, setStatus] = useState<'idle' | 'submitting' | 'submitted' | 'error'>('idle');
+  const [errorMessage, setErrorMessage] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus('submitting');
+    if (botcheck) return;
 
-    setTimeout(() => {
-      setStatus('submitted');
-    }, 800);
+    setStatus('submitting');
+    setErrorMessage('');
+
+    try {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `New Project Inquiry from ${formData.name.trim()} — Tech22Blocks`,
+          from_name: 'Tech22Blocks Website Contact Form',
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          company: formData.company.trim() || 'Not specified',
+          phone: formData.phone.trim(),
+          service: formData.service,
+          budget: formData.budget.trim() || 'Not specified',
+          message: formData.message.trim(),
+          botcheck: false,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (response.ok && result.success) {
+        setStatus('submitted');
+      } else {
+        setStatus('error');
+        setErrorMessage(
+          result.message || 'Unable to submit your inquiry right now. Please try again shortly.'
+        );
+      }
+    } catch {
+      setStatus('error');
+      setErrorMessage(
+        `Unable to reach the submission service. Please try again or email us at ${COMPANY.email}.`
+      );
+    }
   };
 
   return (
@@ -49,6 +94,7 @@ export default function ContactForm() {
             <button
               onClick={() => {
                 setStatus('idle');
+                setErrorMessage('');
                 setFormData({
                   name: '',
                   email: '',
@@ -67,6 +113,17 @@ export default function ContactForm() {
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
+          {/* Web3Forms Honeypot Anti-Spam Protection */}
+          <input
+            type="checkbox"
+            name="botcheck"
+            checked={botcheck}
+            onChange={(e) => setBotcheck(e.target.checked)}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="hidden"
+          />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {/* Name */}
             <div>
@@ -189,6 +246,17 @@ export default function ContactForm() {
               className="w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--text-primary)] text-sm focus:outline-none focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)] transition-all placeholder:text-[var(--text-muted)]/60 leading-relaxed"
             />
           </div>
+
+          {/* Submission Error Feedback */}
+          {status === 'error' && errorMessage && (
+            <div
+              role="alert"
+              className="flex items-start gap-2.5 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-500 text-xs sm:text-sm leading-relaxed"
+            >
+              <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
+              <span>{errorMessage}</span>
+            </div>
+          )}
 
           {/* Submit CTA */}
           <div className="pt-2">
