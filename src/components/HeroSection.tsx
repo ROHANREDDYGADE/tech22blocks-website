@@ -44,7 +44,7 @@ export default function HeroSection() {
             {/* Core Typography with Stagger and Clean Leading */}
             <div className="space-y-5 group/heading">
               <h1 
-                className="font-extrabold text-[var(--text-primary)] tracking-[-0.035em] leading-[1.04] cursor-default text-4xl sm:text-6xl lg:text-7xl xl:text-[4.75rem]"
+                className="font-extrabold text-[var(--text-primary)] tracking-[-0.035em] leading-[1.12] cursor-default text-4xl sm:text-6xl lg:text-7xl xl:text-[4.75rem]"
               >
                 <span className="block lg:whitespace-nowrap">
                   <StaggeredText text="Engineering software" interactiveHover />
@@ -94,9 +94,9 @@ export default function HeroSection() {
 
             {/* Interactive Rotating Star Engine */}
             <div className="relative z-10 w-full max-w-[230px] h-[230px] md:max-w-[320px] md:h-[320px] lg:max-w-[480px] lg:h-[480px] flex items-center justify-center">
-              <Star3DEngine size={220} interactive={true} autoRotateSpeed={16} showCoordinates={false} className="md:hidden" />
-              <Star3DEngine size={320} interactive={true} autoRotateSpeed={16} className="hidden md:flex lg:hidden" />
-              <Star3DEngine size={460} interactive={true} autoRotateSpeed={16} className="hidden lg:flex" />
+              <Star3DEngine size={220} interactive={true} autoRotateSpeed={36} showCoordinates={false} className="md:hidden" />
+              <Star3DEngine size={320} interactive={true} autoRotateSpeed={36} className="hidden md:flex lg:hidden" />
+              <Star3DEngine size={460} interactive={true} autoRotateSpeed={36} className="hidden lg:flex" />
             </div>
           </div>
 

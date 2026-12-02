@@ -11,33 +11,34 @@ export default function Footer() {
   return (
     <footer className="relative bg-[#0A85B1] text-sky-100 overflow-hidden transition-colors duration-200">
       {/* Main Footer Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 lg:py-9 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-7 lg:gap-6">
 
           {/* Company Column */}
-          <div className="lg:col-span-2 space-y-5">
+          <div className="lg:col-span-2 space-y-3">
             <div className="bg-white px-3.5 py-2 rounded-xl shadow-md inline-block">
-              <div className="relative h-8 w-40 sm:h-8 sm:w-44">
+              <div className="relative h-7 w-36 sm:h-8 sm:w-44">
                 <Image
-                  src={getAssetUrl('/images/tech22blocks-logo.jpg')}
+                  src={getAssetUrl('/images/tech22blocks-logo-transparent.png')}
                   alt="Tech22Blocks Logo"
                   fill
-                  className="object-contain object-left"
+                  sizes="176px"
+                  className="object-contain object-center"
                 />
               </div>
             </div>
             
             <p className="text-sm font-bold text-white">{COMPANY.legalName}</p>
-            <p className="text-sm text-sky-100/90 leading-relaxed max-w-sm font-normal">
+            <p className="text-sm text-sky-100/90 leading-snug max-w-sm font-normal">
               An engineering-first technology company delivering proprietary software products and custom digital solutions for ambitious organizations.
             </p>
 
-            <div className="pt-2 flex items-center gap-3">
+            <div className="pt-1 flex items-center gap-2.5">
               <a
                 href={COMPANY.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 flex items-center justify-center transition-all duration-200 shadow-sm"
+                className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 flex items-center justify-center transition-all duration-200 shadow-sm"
                 aria-label="LinkedIn — Tech22Blocks"
               >
                 <Linkedin className="w-4 h-4" />
@@ -45,7 +46,7 @@ export default function Footer() {
               <a
                 href="#"
                 onClick={(e) => e.preventDefault()}
-                className="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 flex items-center justify-center transition-all duration-200 shadow-sm cursor-pointer"
+                className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 flex items-center justify-center transition-all duration-200 shadow-sm cursor-pointer"
                 aria-label="X (formerly Twitter) — Tech22Blocks"
                 title="Tech22Blocks on X (formerly Twitter)"
               >
@@ -58,9 +59,9 @@ export default function Footer() {
           </div>
 
           {/* Explore Pages */}
-          <div className="space-y-4">
+          <div className="space-y-2.5">
             <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-white">Explore</h3>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-1.5 text-sm">
               {[
                 { href: '/about/', label: 'About Us' },
                 { href: '/portfolio/', label: 'Portfolio' },
@@ -77,9 +78,9 @@ export default function Footer() {
           </div>
 
           {/* Services — All 7 Official Services */}
-          <div className="space-y-4">
+          <div className="space-y-2.5">
             <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-white">Our Services</h3>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-1.5 text-sm">
               {[
                 { href: '/services/website-development/', label: 'Website Development' },
                 { href: '/services/mobile-applications/', label: 'Mobile Application Development' },
@@ -99,9 +100,9 @@ export default function Footer() {
           </div>
 
           {/* Contact */}
-          <div className="space-y-4">
+          <div className="space-y-2.5">
             <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-white">Contact</h3>
-            <ul className="space-y-3.5 text-sm">
+            <ul className="space-y-2 text-sm">
               <li>
                 <a
                   href={`mailto:${COMPANY.email}`}
@@ -127,7 +128,7 @@ export default function Footer() {
                   {COMPANY.registeredAddress}
                 </span>
               </li>
-              <li className="pt-1">
+              <li className="pt-0.5">
                 <Link
                   href="/contact/"
                   className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-white hover:text-sky-200 transition-colors"
@@ -142,7 +143,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar with copyright & authentic recognition logos */}
-        <div className="mt-14 pt-8 border-t border-white/20 flex flex-col lg:flex-row items-center justify-between text-xs text-sky-100/90 gap-6">
+        <div className="mt-7 pt-5 border-t border-white/20 flex flex-col lg:flex-row items-center justify-between text-xs text-sky-100/90 gap-4">
           
           {/* Left: Copyright & Statutory Operating Entity */}
           <div className="text-center lg:text-left">
@@ -151,25 +152,25 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Right: Authentic DPIIT #StartupIndia & MSME Recognition Marks (Directly on Footer Background, No White Box) */}
-          <div className="flex items-center gap-6 sm:gap-8">
+          {/* Right: Authentic DPIIT #StartupIndia & MSME Recognition Marks (Original Official Colors on Transparent Background) */}
+          <div className="flex items-center gap-5 sm:gap-7">
             {/* DPIIT #StartupIndia Official */}
-            <div className="relative h-10 w-32 sm:h-11 sm:w-36 transition-opacity hover:opacity-90">
+            <div className="relative h-9 w-28 sm:h-10 sm:w-32 transition-opacity hover:opacity-90">
               <Image
-                src={getAssetUrl('/images/dpiit-white-transparent.png')}
+                src={getAssetUrl('/images/dpiit-official-transparent.png')}
                 alt="DPIIT #StartupIndia - Government of India Recognized"
                 fill
-                sizes="150px"
+                sizes="140px"
                 className="object-contain object-center"
               />
             </div>
 
-            <div className="h-8 w-px bg-white/25" />
+            <div className="h-7 w-px bg-white/25" />
 
             {/* Ministry of MSME Official */}
-            <div className="relative h-10 w-28 sm:h-11 sm:w-32 transition-opacity hover:opacity-90">
+            <div className="relative h-9 w-28 sm:h-10 sm:w-32 transition-opacity hover:opacity-90">
               <Image
-                src={getAssetUrl('/images/msme-white-transparent.png')}
+                src={getAssetUrl('/images/msme-black-transparent.png')}
                 alt="Ministry of MSME, Govt. of India Registered Enterprise"
                 fill
                 sizes="130px"

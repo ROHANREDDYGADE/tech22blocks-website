@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { Cpu, Eye, Wrench, Target } from 'lucide-react';
 import { StarWatermark } from '@/components/StarEmblem';
 import { getAssetUrl } from '@/utils/assets';
-import { SectionTransitionShape, SectionBackground } from '@/components/design-system/SectionDecorations';
+import { SectionBackground } from '@/components/design-system/SectionDecorations';
 
 const WHY_POINTS = [
   {
@@ -43,17 +43,10 @@ const WHY_POINTS = [
 export default function WhyTech22Blocks() {
   return (
     <section 
-      className="relative py-12 sm:py-14 lg:py-16 bg-[var(--canvas)] text-[var(--text-primary)] overflow-hidden transition-colors duration-200" 
+      className="relative py-10 sm:py-12 lg:py-14 bg-[var(--canvas)] text-[var(--text-primary)] border-t border-[var(--border)] overflow-hidden transition-colors duration-200" 
       aria-labelledby="why-heading"
     >
-      {/* 1. Dynamic Section Transition Shape (Stepped Shelf Left - No straight border) */}
-      <SectionTransitionShape 
-        position="top" 
-        variant="stepped-left" 
-        fillColor="var(--surface-elevated)" 
-      />
-
-      {/* 2. Angle Image Corner Accent (Vivid in Light Mode) */}
+      {/* Angle Image Corner Accent (Vivid in Light Mode) */}
       <SectionBackground type="angle-corner" position="bottom-right" opacity="opacity-70 dark:opacity-25" />
 
       {/* Background Volumetric Flare */}

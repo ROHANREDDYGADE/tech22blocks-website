@@ -194,7 +194,7 @@ export const PORTFOLIO_CASE_STUDIES: PortfolioCaseStudy[] = [
     ],
     accentGradient: 'from-amber-500 to-sky-500',
     metrics: [
-      { label: 'Branded Issue Solved', value: 'Within 2 Mo', note: 'Google recognized DogIndeed as distinct entity' },
+      { label: 'Branded Issue Solved', value: 'Within 2 Months', note: 'Google recognized DogIndeed as distinct entity' },
       { label: 'SERP Real Estate', value: 'Pos #1 + Sitelinks', note: 'Contact, Dog Food, Royal Canin & Dog Treats' },
       { label: 'Ad Spend Required', value: '₹0 (Organic)', note: 'Compounding non-paid technical SEO growth' },
     ],

@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { getAssetUrl } from '@/utils/assets';
-import { SectionTransitionShape, SectionBackground } from '@/components/design-system/SectionDecorations';
 import TechMarquee from '@/components/design-system/TechMarquee';
 
 interface TechItem {
@@ -341,16 +340,9 @@ export default function TechnologiesSection() {
 
   return (
     <section 
-      className="py-12 sm:py-14 lg:py-16 bg-[var(--surface-elevated)] text-[var(--text-primary)] relative overflow-hidden transition-colors duration-200" 
+      className="py-10 sm:py-12 lg:py-14 bg-[var(--surface-elevated)] text-[var(--text-primary)] border-t border-[var(--border)] relative overflow-hidden transition-colors duration-200" 
       aria-labelledby="tech-heading"
     >
-      {/* 1. Dynamic Section Transition Shape (Stepped Shelf Right - No straight border) */}
-      <SectionTransitionShape 
-        position="top" 
-        variant="stepped-right" 
-        fillColor="var(--canvas)" 
-      />
-
       {/* Background Volumetric Glows */}
       <div 
         aria-hidden="true" 

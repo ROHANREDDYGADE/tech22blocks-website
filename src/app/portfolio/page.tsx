@@ -85,14 +85,14 @@ export default function PortfolioPage() {
                   className="group p-4 rounded-2xl bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--accent)] hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between gap-3"
                 >
                   <div
-                    className={`h-11 sm:h-12 flex items-center justify-start px-2.5 rounded-xl ${
+                    className={`h-16 sm:h-[72px] flex items-center justify-start px-3.5 rounded-xl ${
                       cs.logoNeedsLightPill
                         ? 'bg-white/95 border border-slate-200/80 shadow-2xs'
                         : 'bg-[var(--surface)]/70'
                     }`}
                   >
-                    <div className="relative h-8 w-full">
-                      <ClientLogoImage study={cs} sizes="180px" />
+                    <div className="relative h-11 sm:h-12 w-full">
+                      <ClientLogoImage study={cs} sizes="220px" />
                     </div>
                   </div>
                   <div className="flex items-center justify-between gap-2">

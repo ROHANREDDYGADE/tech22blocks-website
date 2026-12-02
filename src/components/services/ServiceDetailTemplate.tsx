@@ -21,14 +21,59 @@ import { COMPANY } from '@/data/company';
 import { getAssetUrl } from '@/utils/assets';
 import { StarWatermark } from '@/components/StarEmblem';
 import { StaggeredText } from '@/components/design-system/KineticTypography';
-import { SectionTransitionShape } from '@/components/design-system/SectionDecorations';
 import ServiceHeroShowcase from '@/components/services/ServiceHeroShowcase';
 import ServiceBlueprintDiagram from '@/components/services/ServiceBlueprintDiagram';
 import {
   DisciplineCoinEmblem,
   TECH_SKILL_LOGO,
 } from '@/components/services/ServiceDisciplineVisuals';
-import FinalCTA from '@/components/FinalCTA';
+import FinalCTA, { FinalCTAProps } from '@/components/FinalCTA';
+
+const SERVICE_FINAL_CTA: Record<
+  'uiux-design' | 'custom-software' | 'it-consulting' | 'web3' | 'digital-marketing',
+  FinalCTAProps
+> = {
+  'uiux-design': {
+    eyebrow: 'Start Your UI/UX Engagement',
+    titlePrimary: 'Ready to craft an intuitive product',
+    titleAccent: 'users adopt on day one?',
+    description:
+      'From Figma design systems and interactive prototypes to accessibility-first SaaS workflows — partner with product designers who engineer clarity.',
+    primaryCtaText: 'Book UI/UX Discovery',
+  },
+  'custom-software': {
+    eyebrow: 'Start Your Custom Software Build',
+    titlePrimary: 'Ready to replace fragmented tools',
+    titleAccent: 'with your own core platform?',
+    description:
+      'Architect scalable APIs, clean relational data models, and tailored ERP or operations systems owned 100% by your enterprise.',
+    primaryCtaText: 'Discuss Software Architecture',
+  },
+  'it-consulting': {
+    eyebrow: 'Schedule Technical Advisory',
+    titlePrimary: 'Need an objective architecture review',
+    titleAccent: 'before scaling your roadmap?',
+    description:
+      'Get direct senior CTO due diligence, codebase health audits, vendor evaluations, and actionable scaling plans with zero vendor lock-in.',
+    primaryCtaText: 'Request Technical Audit',
+  },
+  web3: {
+    eyebrow: 'Explore Web3 Engineering',
+    titlePrimary: 'Building tamper-evident logic',
+    titleAccent: 'or smart contract infrastructure?',
+    description:
+      'Evaluate EVM smart contract architectures, Foundry invariant testing, and hybrid Web2-Web3 integrations with senior systems engineers.',
+    primaryCtaText: 'Schedule Web3 Consultation',
+  },
+  'digital-marketing': {
+    eyebrow: 'Grow Organic & AI Visibility',
+    titlePrimary: 'Want customers and AI engines',
+    titleAccent: 'to find and trust your brand first?',
+    description:
+      'Turn brand confusion into Google Page-1 sitelinks, raise ScamAdviser domain trust, and earn top recommendations in ChatGPT & Perplexity GEO.',
+    primaryCtaText: 'Request SEO & GEO Audit',
+  },
+};
 
 interface ServiceDetailTemplateProps {
   data: ServiceDetailData;
@@ -210,7 +255,6 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
   const platHead = splitHeading(data.platformsHeading);
   const capHead = splitHeading(data.capabilitiesHeading);
   const solHead = splitHeading(data.solutionsHeading);
-  const featHead = splitHeading(data.featuresHeading);
   const techHead = splitHeading(data.technologiesHeading);
   const procHead = splitHeading(data.processHeading);
   const waysHead = splitHeading(data.waysToWorkHeading);
@@ -327,10 +371,8 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
       {/* ========================================================================= */}
       <section
         id="disciplines"
-        className="relative py-14 sm:py-20 lg:py-24 border-b border-[var(--border)] bg-[var(--canvas)] overflow-hidden"
+        className="relative py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)] overflow-hidden"
       >
-        <SectionTransitionShape position="top" variant="stepped-left" fillColor="var(--surface)" />
-
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
             <div className="mb-2.5">
@@ -429,7 +471,7 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
       {/* ========================================================================= */}
       <section
         id="capabilities"
-        className="relative py-14 sm:py-20 lg:py-24 border-b border-[var(--border)] bg-[var(--surface)] overflow-hidden"
+        className="relative py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)] overflow-hidden"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
@@ -595,7 +637,7 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
       {/* ========================================================================= */}
       {/* 4. INTERACTIVE ARCHITECTURAL BLUEPRINT (3D TILT + HOTSPOTS FROM WEB PAGE) */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 lg:py-24 border-b border-[var(--border)] bg-[var(--canvas)]">
+      <section className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
             <div className="mb-2.5">
@@ -623,7 +665,7 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
       {/* ========================================================================= */}
       <section
         id="solutions"
-        className="py-14 sm:py-20 lg:py-24 border-b border-[var(--border)] bg-[var(--surface)]"
+        className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
@@ -759,64 +801,9 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
       </section>
 
       {/* ========================================================================= */}
-      {/* 6. ARCHITECTURAL BASELINE & PRINCIPLES (HIDDEN FOR UI/UX & DIGITAL MKTG)  */}
+      {/* 6. INTERACTIVE TECHNOLOGIES & TOOLING TABS (WEB & HOME PATTERN)           */}
       {/* ========================================================================= */}
-      {slug !== 'uiux-design' && slug !== 'digital-marketing' && (
-        <section className="py-14 sm:py-20 lg:py-24 border-b border-[var(--border)] bg-[var(--canvas)] overflow-hidden">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-              <div className="mb-2.5">
-                <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
-                  Engineering Baseline
-                </span>
-              </div>
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-[var(--text-primary)] tracking-tight font-display mb-3">
-                <StaggeredText text={featHead.first} />{' '}
-                {featHead.second && <StaggeredText text={featHead.second} isShimmer />}
-              </h2>
-              <p className="text-xs sm:text-sm lg:text-base text-[var(--text-muted)] leading-relaxed">
-                {data.featuresSubtitle}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-              {data.features.map((feat, idx) => (
-                <div
-                  key={feat.title}
-                  className="group relative p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 overflow-hidden"
-                >
-                  {/* Home Page Quadrant Ambient Glow */}
-                  <div
-                    aria-hidden="true"
-                    className="absolute -top-8 -right-8 w-28 h-28 rounded-bl-full bg-gradient-to-bl from-[var(--accent)]/20 via-sky-500/10 to-transparent transition-transform duration-500 group-hover:scale-125 pointer-events-none"
-                  />
-
-                  <div className="flex items-center justify-between mb-3 relative z-10">
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[var(--accent)]/10 text-[var(--accent)] border border-[var(--accent)]/20">
-                      {feat.category}
-                    </span>
-                    <span className="text-sm font-mono font-extrabold text-[var(--accent)]/70 group-hover:text-[var(--accent)] transition-colors">
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
-                  </div>
-
-                  <h3 className="text-base font-bold text-[var(--text-primary)] font-display tracking-tight mb-2 relative z-10 group-hover:text-[var(--accent)] transition-colors">
-                    {feat.title}
-                  </h3>
-                  <p className="text-xs text-[var(--text-muted)] leading-relaxed relative z-10">
-                    {feat.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* ========================================================================= */}
-      {/* 7. INTERACTIVE TECHNOLOGIES & TOOLING TABS (WEB & HOME PATTERN)           */}
-      {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 border-b border-[var(--border)] bg-[var(--surface)]">
+      <section className="py-10 sm:py-12 border-b border-[var(--border)] bg-[var(--surface)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
             <div className="mb-2.5">
@@ -991,7 +978,7 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
       {/* ========================================================================= */}
       {/* 9. WAYS TO WORK WITH US (HOME CORNER GLOW ENGAGEMENT CARDS)               */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 lg:py-24 border-b border-[var(--border)] bg-[var(--surface)] overflow-hidden">
+      <section className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)] overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
             <div className="mb-2.5">
@@ -1068,7 +1055,7 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
       {/* ========================================================================= */}
       {/* 10. WHY CHOOSE US (MOBILE SPLIT WITH GENERATED 3D VISUAL + TOP-BORDERED CARDS) */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 lg:py-24 border-b border-[var(--border)] bg-[var(--canvas)]">
+      <section className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Bespoke 3D Isometric Visual */}
@@ -1141,7 +1128,7 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
       {/* ========================================================================= */}
       {/* 11. TECHNICAL FAQS ACCORDION                                              */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 lg:py-24 border-b border-[var(--border)] bg-[var(--surface)]">
+      <section className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12 sm:mb-14">
             <div className="mb-2.5">
@@ -1199,7 +1186,7 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
       {/* ========================================================================= */}
       {/* 12. EXPLORE OTHER DISCIPLINES (NO BLOGS / NO OTHER WORKS)                 */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 border-b border-[var(--border)] bg-[var(--canvas)]">
+      <section className="py-10 sm:py-12 border-b border-[var(--border)] bg-[var(--canvas)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
             <div>
@@ -1250,9 +1237,9 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
       </section>
 
       {/* ========================================================================= */}
-      {/* 13. FINAL DIRECT CONSULTATION CTA (NO LEFT TRIANGLE)                      */}
+      {/* FINAL DIRECT CONSULTATION CTA TAILORED BY SERVICE DISCIPLINE              */}
       {/* ========================================================================= */}
-      <FinalCTA />
+      <FinalCTA {...SERVICE_FINAL_CTA[slug]} />
     </div>
   );
 }

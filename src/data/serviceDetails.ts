@@ -2101,7 +2101,7 @@ export const DETAILED_SERVICES: Record<string, ServiceDetailData> = {
       description:
         'Great software and products deserve effortless discovery. We combine deep technical SEO, structured brand-entity engineering, trust-score optimization, and Generative Engine Optimization (GEO) so both search engines and AI assistants recognize, verify, and recommend your brand.',
       stats: [
-        { label: 'Branded Search Control', value: '2 – 3 Mo' },
+        { label: 'Branded Search Control', value: '2 – 3 Months' },
         { label: 'Domain Trust Lift', value: 'ScamAdviser+' },
         { label: 'AI Discovery Channel', value: 'Top GEO Pick' },
         { label: 'Analytics Ownership', value: '100% First-Party' },

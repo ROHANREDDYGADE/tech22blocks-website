@@ -384,6 +384,10 @@ h1, h2, h3, h4, h5, h6, .font-display, .font-heading {
   background-clip: text;
   animation: text-shimmer-sweep 5s linear infinite;
   display: inline-block;
+  padding-top: 0.06em;
+  margin-top: -0.06em;
+  padding-bottom: 0.18em;
+  margin-bottom: -0.18em;
 }
 
 @keyframes text-shimmer-sweep {

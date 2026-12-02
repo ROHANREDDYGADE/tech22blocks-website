@@ -67,9 +67,9 @@ interface ClientLogoBadgeProps {
 }
 
 const BADGE_SIZE_CLASSES = {
-  sm: { box: 'h-9 px-2.5 rounded-xl', inner: 'h-5 w-28 sm:w-32' },
-  md: { box: 'h-11 px-3.5 rounded-xl', inner: 'h-7 w-36 sm:w-44' },
-  lg: { box: 'h-12 sm:h-14 px-4 rounded-2xl', inner: 'h-8 sm:h-9 w-40 sm:w-48' },
+  sm: { box: 'h-12 sm:h-14 px-3.5 rounded-xl', inner: 'h-9 sm:h-10 w-40 sm:w-48' },
+  md: { box: 'h-14 sm:h-16 px-4 rounded-2xl', inner: 'h-10 sm:h-12 w-44 sm:w-52' },
+  lg: { box: 'h-16 sm:h-[72px] px-5 rounded-2xl', inner: 'h-12 sm:h-14 w-52 sm:w-64' },
 } as const;
 
 /** Framed pill container displaying the verified partner brand mark. */
@@ -332,7 +332,7 @@ function GeoTrustProof({ study }: { study: PortfolioCaseStudy }) {
               </div>
               <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
                 <div className="text-[10px] font-mono uppercase text-emerald-500 font-bold">
-                  Post-Optimization (Mo 1)
+                  Post-Optimization (Month 1)
                 </div>
                 <div className="text-2xl font-extrabold font-mono text-emerald-500 mt-1">70%+</div>
                 <div className="text-[11px] text-[var(--text-muted)] mt-1">80% APIVoid Clean</div>

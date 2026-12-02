@@ -6,24 +6,17 @@ import Image from 'next/image';
 import { ArrowUpRight, Globe2, ShieldCheck, CheckCircle2 } from 'lucide-react';
 import { getAssetUrl } from '@/utils/assets';
 import { StaggeredText } from '@/components/design-system/KineticTypography';
-import { SectionTransitionShape, SectionBackground } from '@/components/design-system/SectionDecorations';
+import { SectionBackground } from '@/components/design-system/SectionDecorations';
 import AnimatedStatsStrip from '@/components/design-system/AnimatedCounters';
 
 export default function CompanyIntro() {
   return (
     <section 
       id="about-mission"
-      className="relative section-pad bg-[var(--canvas)] text-[var(--text-primary)] transition-colors duration-200 overflow-hidden" 
+      className="relative py-10 sm:py-12 lg:py-14 bg-[var(--canvas)] text-[var(--text-primary)] border-t border-[var(--border)] transition-colors duration-200 overflow-hidden" 
       aria-labelledby="about-heading"
     >
-      {/* 1. Dynamic Section Transition Shape (Stepped Architectural Shelf) */}
-      <SectionTransitionShape 
-        position="top" 
-        variant="stepped-right" 
-        fillColor="var(--surface-elevated)" 
-      />
-
-      {/* 2. Ambient Section Background (Architectural prism anchor - Vivid in light mode) */}
+      {/* 1. Ambient Section Background (Architectural prism anchor - Vivid in light mode) */}
       <SectionBackground type="prism" opacity="opacity-80 dark:opacity-25" />
 
       {/* Main Content */}

@@ -233,7 +233,7 @@ export default function PortfolioCaseDetailPage({ params }: PageProps) {
       </section>
 
       {/* 3. Interactive Live Proof + Challenge & Tech Stack */}
-      <section className="py-12 sm:py-16 lg:py-20 bg-[var(--surface)] border-b border-[var(--border)]">
+      <section className="py-10 sm:py-12 lg:py-14 bg-[var(--surface)] border-b border-[var(--border)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Interactive Proof Stage & Testimonial */}
           <div className="lg:col-span-7 space-y-6">
@@ -315,7 +315,7 @@ export default function PortfolioCaseDetailPage({ params }: PageProps) {
       </section>
 
       {/* 4. Execution Phases, Before/After Transformation & Company Visual Gallery */}
-      <section className="py-12 sm:py-16 lg:py-20 bg-[var(--canvas)] border-b border-[var(--border)]">
+      <section className="py-10 sm:py-12 lg:py-14 bg-[var(--canvas)] border-b border-[var(--border)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           {/* Solution Execution Phases */}
           <div className="space-y-6">

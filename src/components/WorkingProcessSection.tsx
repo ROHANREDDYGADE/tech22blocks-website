@@ -15,7 +15,6 @@ import {
 } from 'lucide-react';
 import { getAssetUrl } from '@/utils/assets';
 import { StaggeredText } from '@/components/design-system/KineticTypography';
-import { SectionTransitionShape } from '@/components/design-system/SectionDecorations';
 
 interface ProcessStep {
   id: string;
@@ -116,16 +115,9 @@ export default function WorkingProcessSection() {
   return (
     <section 
       id="working-process"
-      className="relative pt-12 sm:pt-16 pb-16 sm:pb-24 ms-jr-sec ms-jr-themed overflow-x-clip transition-colors duration-200"
+      className="relative py-10 sm:py-12 lg:py-14 ms-jr-sec ms-jr-themed border-t border-[var(--border)] overflow-x-clip transition-colors duration-200"
       aria-labelledby="process-heading"
     >
-      {/* Dynamic Section Transition Shape (Stepped Shelf Left) */}
-      <SectionTransitionShape 
-        position="top" 
-        variant="stepped-left" 
-        fillColor="var(--surface-elevated)" 
-      />
-
       {/* Ambient Radial Flare */}
       <div 
         aria-hidden="true" 
@@ -136,7 +128,7 @@ export default function WorkingProcessSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="mb-10 sm:mb-14 text-center max-w-3xl mx-auto">
+        <div className="mb-8 sm:mb-10 text-center max-w-3xl mx-auto">
           <div className="mb-2.5">
             <span className="heading-focus-underline text-xs sm:text-sm font-bold uppercase tracking-wider font-mono text-[var(--accent)]">
               Working Process
@@ -144,7 +136,7 @@ export default function WorkingProcessSection() {
           </div>
 
           <div>
-            <h2 id="process-heading" className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--text-primary)] tracking-tight leading-tight cursor-default mb-3 font-display">
+            <h2 id="process-heading" className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--text-primary)] tracking-tight leading-[1.16] cursor-default mb-3 font-display">
               <StaggeredText text="How" />{' '}
               <StaggeredText text="We" />{' '}
               <StaggeredText text="Engineer" isShimmer />{' '}

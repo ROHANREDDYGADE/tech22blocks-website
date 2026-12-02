@@ -25,7 +25,6 @@ import { COMPANY } from '@/data/company';
 import { getAssetUrl } from '@/utils/assets';
 import { StarWatermark } from '@/components/StarEmblem';
 import { StaggeredText } from '@/components/design-system/KineticTypography';
-import { SectionTransitionShape } from '@/components/design-system/SectionDecorations';
 import FinalCTA from '@/components/FinalCTA';
 
 const VOISAGE_URL = 'https://voisage.in/';
@@ -656,7 +655,7 @@ export default function VoiSageProductPage() {
       {/* ========================================================================= */}
       <section
         id="hear-it-in-action"
-        className="py-14 sm:py-20 lg:py-24 border-b border-[var(--border)] bg-[var(--canvas)]"
+        className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
@@ -846,8 +845,7 @@ export default function VoiSageProductPage() {
       {/* ========================================================================= */}
       {/* 3. LESS INTERRUPTION. MORE INTENTION. (01..06 INTERACTIVE MEDALLION)       */}
       {/* ========================================================================= */}
-      <section className="relative py-14 sm:py-20 lg:py-24 border-b border-[var(--border)] bg-[var(--surface)] overflow-hidden">
-        <SectionTransitionShape position="top" variant="stepped-left" fillColor="var(--canvas)" />
+      <section className="relative py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)] overflow-hidden">
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
@@ -938,7 +936,7 @@ export default function VoiSageProductPage() {
       {/* ========================================================================= */}
       {/* 4. OPERATIONAL IMPACT (STICKY NAV + BUILT FOR HIGH-FOCUS DECISION MAKERS) */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 lg:py-24 border-b border-[var(--border)] bg-[var(--canvas)]">
+      <section className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
             <div className="mb-2.5">
@@ -1042,7 +1040,7 @@ export default function VoiSageProductPage() {
       {/* ========================================================================= */}
       {/* 5. DEEP TECHNICAL ARCHITECTURE (TECH22BLOCKS ENGINEERING RIGOR)         */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 lg:py-24 border-b border-[var(--border)] bg-[var(--surface)] overflow-hidden">
+      <section className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)] overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
             <div className="mb-2.5">
@@ -1097,7 +1095,7 @@ export default function VoiSageProductPage() {
       {/* ========================================================================= */}
       {/* 6. CORE TECHNOLOGY STACK                                                  */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 border-b border-[var(--border)] bg-[var(--canvas)]">
+      <section className="py-10 sm:py-12 border-b border-[var(--border)] bg-[var(--canvas)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
             <div className="mb-2.5">
@@ -1203,7 +1201,7 @@ export default function VoiSageProductPage() {
       {/* ========================================================================= */}
       {/* 8. AUTHENTIC VOISAGE FAQS (FROM https://voisage.in/)                      */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 bg-[var(--surface-elevated)] border-b border-[var(--border)]">
+      <section className="py-10 sm:py-12 bg-[var(--surface-elevated)] border-b border-[var(--border)]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
             <div className="mb-2.5">

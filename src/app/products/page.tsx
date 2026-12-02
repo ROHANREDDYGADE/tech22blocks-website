@@ -115,7 +115,7 @@ export default function ProductsPage() {
       {/* ========================================================================= */}
       <section
         id="featured-products"
-        className="relative py-12 sm:py-16 lg:py-20 bg-[var(--canvas)]"
+        className="relative py-10 sm:py-12 lg:py-14 bg-[var(--canvas)]"
         aria-labelledby="featured-products-heading"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -303,7 +303,7 @@ export default function ProductsPage() {
       {/* ========================================================================= */}
       {/* 3. ENGINEERING PHILOSOPHY BEHIND INTERNAL PRODUCTS                        */}
       {/* ========================================================================= */}
-      <section className="relative py-14 sm:py-20 lg:py-24 bg-[var(--surface)] text-[var(--text-primary)] border-t border-[var(--border)] overflow-hidden transition-colors duration-200">
+      <section className="relative py-10 sm:py-12 lg:py-14 bg-[var(--surface)] text-[var(--text-primary)] border-t border-[var(--border)] overflow-hidden transition-colors duration-200">
         <StarWatermark size={550} position="bottom-right" variant="blue" opacity={0.02} rotate={-10} />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl mb-10 sm:mb-14">

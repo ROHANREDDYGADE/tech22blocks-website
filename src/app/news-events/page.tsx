@@ -42,7 +42,7 @@ export default function NewsEventsPage() {
       </section>
 
       {/* Corporate Newsroom Section */}
-      <section className="py-14 sm:py-20 lg:py-24 bg-[var(--canvas)] text-[var(--text-primary)] border-b border-[var(--border)] transition-colors duration-200">
+      <section className="py-10 sm:py-12 lg:py-14 bg-[var(--canvas)] text-[var(--text-primary)] border-b border-[var(--border)] transition-colors duration-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Filter Bar */}

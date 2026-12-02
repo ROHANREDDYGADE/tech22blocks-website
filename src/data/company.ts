@@ -21,6 +21,11 @@ export interface BlogPost {
   title: string;
   category: string;
   readTime: string;
+  image: string;
+  date?: string;
+  author?: string;
+  authorRole?: string;
+  sourceNote?: string;
   summary: string;
   content: string[];
 }
@@ -324,10 +329,50 @@ export const COMPANY = {
 
   blogs: [
     {
+      slug: "ai-is-not-killing-it-companies",
+      title: "AI Is Not Killing IT Companies. It's Exposing Weak Business Models",
+      category: "Founder Perspectives",
+      readTime: "5 min read",
+      image: "/images/services/photos/consulting-strategy-bright.jpg",
+      date: "February 2026",
+      author: "Shivasai Adepu",
+      authorRole: "Director & CEO, Tech22Blocks",
+      sourceNote: "Founder Essay · Industry Model Shift",
+      summary: "Why AI coding acceleration doesn't replace true engineering partners — it exposes effort-based agency billing and pushes technology companies toward owning measurable business outcomes.",
+      content: [
+        "For decades, traditional software agencies thrived on a predictable equation: skilled developers multiplied by hours billed. When software construction was slow and technical literacy was scarce, selling raw execution time worked.",
+        "Modern AI coding assistants, automated test generation, and rapid documentation tools have compressed manual implementation cycles. Clients naturally question paying strictly for headcount hours when routine scaffolding takes a fraction of the time.",
+        "This structural shift puts effort-based billing, commoditized one-off builds, and zero-ownership subcontracting under pressure. By contrast, product-minded teams anchored around intellectual property, reliable retainers, and specialized domain expertise remain indispensable.",
+        "AI accelerates syntax generation, but it cannot take accountability for business outcomes, navigate nuanced enterprise constraints, or own long-term architectural decisions. At Tech22Blocks, our focus stays centered on outcome ownership — building durable systems and proprietary products that stand behind real-world results."
+      ]
+    },
+    {
+      slug: "ai-can-write-code-but-cant-sell",
+      title: "AI Can Write Code, But It Can't Sell",
+      category: "Founder Perspectives",
+      readTime: "4 min read",
+      image: "/images/services/photos/mkt-charts-collab.jpg",
+      date: "March 2026",
+      author: "Shivasai Adepu",
+      authorRole: "Director & CEO, Tech22Blocks",
+      sourceNote: "Founder Essay · Product & Market Craft",
+      summary: "Shipping software syntax is faster than ever, yet earning customer trust, framing clear product value, and solving real market friction remain deeply human capabilities.",
+      content: [
+        "Generative models and coding copilots have drastically lowered the barrier to generating functional prototypes and boilerplate code. Technical implementation alone is no longer a rare moat.",
+        "Where ambitious builders and early software companies actually win or stall is outside the editor: listening closely to frustrated customers, understanding operational bottlenecks, communicating value plainly, and earning long-term trust.",
+        "A software product only creates commercial value when buyers understand how it simplifies their day, reduces risk, or protects revenue. Empathy, persuasion, and honest founder accountability cannot be outsourced to an autocomplete prompt.",
+        "That balance guides how we engineer at Tech22Blocks — combining rapid, disciplined software execution with clear business positioning, transparent communication, and measurable real-world utility."
+      ]
+    },
+    {
       slug: "how-ai-is-reshaping-business-software",
       title: "How AI is Reshaping Business Software: Beyond the Hype",
       category: "Artificial Intelligence",
       readTime: "5 min read",
+      image: "/images/ai-cloud-automation.jpg",
+      date: "2026",
+      author: "Tech22Blocks Engineering Desk",
+      authorRole: "VoiSage & Applied AI Team",
       summary: "Why the real AI revolution isn't about flashy demos — it's about eliminating operational friction and automating routine business communications.",
       content: [
         "Artificial intelligence in 2026 has transitioned from speculative experimentation into practical operational utility. For forward-thinking businesses, the true competitive advantage does not stem from generic generative chatbots, but from specialized, domain-tailored automation.",
@@ -336,10 +381,31 @@ export const COMPANY = {
       ]
     },
     {
+      slug: "plan-b-startup-resilience-software-execution",
+      title: "Plan A Fails, Execute Plan B: Navigating Early-Stage Software Resilience",
+      category: "Founder Perspectives",
+      readTime: "4 min read",
+      image: "/images/services/photos/team-laptops-office.jpg",
+      date: "July 2025",
+      author: "Shivasai Adepu",
+      authorRole: "Director & CEO, Tech22Blocks",
+      sourceNote: "Founder Journal · Startup Execution",
+      summary: "Lessons on treating unexpected setbacks as operational pivots rather than dead ends while building RRK Software Technologies (Tech22Blocks) from scratch.",
+      content: [
+        "Building an independent software company without institutional safety nets teaches clarity fast. Tight constraints, shifting client timelines, and imperfect initial plans quickly separate surface enthusiasm from durable execution.",
+        "Early in an engineering company's journey, resilience means treating stalled assumptions as signals to adapt rapidly. When a go-to-market channel or initial scope hits friction, disciplined teams pivot immediately to Plan B without compromising code standards or client honesty.",
+        "Every shipped website, mobile application, technical SEO turnaround, and internal R&D milestone compounds institutional capability. Staying committed to clear engineering fundamentals ensures long-term survival turns into steady momentum."
+      ]
+    },
+    {
       slug: "building-better-digital-products",
       title: "Building Better Digital Products: Why Simplicity and Speed Always Win",
       category: "Engineering & Design",
       readTime: "4 min read",
+      image: "/images/services/photos/uiux-figma-studio.jpg",
+      date: "2026",
+      author: "Tech22Blocks Engineering Desk",
+      authorRole: "Product Architecture Team",
       summary: "Exploring the fundamental architectural and design choices that separate durable software products from bloated, abandoned systems.",
       content: [
         "Many software projects fail not because of missing features, but because of premature complexity. When teams attempt to launch with every conceivable feature on day one, release cycles drag on, codebases become brittle, and users are overwhelmed by cluttered interfaces.",
@@ -352,6 +418,10 @@ export const COMPANY = {
       title: "What Businesses Should Consider Before Building Custom Software",
       category: "Technology Advisory",
       readTime: "6 min read",
+      image: "/images/services/photos/consulting-executive-docs.jpg",
+      date: "2026",
+      author: "Tech22Blocks Engineering Desk",
+      authorRole: "Systems & Advisory Practice",
       summary: "An essential checklist for executives evaluating whether to buy off-the-shelf SaaS or invest in proprietary custom software solutions.",
       content: [
         "Deciding between commercial SaaS platforms and building custom software is one of the most critical technology decisions a founder or executive will face.",

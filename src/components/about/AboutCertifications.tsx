@@ -42,11 +42,11 @@ const CERTIFICATES: CertItem[] = [
   },
   {
     id: 'dpiit',
-    lightLogoSrc: '/images/dpiit-black-transparent.png',
-    darkLogoSrc: '/images/dpiit-white-transparent.png',
+    lightLogoSrc: '/images/dpiit-official-transparent.png',
+    darkLogoSrc: '/images/dpiit-official-transparent.png',
     logoAlt: 'DPIIT #StartupIndia Government of India Recognized',
-    logoWidth: 175,
-    logoHeight: 54,
+    logoWidth: 185,
+    logoHeight: 68,
     badge: '#StartupIndia Recognized',
     title: 'DPIIT Recognition',
     description:
@@ -89,11 +89,11 @@ export default function AboutCertifications() {
   return (
     <section
       id="verified-standards"
-      className="relative pt-14 sm:pt-20 pb-14 sm:pb-20 bg-[var(--canvas)] text-[var(--text-primary)] border-b border-[var(--border)] transition-colors duration-200"
+      className="relative py-10 sm:py-12 lg:py-14 bg-[var(--canvas)] text-[var(--text-primary)] border-b border-[var(--border)] transition-colors duration-200"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="max-w-3xl mb-10 sm:mb-12">
+        <div className="max-w-3xl mb-8 sm:mb-10">
           <div>
             <span className="heading-focus-underline text-xs font-mono font-semibold uppercase tracking-wider text-[var(--accent)]">
               Verified Standards
@@ -119,8 +119,14 @@ export default function AboutCertifications() {
                 >
                   <div className="p-6 sm:p-8 flex flex-col justify-between h-full">
                     <div>
-                      {/* Pure Transparent Logo Blueprint Directly on Card Background */}
-                      <div className="h-14 sm:h-16 flex items-center mb-5">
+                      {/* Pure Transparent Logo Directly on Card Background */}
+                      <div
+                        className={`h-14 sm:h-16 inline-flex items-center mb-5 ${
+                          cert.id === 'dpiit'
+                            ? 'dark:bg-white/95 dark:px-3.5 dark:py-1.5 dark:rounded-xl'
+                            : ''
+                        }`}
+                      >
                         <Image
                           src={getAssetUrl(cert.lightLogoSrc)}
                           alt={cert.logoAlt}

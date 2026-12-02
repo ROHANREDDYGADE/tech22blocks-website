@@ -855,7 +855,7 @@ export default function WebAppServicePage() {
       {/* ========================================================================= */}
       <section
         id="web-services"
-        className="py-14 sm:py-20 lg:py-24 border-b border-[var(--border)] bg-[var(--canvas)] overflow-hidden"
+        className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)] overflow-hidden"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
@@ -1009,7 +1009,7 @@ export default function WebAppServicePage() {
       {/* ========================================================================= */}
       {/* 3. EXPLORE A WEBSITE WE DESIGN (INTERACTIVE SVG + 5 HOTSPOTS)             */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 lg:py-24 border-b border-[var(--border)] bg-[var(--surface)]">
+      <section className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
             <div className="mb-2">
@@ -1180,7 +1180,7 @@ export default function WebAppServicePage() {
       {/* ========================================================================= */}
       <section
         id="industries"
-        className="py-14 sm:py-20 lg:py-24 border-b border-[var(--border)] bg-[var(--canvas)]"
+        className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
@@ -1314,7 +1314,7 @@ export default function WebAppServicePage() {
       {/* ========================================================================= */}
       <section
         id="our-works"
-        className="py-14 sm:py-20 lg:py-24 border-b border-[var(--border)] bg-[var(--surface)]"
+        className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-20">
@@ -1353,14 +1353,14 @@ export default function WebAppServicePage() {
 
                   {/* Interactive Preview Window */}
                   <div className="bg-slate-950 p-5 sm:p-6 text-white space-y-4 h-[340px] overflow-y-auto scrollbar-thin">
-                    <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-                      <div className="inline-flex items-center bg-white/95 px-2.5 py-1 rounded-lg">
+                    <div className="flex items-center justify-between pb-3 border-b border-slate-800 gap-3">
+                      <div className="inline-flex items-center bg-white/95 px-3.5 py-1.5 rounded-xl">
                         <Image
                           src={getAssetUrl('/images/clients/aparna-logo.png')}
                           alt="Aparna Nursing Home"
-                          width={130}
-                          height={32}
-                          className="h-6 w-auto object-contain"
+                          width={180}
+                          height={44}
+                          className="h-9 sm:h-10 w-auto object-contain"
                         />
                       </div>
                       <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/20 text-emerald-400">
@@ -1471,13 +1471,13 @@ export default function WebAppServicePage() {
                   </div>
 
                   <div className="bg-slate-950 p-5 sm:p-6 text-white space-y-4 h-[340px] overflow-y-auto scrollbar-thin">
-                    <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+                    <div className="flex items-center justify-between pb-3 border-b border-slate-800 gap-3">
                       <Image
                         src={getAssetUrl('/images/clients/bareboho-logo-white.png')}
                         alt="Bare Boho Living"
-                        width={120}
-                        height={32}
-                        className="h-7 w-auto object-contain"
+                        width={180}
+                        height={48}
+                        className="h-10 sm:h-11 w-auto object-contain"
                       />
                       <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-sky-500/20 text-sky-400">
                         #1 ChatGPT GEO Pick
@@ -1574,7 +1574,7 @@ export default function WebAppServicePage() {
       {/* ========================================================================= */}
       {/* 6. REASONS TO INVEST IN WEB APPLICATION DEVELOPMENT                       */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 lg:py-24 border-b border-[var(--border)] bg-[var(--canvas)]">
+      <section className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
             <div className="mb-2">
@@ -1615,7 +1615,7 @@ export default function WebAppServicePage() {
       {/* ========================================================================= */}
       {/* 7. TECH22BLOCKS IS YOUR ULTIMATE DESTINATION FOR WEB DEVELOPMENT SERVICES */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 lg:py-24 border-b border-[var(--border)] bg-[var(--surface)]">
+      <section className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
             <div className="mb-2">
@@ -1666,7 +1666,7 @@ export default function WebAppServicePage() {
       {/* ========================================================================= */}
       {/* 8. OUR WEB APP DEVELOPMENT COMPANY’S TECHNOLOGY STACK                     */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 lg:py-24 border-b border-[var(--border)] bg-[var(--canvas)]">
+      <section className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
             <div className="mb-2">
@@ -1740,7 +1740,7 @@ export default function WebAppServicePage() {
       {/* ========================================================================= */}
       {/* 9. OUR WEB APP DEVELOPMENT PROCESS (SCROLL-DRIVEN VERTICAL TIMELINE)      */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 lg:py-24 border-b border-[var(--border)] bg-[var(--surface)]">
+      <section className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
             <div className="mb-2">
@@ -1790,7 +1790,7 @@ export default function WebAppServicePage() {
       {/* ========================================================================= */}
       {/* 10. WEB APPLICATION DEVELOPMENT FAQS                                      */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 lg:py-24 border-b border-[var(--border)] bg-[var(--canvas)]">
+      <section className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12 sm:mb-14">
             <div className="mb-2">
@@ -1847,9 +1847,15 @@ export default function WebAppServicePage() {
       </section>
 
       {/* ========================================================================= */}
-      {/* 11. FINAL CALL TO ACTION (Triangle corner image already removed globally) */}
+      {/* 11. FINAL CALL TO ACTION (TAILORED TO WEB ENGINEERING & SEO)             */}
       {/* ========================================================================= */}
-      <FinalCTA />
+      <FinalCTA
+        eyebrow="Start Your Web Project"
+        titlePrimary="Ready to launch a web platform"
+        titleAccent="engineered for speed and scale?"
+        description="From patient-friendly healthcare portals and D2C storefronts to high-throughput Next.js dashboards — collaborate directly with our senior web engineering team."
+        primaryCtaText="Schedule Web Consultation"
+      />
     </div>
   );
 }

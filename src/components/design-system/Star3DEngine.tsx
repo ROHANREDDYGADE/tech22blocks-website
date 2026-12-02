@@ -15,7 +15,7 @@ interface Star3DEngineProps {
 export default function Star3DEngine({
   size = 460,
   interactive = true,
-  autoRotateSpeed = 16,
+  autoRotateSpeed = 36,
   showCoordinates = true,
   className = '',
 }: Star3DEngineProps) {

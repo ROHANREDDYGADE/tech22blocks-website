@@ -25,6 +25,7 @@ import { getAssetUrl } from '@/utils/assets';
 import { DETAILED_SERVICES } from '@/data/serviceDetails';
 import { StarWatermark } from '@/components/StarEmblem';
 import { StaggeredText } from '@/components/design-system/KineticTypography';
+import FinalCTA from '@/components/FinalCTA';
 
 export default function MobileAppServicePage() {
   const data = DETAILED_SERVICES['mobile-applications'];
@@ -664,7 +665,7 @@ self.addEventListener('fetch', (event) => {
       {/* ========================================================================= */}
       {/* 2. ONE TEAM FOR EVERY PLATFORM (SVSS COIN & TERMINAL BOX)                 */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 lg:py-24 border-b border-[var(--border)] bg-[var(--canvas)]" id="platforms">
+      <section className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)]" id="platforms">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
@@ -763,7 +764,7 @@ self.addEventListener('fetch', (event) => {
       {/* 3. SOLUTIONS: FULL-SPECTRUM STACKING CARDS (LEFT VERTICAL SCROLLING NAV)  */}
       {/* (Replaces repetitive Services and Features sections with 1 Unified Section) */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 lg:py-24 border-b border-[var(--border)] bg-[var(--surface)]" id="solutions">
+      <section className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)]" id="solutions">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Section Header */}
@@ -901,7 +902,7 @@ self.addEventListener('fetch', (event) => {
       {/* ========================================================================= */}
       {/* 4. APPS WE'VE BUILT (LIVE PROPRIETARY & CLIENT RELEASES)                  */}
       {/* ========================================================================= */}
-      <section id="our-apps" className="py-14 sm:py-20 lg:py-24 border-b border-[var(--border)] bg-[var(--canvas)]">
+      <section id="our-apps" className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
@@ -975,20 +976,38 @@ self.addEventListener('fetch', (event) => {
             {/* App 2: Saveiy App (Real Client App) */}
             <div className="p-6 sm:p-8 rounded-3xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)]/50 transition-all shadow-md group flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center gap-2.5">
-                    <div className="relative w-8 h-8 rounded-xl overflow-hidden border border-[var(--border)] bg-white flex-shrink-0">
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+                  <div className="flex items-center gap-3">
+                    <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl overflow-hidden border border-[var(--border)] bg-white flex-shrink-0 shadow-sm">
                       <Image
                         src={getAssetUrl('/images/clients/saveiy-play-icon.png')}
                         alt="Saveiy App Icon"
                         fill
-                        sizes="32px"
+                        sizes="56px"
                         className="object-cover"
                       />
                     </div>
-                    <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
-                      UPI AutoPay · Subscription AI
-                    </span>
+                    <div className="flex flex-col gap-1">
+                      <div className="relative h-7 sm:h-8 w-28 sm:w-32">
+                        <Image
+                          src={getAssetUrl('/images/clients/saveiy-logo.png')}
+                          alt="Saveiy Logo"
+                          fill
+                          sizes="140px"
+                          className="light-theme-only object-contain object-left"
+                        />
+                        <Image
+                          src={getAssetUrl('/images/clients/saveiy-logo-white.png')}
+                          alt="Saveiy Logo"
+                          fill
+                          sizes="140px"
+                          className="dark-theme-only object-contain object-left"
+                        />
+                      </div>
+                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 w-fit">
+                        UPI AutoPay &middot; Subscription AI
+                      </span>
+                    </div>
                   </div>
                   <span className="text-xs font-mono text-emerald-500 font-semibold">Google Play Live</span>
                 </div>
@@ -1053,7 +1072,7 @@ self.addEventListener('fetch', (event) => {
       {/* 5. APPS WE BUILD: AUTHENTIC 3D COVER FLOW SIDEWAYS SCROLLING (420x300)    */}
       {/* (Technique from SVSS Transforming 20+ Industries With Innovation)         */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 lg:py-24 border-b border-[var(--border)] bg-[var(--surface)] overflow-hidden" id="apps-we-build">
+      <section className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)] overflow-hidden" id="apps-we-build">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
@@ -1208,7 +1227,7 @@ self.addEventListener('fetch', (event) => {
       {/* ========================================================================= */}
       {/* 6. OUR CUSTOM MOBILE APP DEVELOPMENT PROCESS (NORMAL THEME ADAPTIVE)      */}
       {/* ========================================================================= */}
-      <section className="py-16 sm:py-24 ms-jr-sec ms-jr-themed border-b border-[var(--border)] relative" id="process">
+      <section className="py-10 sm:py-12 lg:py-14 ms-jr-sec ms-jr-themed border-b border-[var(--border)] relative" id="process">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
@@ -1301,7 +1320,7 @@ self.addEventListener('fetch', (event) => {
       {/* ========================================================================= */}
       {/* 7. WHY CHOOSE US (SVSS 2-COLUMN WITH sv-teche.png & 4 CARDS)               */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 lg:py-24 border-b border-[var(--border)] bg-[var(--canvas)]" id="why-choose-us">
+      <section className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)]" id="why-choose-us">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -1410,7 +1429,7 @@ self.addEventListener('fetch', (event) => {
       {/* ========================================================================= */}
       {/* 8. FREQUENTLY ASKED QUESTIONS (ACCORDION FAQ)                             */}
       {/* ========================================================================= */}
-      <section className="py-14 sm:py-20 lg:py-24 border-b border-[var(--border)] bg-[var(--surface)]">
+      <section className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center mb-10 sm:mb-14">
@@ -1458,32 +1477,15 @@ self.addEventListener('fetch', (event) => {
       </section>
 
       {/* ========================================================================= */}
-      {/* 9. CONVERSION CTA SECTION                                                 */}
+      {/* 9. CONVERSION CTA SECTION (THEME-ADAPTIVE LIKE ALL OTHER PAGES)           */}
       {/* ========================================================================= */}
-      <section className="py-16 sm:py-20 bg-gradient-to-r from-sky-950 via-slate-900 to-sky-950 text-white relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-sky-500/10 via-transparent to-transparent pointer-events-none" />
-        <div className="max-w-4xl mx-auto px-4 text-center relative z-10 space-y-6">
-          <span className="px-3.5 py-1.5 rounded-full text-xs font-mono font-bold bg-white/10 text-sky-400 border border-white/10 inline-block">
-            Start Your Mobile Project
-          </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-display tracking-tight text-white">
-            Let’s Turn Your Vision{' '}
-            <span className="text-sky-400">into Reality!</span>
-          </h2>
-          <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            Need a high-performance native iOS or Android app, or an accelerated cross-platform launch? Schedule a technical discovery call with our engineering leads today.
-          </p>
-          <div className="pt-2 flex flex-wrap justify-center gap-4">
-            <Link
-              href="/contact/"
-              className="px-8 py-4 rounded-xl text-sm font-bold text-slate-900 bg-white hover:bg-slate-100 transition-all shadow-xl flex items-center gap-2"
-            >
-              <span>Schedule Technical Consultation</span>
-              <ArrowRight className="w-4 h-4 text-slate-900" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <FinalCTA
+        eyebrow="Start Your Mobile Project"
+        titlePrimary="Let’s Turn Your Vision"
+        titleAccent="into Reality!"
+        description="Need a high-performance native iOS or Android app, or an accelerated cross-platform launch? Schedule a technical discovery call with our engineering leads today."
+        primaryCtaText="Schedule Mobile Consultation"
+      />
 
     </div>
   );

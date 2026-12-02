@@ -7,26 +7,19 @@ import { ArrowUpRight, MapPin } from 'lucide-react';
 import { PORTFOLIO_CASE_STUDIES } from '@/data/portfolioCases';
 import { getAssetUrl } from '@/utils/assets';
 import { StaggeredText } from '@/components/design-system/KineticTypography';
-import { SectionTransitionShape } from '@/components/design-system/SectionDecorations';
 import { ClientLogoImage } from '@/components/portfolio/PortfolioShared';
 
 export default function CaseStudiesSection() {
   return (
     <section
       id="case-studies"
-      className="relative pt-12 sm:pt-16 pb-10 sm:pb-14 bg-[var(--surface-elevated)] text-[var(--text-primary)] overflow-x-clip transition-colors duration-200"
+      className="relative pt-10 sm:pt-12 pb-8 sm:pb-10 bg-[var(--surface-elevated)] text-[var(--text-primary)] border-t border-[var(--border)] overflow-x-clip transition-colors duration-200"
       aria-labelledby="case-studies-heading"
     >
-      {/* Dynamic Section Transition Shape */}
-      <SectionTransitionShape
-        position="top"
-        variant="stepped-left"
-        fillColor="var(--canvas)"
-      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-8 lg:mb-12">
+        <div className="text-center max-w-3xl mx-auto mb-7 lg:mb-9">
           <div className="mb-3">
             <span className="heading-focus-underline text-sm sm:text-base font-bold uppercase tracking-wider font-mono text-[var(--accent)]">
               Case Studies
@@ -36,7 +29,7 @@ export default function CaseStudiesSection() {
           <div>
             <h2
               id="case-studies-heading"
-              className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--text-primary)] tracking-[-0.03em] leading-tight cursor-default"
+              className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--text-primary)] tracking-[-0.03em] leading-[1.15] cursor-default"
             >
               <StaggeredText text="Our latest" />{' '}
               <StaggeredText text="Case Studies" isShimmer />
@@ -48,7 +41,7 @@ export default function CaseStudiesSection() {
         </div>
 
         {/* Responsive Sticky Stacking Cards Deck (Tuned for both Mobile & Desktop Viewports) */}
-        <div className="relative pb-12 sm:pb-16 space-y-5 sm:space-y-8">
+        <div className="relative pb-6 sm:pb-8 space-y-5 sm:space-y-8">
           {PORTFOLIO_CASE_STUDIES.map((study, idx) => (
             <article
               key={study.slug}
@@ -96,14 +89,14 @@ export default function CaseStudiesSection() {
                     {/* Top Row: Real Client Logo + Category Pill */}
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div
-                        className={`inline-flex items-center h-9 sm:h-10 px-3 rounded-xl border ${
+                        className={`inline-flex items-center h-12 sm:h-14 px-4 rounded-xl border ${
                           study.logoNeedsLightPill
                             ? 'bg-white/95 border-slate-200 shadow-2xs'
                             : 'bg-[var(--surface-elevated)] border-[var(--border)]'
                         }`}
                       >
-                        <div className="relative h-6 w-28 sm:w-36">
-                          <ClientLogoImage study={study} sizes="160px" />
+                        <div className="relative h-9 sm:h-10 w-40 sm:w-48">
+                          <ClientLogoImage study={study} sizes="200px" />
                         </div>
                       </div>
 

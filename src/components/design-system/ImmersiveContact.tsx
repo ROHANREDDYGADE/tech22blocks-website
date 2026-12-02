@@ -8,7 +8,7 @@ import ContactForm from '@/components/ContactForm';
 export default function ImmersiveContact() {
   return (
     <section 
-      className="relative py-12 sm:py-16 lg:py-20 bg-[var(--canvas)] text-[var(--text-primary)] overflow-hidden border-t border-[var(--border)] transition-colors duration-200"
+      className="relative py-10 sm:py-12 lg:py-14 bg-[var(--canvas)] text-[var(--text-primary)] overflow-hidden border-t border-[var(--border)] transition-colors duration-200"
       aria-label="Direct Engineering Consultation"
     >
       {/* Background Volumetric Flares */}

@@ -121,7 +121,7 @@ export default function IndustriesSection() {
     <section 
       ref={sectionRef}
       id="industries"
-      className="relative py-12 sm:py-16 lg:py-20 bg-[var(--canvas)] text-[var(--text-primary)] transition-colors duration-200 overflow-hidden"
+      className="relative py-10 sm:py-12 lg:py-14 bg-[var(--canvas)] text-[var(--text-primary)] border-t border-[var(--border)] transition-colors duration-200 overflow-hidden"
       aria-labelledby="industries-heading"
     >
       {/* Background Volumetric Flares */}

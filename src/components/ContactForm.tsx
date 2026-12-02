@@ -9,7 +9,8 @@ export default function ContactForm() {
     email: '',
     company: '',
     phone: '',
-    service: 'Software Development',
+    service: 'Website Development',
+    budget: '',
     message: ''
   });
 
@@ -53,7 +54,8 @@ export default function ContactForm() {
                   email: '',
                   company: '',
                   phone: '',
-                  service: 'Software Development',
+                  service: 'Website Development',
+                  budget: '',
                   message: ''
                 });
               }}
@@ -132,26 +134,44 @@ export default function ContactForm() {
             </div>
           </div>
 
-          {/* Service Selector */}
-          <div>
-            <label htmlFor="service" className="block text-xs font-mono uppercase tracking-wider text-[var(--text-primary)] mb-1.5 font-semibold">
-              Area of Interest / Service Required
-            </label>
-            <select
-              id="service"
-              value={formData.service}
-              onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-              className="w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--text-primary)] text-sm focus:outline-none focus:border-[var(--accent)] transition-all cursor-pointer"
-            >
-              <option value="Website Development">Website Development</option>
-              <option value="Mobile Applications">Mobile Application (iOS &amp; Android)</option>
-              <option value="UI/UX Design">UI/UX Design</option>
-              <option value="Custom Software">Custom Software</option>
-              <option value="IT Consulting & Advisory">IT Consulting &amp; Advisory</option>
-              <option value="Web3.0">Web3.0 Engineering</option>
-              <option value="VoiSage AI Product">VoiSage AI (Proprietary Voice Product)</option>
-              <option value="Other">Other Custom Engagement</option>
-            </select>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {/* Service Selector */}
+            <div>
+              <label htmlFor="service" className="block text-xs font-mono uppercase tracking-wider text-[var(--text-primary)] mb-1.5 font-semibold">
+                Area of Interest / Service
+              </label>
+              <select
+                id="service"
+                value={formData.service}
+                onChange={(e) => setFormData({ ...formData, service: e.target.value })}
+                className="w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--text-primary)] text-sm focus:outline-none focus:border-[var(--accent)] transition-all cursor-pointer"
+              >
+                <option value="Website Development">Website Development</option>
+                <option value="Mobile Applications">Mobile Application (iOS &amp; Android)</option>
+                <option value="UI/UX Design">UI/UX Design</option>
+                <option value="Custom Software">Custom Software</option>
+                <option value="IT Consulting & Advisory">IT Consulting &amp; Advisory</option>
+                <option value="Web3.0">Web3.0 Engineering</option>
+                <option value="Digital Marketing & SEO / GEO">Digital Marketing &amp; SEO / GEO</option>
+                <option value="VoiSage AI Product">VoiSage AI (Proprietary Voice Product)</option>
+                <option value="Other">Other Custom Engagement</option>
+              </select>
+            </div>
+
+            {/* Budget Input (Not Mandatory) */}
+            <div>
+              <label htmlFor="budget" className="block text-xs font-mono uppercase tracking-wider text-[var(--text-primary)] mb-1.5 font-semibold">
+                Estimated Budget
+              </label>
+              <input
+                id="budget"
+                type="text"
+                value={formData.budget}
+                onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
+                placeholder="e.g. 2,50,000 or 5,000 USD"
+                className="w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--text-primary)] text-sm focus:outline-none focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)] transition-all placeholder:text-[var(--text-muted)]/60"
+              />
+            </div>
           </div>
 
           {/* Message */}

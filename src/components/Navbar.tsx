@@ -111,23 +111,36 @@ export default function Navbar() {
     >
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between">
 
-        {/* 1. Left: Official Brand Logo with Dual-Theme Integration */}
+        {/* 1. Left: Official Brand Logo (White Rounded Badge on Dark Header, Transparent on Light Header) */}
         <Link 
           href="/" 
-          className="flex items-center gap-2 sm:gap-3 group flex-shrink-0" 
+          className="flex items-center group flex-shrink-0 transition-transform duration-200 hover:scale-[1.02]" 
           aria-label="Tech22Blocks Home"
         >
-          <div className="bg-white px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl border border-white/40 shadow-sm transition-transform duration-200 group-hover:scale-[1.02]">
+          {/* Dark theme: white rounded rectangular badge so teal logo stands out cleanly */}
+          <div className="dark-theme-only bg-white px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl border border-white/40 shadow-sm">
             <div className="relative h-6 w-32 sm:h-8 sm:w-44">
               <Image
-                src={getAssetUrl('/images/tech22blocks-logo.jpg')}
+                src={getAssetUrl('/images/tech22blocks-logo-transparent.png')}
                 alt="Tech22Blocks — RRK Software Technologies Private Limited"
                 fill
                 sizes="(max-width: 640px) 128px, 176px"
                 priority
-                className="object-contain object-left"
+                className="object-contain object-center"
               />
             </div>
+          </div>
+
+          {/* Light theme: direct transparent logo on light glass header */}
+          <div className="light-theme-only relative h-8 w-40 sm:h-9 sm:w-48">
+            <Image
+              src={getAssetUrl('/images/tech22blocks-logo-transparent.png')}
+              alt="Tech22Blocks — RRK Software Technologies Private Limited"
+              fill
+              sizes="(max-width: 640px) 160px, 192px"
+              priority
+              className="object-contain object-left"
+            />
           </div>
         </Link>
 

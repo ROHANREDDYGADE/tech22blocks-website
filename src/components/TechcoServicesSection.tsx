@@ -253,7 +253,7 @@ export default function TechcoServicesSection() {
       {/* ========================================================================= */}
       {/* 2. FEATURED SERVICES (7 BIG TECHCO CARDS IN BALANCED GRID)                */}
       {/* ========================================================================= */}
-      <section id="featured-services" className="relative py-12 sm:py-16 lg:py-20 bg-[var(--canvas)]" aria-labelledby="featured-services-heading">
+      <section id="featured-services" className="relative py-10 sm:py-12 lg:py-14 bg-[var(--canvas)]" aria-labelledby="featured-services-heading">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           
           {/* Section Sub-Header */}
@@ -359,7 +359,7 @@ export default function TechcoServicesSection() {
       {/* ========================================================================= */}
       {/* 3. "WHY OUR SERVICES ARE BETTER THAN OTHERS?" WITH 3D VISUAL              */}
       {/* ========================================================================= */}
-      <section className="relative py-12 sm:py-16 lg:py-20 bg-[var(--surface)] border-y border-[var(--border)] overflow-hidden transition-colors duration-200">
+      <section className="relative py-10 sm:py-12 lg:py-14 bg-[var(--surface)] border-y border-[var(--border)] overflow-hidden transition-colors duration-200">
         <StarWatermark size={600} position="top-right" variant="blue" opacity={0.02} rotate={-20} />
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">

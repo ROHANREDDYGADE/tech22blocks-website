@@ -12,6 +12,7 @@ interface ServiceItem {
   code: string;
   category: string;
   title: string;
+  ctaLabel?: string;
   shortDesc: string;
   href: string;
   iconSvg: React.ReactNode;
@@ -180,6 +181,7 @@ const SERVICES_DATA: ServiceItem[] = [
     code: '06',
     category: 'Enterprise Systems',
     title: 'Web3.0 Engineering & Maintenance',
+    ctaLabel: 'Explore Web3.0 Systems & Audits',
     shortDesc: 'Decentralized architecture research, cryptographic verification, and next-generation distributed systems.',
     href: '/services/web3/',
     isComingSoon: true,
@@ -239,7 +241,7 @@ export default function ServicesOverview() {
   return (
     <section 
       id="services-overview"
-      className="relative py-12 sm:py-16 lg:py-18 bg-[var(--surface-elevated)] text-[var(--text-primary)] transition-colors duration-200 overflow-hidden"
+      className="relative py-10 sm:py-12 lg:py-14 bg-[var(--surface-elevated)] text-[var(--text-primary)] border-t border-[var(--border)] transition-colors duration-200 overflow-hidden"
       aria-labelledby="services-heading"
     >
       {/* Ambient Radial Vignette */}
@@ -249,7 +251,7 @@ export default function ServicesOverview() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header (SVSS Style Eyebrow + Crisp Typography) */}
-        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+        <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-8">
           <div className="mb-3">
             <span className="heading-focus-underline text-xs sm:text-sm font-bold uppercase tracking-wider font-mono text-[var(--accent)]">
               Our Services
@@ -310,7 +312,7 @@ export default function ServicesOverview() {
                 <div className="absolute top-0 right-0 w-12 h-12 bg-[var(--surface-elevated)] transform rotate-45 translate-x-6 -translate-y-6 border-b border-[var(--border)] group-hover:border-[var(--accent)] transition-colors duration-300" />
               </div>
 
-              <div className="relative z-10">
+              <div className="relative z-10 flex-1 flex flex-col">
                 {/* Top Row: Icon Container + Monospace Index Capsule */}
                 <div className="flex items-center justify-between mb-6">
                   
@@ -370,13 +372,15 @@ export default function ServicesOverview() {
               </div>
 
               {/* Luminous Shimmer Explore Service Button with Left-to-Right Continuous Shimmer */}
-              <div className="pt-5 border-t border-[var(--border)] relative z-10">
+              <div className="pt-5 border-t border-[var(--border)] relative z-10 mt-auto">
                 <Link 
                   href={service.href}
-                  className={`relative w-full inline-flex items-center justify-between px-5 py-3.5 rounded-xl text-xs sm:text-sm font-bold text-white transition-all duration-300 btn-shimmer-sweep shadow-sm hover:shadow-lg hover:-translate-y-0.5 group/btn overflow-hidden bg-gradient-to-r ${service.accentGradient}`}
+                  className={`relative w-full min-h-[60px] inline-flex items-center justify-between gap-3 px-5 py-3 rounded-xl text-xs sm:text-sm font-bold text-white text-left leading-snug transition-all duration-300 btn-shimmer-sweep shadow-sm hover:shadow-lg hover:-translate-y-0.5 group/btn overflow-hidden bg-gradient-to-r ${service.accentGradient}`}
                 >
-                  <span className="relative z-10 font-display">Explore {service.title}</span>
-                  <ArrowRight className="w-4 h-4 relative z-10 transition-transform duration-200 group-hover/btn:translate-x-1.5" />
+                  <span className="relative z-10 font-display">
+                    {service.ctaLabel || `Explore ${service.title}`}
+                  </span>
+                  <ArrowRight className="w-4 h-4 flex-shrink-0 relative z-10 transition-transform duration-200 group-hover/btn:translate-x-1.5" />
                 </Link>
               </div>
 
