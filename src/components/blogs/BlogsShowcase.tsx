@@ -6,11 +6,13 @@ import Link from 'next/link';
 import {
   ArrowRight,
   ArrowUpRight,
+  BookOpen,
   Calendar,
   ChevronLeft,
   ChevronRight,
   Clock,
   Linkedin,
+  Sparkles,
   User,
   X,
 } from 'lucide-react';
@@ -27,10 +29,17 @@ export default function BlogsShowcase() {
 
   const categories = ['All', ...Array.from(new Set(blogs.map((b) => b.category)))];
 
+  const featuredBlog = blogs.find((b) => b.featured) ?? blogs[0];
+
   const filteredBlogs =
     selectedCategory === 'All'
-      ? blogs
+      ? blogs.filter((b) => b.slug !== featuredBlog.slug)
       : blogs.filter((b) => b.category === selectedCategory);
+
+  const gridColsClass =
+    filteredBlogs.length === 4
+      ? 'grid-cols-1 md:grid-cols-2'
+      : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3';
 
   // Support URL hash deep-links (/blogs/#slug)
   useEffect(() => {
@@ -82,7 +91,7 @@ export default function BlogsShowcase() {
               <div>
                 <span className="ms-lh-kicker">
                   <i aria-hidden="true" />
-                  Engineering Essays &amp; Founder Perspectives
+                  Founder Essays &amp; Insights
                 </span>
               </div>
 
@@ -92,36 +101,47 @@ export default function BlogsShowcase() {
               </h1>
 
               <p className="text-base sm:text-lg lg:text-xl text-[var(--text-muted)] font-normal leading-relaxed max-w-2xl">
-                Candid founder reflections by Shivasai Adepu and technical architecture essays from the Tech22Blocks team on AI business models, product speed, and durable software design.
+                Candid essays written directly by Tech22Blocks Founder &amp; CEO Shivasai Adepu on building 22 practical products, human-led AI systems, and competing on long-term quality.
               </p>
 
-              {/* Direct LinkedIn Profile & Company Feed Links */}
+              {/* Direct Founder Medium & LinkedIn Links */}
               <div className="pt-2 flex flex-wrap items-center gap-3">
+                <a
+                  href="https://shivasai8.medium.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-offset inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-mono font-bold uppercase tracking-wider text-white bg-[#007FA2] hover:bg-[#0A6E8F] dark:bg-[#0A85B1] dark:hover:bg-[#0EA5E9] shadow-md transition-all"
+                >
+                  <BookOpen className="w-4 h-4" />
+                  <span>Founder on Medium</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+
                 <a
                   href={`${COMPANY.linkedinUrl}/posts/`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-offset inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-mono font-bold uppercase tracking-wider text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] shadow-md transition-all"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-mono font-semibold uppercase tracking-wider text-[var(--text-primary)] bg-[var(--surface-elevated)] hover:bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--accent)] transition-all"
                 >
-                  <Linkedin className="w-4 h-4" />
+                  <Linkedin className="w-4 h-4 text-[var(--accent)]" />
                   <span>Tech22Blocks LinkedIn</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[var(--accent)]" />
                 </a>
 
                 <a
                   href="https://www.linkedin.com/in/shivasaiadepu/recent-activity/all/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-mono font-semibold uppercase tracking-wider text-[var(--text-primary)] bg-[var(--surface-elevated)] hover:bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--accent)] transition-all"
+                  className="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-xs font-mono font-semibold uppercase tracking-wider text-[var(--text-primary)] bg-[var(--surface-elevated)] hover:bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--accent)] transition-all"
                 >
                   <User className="w-3.5 h-3.5 text-[var(--accent)]" />
-                  <span>Shivasai Adepu Updates</span>
+                  <span>Shivasai Adepu</span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-[var(--accent)]" />
                 </a>
               </div>
             </div>
 
-            {/* Right Creative Stage: Rollable Historical Chronicle Scroll */}
+            {/* Right Creative Stage: Brand-Themed Rollable Chronicle Scroll */}
             <div className="lg:col-span-6">
               <BlogsHeroScroll
                 onReadArticle={(slug) => {
@@ -134,18 +154,18 @@ export default function BlogsShowcase() {
         </div>
       </section>
 
-      {/* 2. Topic Filter Bar + Image-Top Blog Cards Grid (matching svss.co.in/blog/ layout) */}
+      {/* 2. Topic Filter Bar + Main Highlight + Founder Blog Cards Grid */}
       <section className="py-10 sm:py-12 lg:py-14 bg-[var(--canvas)] text-[var(--text-primary)] transition-colors duration-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
           {/* Header & Filter Pills */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
             <div>
               <span className="heading-focus-underline text-xs font-mono font-bold uppercase tracking-widest text-[var(--accent)]">
-                Explore Articles
+                Founder Writings
               </span>
               <h2 className="text-2xl sm:text-4xl font-extrabold text-[var(--text-primary)] tracking-tight leading-[1.15] mt-2.5 font-display">
                 <StaggeredText text="Latest" />{' '}
-                <StaggeredText text="Engineering Articles" isShimmer />
+                <StaggeredText text="Founder Articles" isShimmer />
               </h2>
             </div>
 
@@ -163,7 +183,7 @@ export default function BlogsShowcase() {
                   onClick={() => setSelectedCategory(cat)}
                   className={`px-3.5 py-2 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer ${
                     selectedCategory === cat
-                      ? 'bg-[var(--accent)] text-white shadow-md'
+                      ? 'bg-[#007FA2] dark:bg-[#0A85B1] text-white shadow-md'
                       : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-elevated)]'
                   }`}
                 >
@@ -173,16 +193,136 @@ export default function BlogsShowcase() {
             </div>
           </div>
 
-          {/* Balanced 3-Column Image-Top Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+          {/* Highlighted Flagship Story ("Goal Towards Digital Competition with Tech22Blocks") */}
+          {selectedCategory === 'All' && featuredBlog && (
+            <article
+              id={featuredBlog.slug}
+              className="scroll-mt-24 group relative rounded-3xl bg-[var(--surface)] border-2 border-[#007FA2]/45 dark:border-[#38BDF8]/40 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 transition-all duration-300 hover:border-[#007FA2] dark:hover:border-[#38BDF8]"
+            >
+              {/* Left Portrait Frame (Unobstructed Face + Official Tech22Blocks Branding) */}
+              <button
+                type="button"
+                onClick={() => setActiveArticle(featuredBlog)}
+                aria-label={`Read highlighted essay: ${featuredBlog.title}`}
+                className="lg:col-span-5 relative aspect-square sm:aspect-[16/11] lg:aspect-auto lg:min-h-[380px] w-full bg-white dark:bg-[#0F172A] overflow-hidden block border-b lg:border-b-0 lg:border-r border-[var(--border)] cursor-pointer text-left"
+              >
+                <Image
+                  src={getAssetUrl(featuredBlog.image)}
+                  alt={featuredBlog.title}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </button>
+
+              {/* Right Editorial Narrative Column */}
+              <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#007FA2] dark:bg-[#0A85B1] text-white text-[11px] font-mono font-bold uppercase tracking-wider shadow-sm">
+                      <Sparkles className="w-3 h-3" />
+                      <span>Main Highlight &bull; Founder Vision</span>
+                    </span>
+                    <span className="px-3 py-1 rounded-full bg-[#007FA2]/10 dark:bg-[#38BDF8]/10 border border-[#007FA2]/25 dark:border-[#38BDF8]/25 text-[11px] font-mono font-bold text-[#007FA2] dark:text-[#38BDF8]">
+                      {featuredBlog.category}
+                    </span>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono text-[var(--text-muted)]">
+                    {featuredBlog.date && (
+                      <span className="inline-flex items-center gap-1.5">
+                        <Calendar className="w-3.5 h-3.5 text-[var(--accent)]" />
+                        <span>{featuredBlog.date}</span>
+                      </span>
+                    )}
+                    <span>&bull;</span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Clock className="w-3.5 h-3.5 text-[var(--accent)]" />
+                      <span>{featuredBlog.readTime}</span>
+                    </span>
+                    {featuredBlog.author && (
+                      <>
+                        <span>&bull;</span>
+                        <span className="font-semibold text-[var(--text-primary)]">
+                          {featuredBlog.author}
+                        </span>
+                      </>
+                    )}
+                  </div>
+
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors font-display tracking-tight leading-snug">
+                    <button
+                      type="button"
+                      onClick={() => setActiveArticle(featuredBlog)}
+                      className="text-left cursor-pointer"
+                    >
+                      {featuredBlog.title}
+                    </button>
+                  </h3>
+
+                  <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
+                    {featuredBlog.summary}
+                  </p>
+
+                  <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed line-clamp-2">
+                    {featuredBlog.content[0]}
+                  </p>
+
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {['22 Technology Products', 'VoiSage AI Initiative', 'Quality Over Low-Cost'].map(
+                      (tag) => (
+                        <span
+                          key={tag}
+                          className="px-2.5 py-1 rounded-lg bg-[var(--canvas)] border border-[var(--border)] text-[11px] font-mono text-[var(--text-primary)]"
+                        >
+                          {tag}
+                        </span>
+                      )
+                    )}
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setActiveArticle(featuredBlog)}
+                    className="btn-offset inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-mono font-bold uppercase tracking-wider text-white bg-[#007FA2] hover:bg-[#0A6E8F] dark:bg-[#0A85B1] dark:hover:bg-[#0EA5E9] shadow-md transition-all cursor-pointer"
+                  >
+                    <span>Read Highlighted Essay</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+
+                  {featuredBlog.mediumUrl && (
+                    <a
+                      href={featuredBlog.mediumUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-mono font-semibold text-[var(--text-primary)] bg-[var(--surface-elevated)] hover:border-[var(--accent)] border border-[var(--border)] transition-all"
+                    >
+                      <span>Read on Medium</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[var(--accent)]" />
+                    </a>
+                  )}
+                </div>
+              </div>
+            </article>
+          )}
+
+          {/* Balanced Cards Grid (Zero Overlap Badges On Artwork) */}
+          <div className={`grid ${gridColsClass} gap-6 sm:gap-7`}>
             {filteredBlogs.map((blog) => (
               <article
                 key={blog.slug}
                 id={blog.slug}
-                className="scroll-mt-24 group relative rounded-3xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)]/60 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col justify-between"
+                className={`scroll-mt-24 group relative rounded-3xl bg-[var(--surface)] border shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col justify-between ${
+                  blog.featured
+                    ? 'border-2 border-[#007FA2]/60 dark:border-[#38BDF8]/50'
+                    : 'border-[var(--border)] hover:border-[var(--accent)]/60'
+                }`}
               >
                 <div>
-                  {/* Featured Card Image (top banner matching SVSS blog card rhythm) */}
+                  {/* Unobstructed Blog Cover Artwork */}
                   <button
                     type="button"
                     onClick={() => setActiveArticle(blog)}
@@ -194,26 +334,32 @@ export default function BlogsShowcase() {
                       alt={blog.title}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                      className={`object-cover ${
+                        blog.imageFocus === 'top' ? 'object-top' : 'object-center'
+                      } transition-transform duration-500 group-hover:scale-105`}
                     />
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent"
-                    />
+                  </button>
 
-                    <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2 z-10">
-                      <span className="px-2.5 py-1 rounded-full bg-slate-950/80 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold uppercase tracking-wider text-sky-300">
-                        {blog.category}
-                      </span>
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-950/80 backdrop-blur-md border border-white/15 text-[10px] font-mono text-white">
-                        <Clock className="w-3 h-3 text-sky-300" />
+                  {/* Category, Read Time & Excerpt Content Underneath Image */}
+                  <div className="p-5 sm:p-6 space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5">
+                        {blog.featured && (
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#007FA2] text-white text-[10px] font-mono font-bold uppercase tracking-wider">
+                            <Sparkles className="w-2.5 h-2.5" />
+                            <span>Highlight</span>
+                          </span>
+                        )}
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#007FA2]/10 dark:bg-[#38BDF8]/10 border border-[#007FA2]/25 dark:border-[#38BDF8]/25 text-[10px] font-mono font-bold uppercase tracking-wider text-[#007FA2] dark:text-[#38BDF8]">
+                          {blog.category}
+                        </span>
+                      </div>
+                      <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[var(--text-muted)]">
+                        <Clock className="w-3 h-3 text-[var(--accent)]" />
                         <span>{blog.readTime}</span>
                       </span>
                     </div>
-                  </button>
 
-                  {/* Summary & Excerpt Content Underneath Image */}
-                  <div className="p-5 sm:p-6 space-y-3">
                     <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-[var(--text-muted)]">
                       {blog.date && (
                         <span className="inline-flex items-center gap-1">
@@ -241,23 +387,35 @@ export default function BlogsShowcase() {
                       </button>
                     </h3>
 
-                    {/* Part / Excerpt of the blog underneath image */}
+                    {/* Summary Excerpt underneath Title */}
                     <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed line-clamp-3">
                       {blog.summary}
                     </p>
                   </div>
                 </div>
 
-                {/* Card Footer: Read More */}
+                {/* Card Footer: Read More + Medium Link */}
                 <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-3 border-t border-[var(--border)] flex items-center justify-between gap-3">
                   <button
                     type="button"
                     onClick={() => setActiveArticle(blog)}
                     className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[var(--accent)] hover:underline cursor-pointer"
                   >
-                    <span>Read More</span>
+                    <span>Read Full Essay</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                   </button>
+
+                  {blog.mediumUrl && (
+                    <a
+                      href={blog.mediumUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors"
+                    >
+                      <span>Medium</span>
+                      <ArrowUpRight className="w-3 h-3" />
+                    </a>
+                  )}
                 </div>
               </article>
             ))}
@@ -279,20 +437,22 @@ export default function BlogsShowcase() {
             onClick={(e) => e.stopPropagation()}
           >
             {/* Cover Banner inside Reader */}
-            <div className="relative h-48 sm:h-56 w-full bg-slate-950 border-b border-[var(--border)]">
+            <div className="relative h-52 sm:h-64 w-full bg-slate-950 border-b border-[var(--border)]">
               <Image
                 src={getAssetUrl(activeArticle.image)}
                 alt={activeArticle.title}
                 fill
                 sizes="768px"
-                className="object-cover object-center"
+                className={`object-cover ${
+                  activeArticle.imageFocus === 'top' ? 'object-top' : 'object-center'
+                }`}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/30 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/20 to-transparent" />
               <button
                 type="button"
                 onClick={() => setActiveArticle(null)}
                 aria-label="Close article reader"
-                className="absolute top-4 right-4 p-2.5 rounded-xl bg-slate-950/80 hover:bg-[var(--accent)] text-white border border-white/20 transition-colors cursor-pointer"
+                className="absolute top-4 right-4 p-2.5 rounded-xl bg-slate-950/80 hover:bg-[#007FA2] text-white border border-white/20 transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -301,7 +461,13 @@ export default function BlogsShowcase() {
             <div className="p-6 sm:p-9 space-y-6">
               <div className="space-y-2 border-b border-[var(--border)] pb-5">
                 <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
-                  <span className="px-3 py-1 rounded-full bg-[var(--accent)]/10 text-[var(--accent)] font-bold border border-[var(--accent)]/30">
+                  {activeArticle.featured && (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#007FA2] text-white font-bold">
+                      <Sparkles className="w-3 h-3" />
+                      <span>Main Highlight</span>
+                    </span>
+                  )}
+                  <span className="px-3 py-1 rounded-full bg-[#007FA2]/10 dark:bg-[#38BDF8]/10 text-[#007FA2] dark:text-[#38BDF8] font-bold border border-[#007FA2]/30 dark:border-[#38BDF8]/30">
                     {activeArticle.category}
                   </span>
                   <span className="text-[var(--text-muted)]">{activeArticle.readTime}</span>
@@ -323,7 +489,7 @@ export default function BlogsShowcase() {
                 <div className="text-xs font-mono text-[var(--text-muted)]">
                   By{' '}
                   <strong className="text-[var(--text-primary)]">
-                    {activeArticle.author || 'Tech22Blocks Engineering Desk'}
+                    {activeArticle.author || 'Shivasai Adepu'}
                   </strong>
                   {activeArticle.authorRole ? ` — ${activeArticle.authorRole}` : ''}
                 </div>
@@ -364,9 +530,20 @@ export default function BlogsShowcase() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2.5">
+                  {activeArticle.mediumUrl && (
+                    <a
+                      href={activeArticle.mediumUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[var(--surface-elevated)] hover:border-[var(--accent)] border border-[var(--border)] text-xs font-mono font-bold text-[var(--text-primary)]"
+                    >
+                      <span>Read on Medium</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[var(--accent)]" />
+                    </a>
+                  )}
                   <Link
                     href="/contact/"
-                    className="btn-offset inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white"
+                    className="btn-offset inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-[#007FA2] hover:bg-[#0A6E8F] dark:bg-[#0A85B1] dark:hover:bg-[#0EA5E9] text-white"
                   >
                     <span>Discuss Topic</span>
                     <ArrowRight className="w-3.5 h-3.5" />

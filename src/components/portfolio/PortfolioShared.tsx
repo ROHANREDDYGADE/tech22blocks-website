@@ -211,13 +211,8 @@ function SerpDominanceProof() {
 
             <div className="p-3.5 rounded-xl bg-[var(--surface)] border border-[var(--accent)]/40 space-y-2">
               <div className="flex items-center gap-2">
-                <div className="relative w-5 h-5 rounded-full overflow-hidden flex-shrink-0">
-                  <Image
-                    src={getAssetUrl('/images/clients/dogindeed-logo.svg')}
-                    alt=""
-                    fill
-                    className="object-cover object-left"
-                  />
+                <div className="w-6 h-6 rounded-full bg-[var(--accent)]/15 border border-[var(--accent)]/30 flex items-center justify-center flex-shrink-0">
+                  <Globe className="w-3.5 h-3.5 text-[var(--accent)]" />
                 </div>
                 <span className="text-[11px] font-mono text-[var(--text-muted)]">
                   https://dogindeed.com

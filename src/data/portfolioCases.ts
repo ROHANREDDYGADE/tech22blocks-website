@@ -175,9 +175,9 @@ export const PORTFOLIO_CASE_STUDIES: PortfolioCaseStudy[] = [
     founderOrEntity: 'Founder: Mr. Rushil Rai',
     timeline: 'March – June 2026 (3 Months)',
     liveUrl: 'https://dogindeed.com/',
-    logoLight: '/images/clients/dogindeed-logo.svg',
-    logoDark: '/images/clients/dogindeed-logo-white.svg',
-    coverImage: '/images/clients/dogindeed-showcase.jpg',
+    logoLight: '/images/clients/dogindeed-logo.png',
+    logoDark: '/images/clients/dogindeed-logo.png',
+    coverImage: '/images/clients/dogindeed-showcase-logo.png',
     proofGallery: [
       {
         src: '/images/clients/dogindeed-before-serp.jpg',

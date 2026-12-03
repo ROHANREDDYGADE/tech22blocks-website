@@ -22,10 +22,13 @@ export interface BlogPost {
   category: string;
   readTime: string;
   image: string;
+  imageFocus?: 'top' | 'center';
   date?: string;
   author?: string;
   authorRole?: string;
   sourceNote?: string;
+  mediumUrl?: string;
+  featured?: boolean;
   summary: string;
   content: string[];
 }
@@ -329,11 +332,154 @@ export const COMPANY = {
 
   blogs: [
     {
+      slug: "shivasai-goal-towards-digital-competition",
+      title: "Shivasai Adepu’s Goal Towards Digital Competition with Tech22Blocks",
+      category: "Tech22Blocks & Vision",
+      readTime: "6 min read",
+      image: "/images/blogs/goal-towards-digital-competition.png",
+      imageFocus: "top",
+      date: "August 24, 2026",
+      author: "Shivasai Adepu",
+      authorRole: "Director & CEO, Tech22Blocks",
+      sourceNote: "Main Highlight · Medium Flagship Essay",
+      mediumUrl: "https://shivasai8.medium.com/shivasai-adepus-goal-towards-digital-competition-with-tech22blocks-9944f9d2c23f",
+      featured: true,
+      summary: "Why Tech22Blocks prioritizes engineering quality, long-term trust, and building 22 practical technology products like VoiSage AI rather than competing in a low-cost software price war.",
+      content: [
+        "Starting an IT company has become easier than ever, with new agencies, software vendors, and SaaS startups launching every day — yet many struggle to survive for the long term. At Tech22Blocks (RRK Software Technologies Private Limited), the objective has never been to become just another low-price development shop competing on volume.",
+        "In a market flooded with ₹2,000 to ₹5,000 template websites, Tech22Blocks intentionally anchors corporate web builds in proper engineering, positioning, and long-term business representation. A company's website is often the first handshake with potential clients, shaping trust, credibility, and commercial perception before a single sales conversation happens.",
+        "One core operating principle defines our path: if the market doesn't bring us a client project, we build our own products. Client work keeps us deeply connected to real operational challenges, while product R&D builds intellectual property, scalable architecture, and durable long-term enterprise value.",
+        "The name Tech22Blocks embodies our larger ambition: engineering 22 practical technology products across software, applied AI, and business automation. Each initiative is built to solve an authentic everyday problem rather than chasing hype — starting with VoiSage AI, our intelligent voice assistant built to screen unknown calls and protect executive focus.",
+        "Digital competition won't be won merely by holding a company registration or listing technical services. It will be won by building systems clients genuinely trust: Build for clients, understand real friction, create products, refine continuously, and stay committed to engineering technology that lasts."
+      ]
+    },
+    {
+      slug: "can-ai-really-replace-humans-microsoft-outage",
+      title: "Can AI Really Replace Humans? The Microsoft Outage Reminded Us What We Keep Forgetting.",
+      category: "AI & Future of Work",
+      readTime: "5 min read",
+      image: "/images/blogs/microsoft-outage-ai-humans.png",
+      imageFocus: "center",
+      date: "November 13, 2026",
+      author: "Shivasai Adepu",
+      authorRole: "Director & CEO, Tech22Blocks",
+      sourceNote: "Medium Essay · AI & Cloud Resilience",
+      mediumUrl: "https://shivasai8.medium.com/can-ai-really-replace-humans-the-microsoft-outage-reminded-us-what-we-keep-forgetting-2123c88ffd06",
+      summary: "A major Microsoft 365 disruption sent ripple effects across AI integrations and business workflows — proving why AI accelerates execution while human judgement and resilience remain irreplaceable.",
+      content: [
+        "We hear daily predictions that AI will fully replace human involvement across communication, software development, and operational leadership. Yet when Microsoft experienced a widespread service disruption affecting Microsoft 365, Exchange Online, and integrated AI workflows for hours, businesses received a stark reality check about single-vendor automation.",
+        "Behind every intelligent platform sit physical infrastructure, electricity, cloud networks, and engineering teams who design, monitor, and intervene when critical systems fail. AI can accelerate tasks, process vast datasets, and draft code, but it cannot shoulder organizational accountability during unpredictable failures.",
+        "We must separate automating repetitive tasks from replacing human intelligence. True human capability integrates contextual awareness, moral judgement, creativity, emotional understanding, and decisive leadership under uncertainty.",
+        "While building VoiSage AI, my conviction grew stronger: AI and human teams are complementary forces, not competitors. Technology should eliminate repetitive communication friction and strengthen businesses — never leave organizations helpless when an automated cloud dependency goes offline."
+      ]
+    },
+    {
+      slug: "how-to-find-right-startup-idea-scam-framework",
+      title: "How to Find the Right Startup Idea? Use the SCAM Framework",
+      category: "Startup Playbook",
+      readTime: "6 min read",
+      image: "/images/blogs/scam-framework-startup.png",
+      imageFocus: "top",
+      date: "August 31, 2026",
+      author: "Shivasai Adepu",
+      authorRole: "Director & CEO, Tech22Blocks",
+      sourceNote: "Medium Essay · Product Ideation",
+      mediumUrl: "https://shivasai8.medium.com/how-to-find-the-right-startup-idea-use-the-scam-framework-332317fa9991",
+      summary: "Great startups rarely come from waiting for sudden lightning-bolt inspiration. The SCAM Framework — Substitute, Combine, Adapt, Modify — turns daily operational friction into viable software opportunities.",
+      content: [
+        "Most aspiring founders wait for an untouched billion-dollar idea to arrive over a cup of coffee. In reality, durable companies are rarely born from sheer imagination — they emerge from closely observing broken workflows, sluggish tools, and customer frustration using a disciplined lens: the SCAM Framework.",
+        "S — Substitute: Identify slow, expensive, or manual legacy processes that modern software can replace — from paper forms replaced by digital workflows to physical branch queues replaced by mobile banking.",
+        "C — Combine: Merge fragmented tools or services into one cohesive experience. Just as smartphones united camera, navigation, computing, and communications, modern B2B platforms unlock immense value by consolidating scattered operations.",
+        "A — Adapt & M — Modify: Borrow battle-tested mechanics from one industry (such as e-commerce logistics or automation) and adapt them for an underserved sector like healthcare or SMB operations — or modify speed, pricing, and UX to make an existing solution 10x simpler.",
+        "Stop abandoning ideas simply because competition already exists. Existing competition proves customers already spend money to solve the pain point. Observe closely, question what remains overly complicated, and apply SCAM to engineer a measurably better experience."
+      ]
+    },
+    {
+      slug: "why-i-charge-30000-corporate-website",
+      title: "Why I Charge ₹30,000 for a Corporate Website Instead of ₹5,000",
+      category: "Tech22Blocks & Vision",
+      readTime: "5 min read",
+      image: "/images/blogs/value-over-price-quote.png",
+      imageFocus: "top",
+      date: "August 5, 2026",
+      author: "Shivasai Adepu",
+      authorRole: "Director & CEO, Tech22Blocks",
+      sourceNote: "Medium Essay · Lessons from IT",
+      mediumUrl: "https://shivasai8.medium.com/why-i-charge-30-000-for-a-corporate-website-instead-of-5-000-lessons-from-the-oldest-rule-in-it-6916a9bd241c",
+      summary: "Why a business website is your company's first 24/7 digital representative rather than a ₹5,000 commodity expense — and why undervaluing craft quietly costs growing brands real enterprise clients.",
+      content: [
+        "Early-stage founders often ask why a corporate website engineered by Tech22Blocks starts around ₹30,000 when agencies offer quick builds for ₹5,000 or ₹10,000. The answer has never changed: we are not selling generic web pages — we are engineering your brand's credibility and first impression.",
+        "Before an investor takes a call, an enterprise prospect schedules a demo, or a candidate joins your company, they verify your credibility online. Your website acts as your tireless first employee 24 hours a day, silently influencing commercial trust long before your sales team speaks.",
+        "Saving ₹20,000 upfront on a rushed template becomes extraordinarily expensive the moment a single ₹2 lakh corporate client walks away unconvinced. The true cost of cheap software isn't its invoice — it is the trust and pipeline it quietly fails to earn.",
+        "Every developer knows the oldest rule in IT: 'If it works, don't touch it.' In business, my version is equally firm: 'If it creates value, don't undervalue it.' Build the digital home that represents the caliber of company you are committed to becoming."
+      ]
+    },
+    {
+      slug: "building-a-great-product-isnt-enough-picsee-shutdown",
+      title: "Building a Great Product Isn’t Enough: What the PicSee Shutdown Teaches Every Founder",
+      category: "Startup Playbook",
+      readTime: "6 min read",
+      image: "/images/blogs/picsee-distribution-strategy.jpg",
+      imageFocus: "center",
+      date: "July 7, 2026",
+      author: "Shivasai Adepu",
+      authorRole: "Director & CEO, Tech22Blocks",
+      sourceNote: "Medium Essay · Distribution & Governance",
+      mediumUrl: "https://shivasai8.medium.com/building-a-great-product-isnt-enough-what-the-picsee-shutdown-teaches-every-founder-397ca876ac92",
+      summary: "Even talented teams with real products and capital can stall if network distribution isn't engineered early — plus a rare lesson in founder integrity when PicSee returned ~65% of remaining investor capital.",
+      content: [
+        "When PicSee announced its closure, one candid line stood out above everything else: 'We had the product. We just couldn't crack the distribution.' That single insight captures why strong software engineering alone never guarantees startup survival.",
+        "PicSee addressed a genuine everyday frustration — automatically sharing wedding and event photos with everyone appearing in them. Yet unlike single-player apps, network products only become valuable when entire friend groups, organizers, and attendees adopt them simultaneously, creating a distribution problem paid ads cannot easily buy.",
+        "Founders spend months obsessing over product-market fit while neglecting distribution-market fit. Before writing the first line of code, every builder needs clear answers on how the first 1,000 users discover the product and why those users naturally bring the next 10,000.",
+        "Equally remarkable was PicSee's capital discipline: choosing to shut down responsibly and return roughly 65% of remaining funds to investors instead of burning capital out of ego. Trust is a founder's most durable asset — customers cannot love a great product they never discover."
+      ]
+    },
+    {
+      slug: "why-ai-will-not-replace-humans-smart-work",
+      title: "Why AI Will Not Replace Humans: The Real Future of AI Jobs and Smart Work",
+      category: "AI & Future of Work",
+      readTime: "4 min read",
+      image: "/images/blogs/ai-human-smart-work.jpg",
+      imageFocus: "center",
+      date: "May 27, 2026",
+      author: "Shivasai Adepu",
+      authorRole: "Director & CEO, Tech22Blocks",
+      sourceNote: "Medium Essay · AI ROI & Strategy",
+      mediumUrl: "https://shivasai8.medium.com/why-ai-will-not-replace-humans-the-real-future-of-ai-jobs-and-smart-work-says-shivasai-adepu-d74f1cc1ac3f",
+      summary: "As AI becomes a commodity like electricity, the winning advantage shifts to human-led companies who optimize workflows, lower token waste, and blend creative thinking with AI speed.",
+      content: [
+        "Across major technology companies, industry thinking is shifting rapidly away from blind AI hype toward real ROI, sustainable workflows, and disciplined cost efficiency. As a Tech CEO, one reality is unmistakable: AI alone cannot build client trust, define brand strategy, or steer businesses through uncertainty.",
+        "Many companies burn excessive budgets on AI tooling without measuring productivity returns. The most valuable professionals going forward aren't passive prompt users — they are Prompt Engineers, AI Workflow Designers, and Automation Strategists who know both when to deploy AI and when NOT to.",
+        "As AI becomes universally accessible like electricity or the internet, raw model access ceases to be a moat. Competitive advantage belongs to teams achieving higher engineering precision with leaner prompt design, lower token burn, and sharper product thinking.",
+        "For aspiring engineers and freshers, AI should never be viewed as a rival. Combining communication clarity, business intuition, critical thinking, and human creativity with AI execution creates human-led companies powered by intelligent tooling."
+      ]
+    },
+    {
+      slug: "ai-can-write-code-but-cant-sell",
+      title: "AI Can Write Code, But It Can't Sell",
+      category: "AI & Future of Work",
+      readTime: "4 min read",
+      image: "/images/services/photos/mkt-charts-collab.jpg",
+      imageFocus: "center",
+      date: "March 10, 2026",
+      author: "Shivasai Adepu",
+      authorRole: "Director & CEO, Tech22Blocks",
+      sourceNote: "Founder Essay · Medium & LinkedIn",
+      summary: "Shipping software syntax is faster than ever, yet earning customer trust, framing clear product value, and solving real market friction remain deeply human capabilities.",
+      content: [
+        "Generative models and coding copilots have drastically lowered the barrier to generating functional prototypes and boilerplate code. Technical implementation alone is no longer a rare moat.",
+        "Where ambitious builders and early software companies actually win or stall is outside the editor: listening closely to frustrated customers, understanding operational bottlenecks, communicating value plainly, and earning long-term trust.",
+        "A software product only creates commercial value when buyers understand how it simplifies their day, reduces risk, or protects revenue. Empathy, persuasion, and honest founder accountability cannot be outsourced to an autocomplete prompt.",
+        "That balance guides how we engineer at Tech22Blocks — combining rapid, disciplined software execution with clear business positioning, transparent communication, and measurable real-world utility."
+      ]
+    },
+    {
       slug: "ai-is-not-killing-it-companies",
       title: "AI Is Not Killing IT Companies. It's Exposing Weak Business Models",
-      category: "Founder Perspectives",
+      category: "Tech22Blocks & Vision",
       readTime: "5 min read",
-      image: "/images/services/photos/consulting-strategy-bright.jpg",
+      image: "/images/hero-corporate-engineering.jpg",
+      imageFocus: "center",
       date: "February 2026",
       author: "Shivasai Adepu",
       authorRole: "Director & CEO, Tech22Blocks",
@@ -347,45 +493,32 @@ export const COMPANY = {
       ]
     },
     {
-      slug: "ai-can-write-code-but-cant-sell",
-      title: "AI Can Write Code, But It Can't Sell",
-      category: "Founder Perspectives",
-      readTime: "4 min read",
-      image: "/images/services/photos/mkt-charts-collab.jpg",
-      date: "March 2026",
+      slug: "indias-duopoly-economy-startup-opportunity",
+      title: "India’s Duopoly Economy: Why More Competition Is the Biggest Startup Opportunity for Founders",
+      category: "Startup Playbook",
+      readTime: "5 min read",
+      image: "/images/blogs/indias-duopoly-opportunity.jpg",
+      imageFocus: "center",
+      date: "December 17, 2025",
       author: "Shivasai Adepu",
       authorRole: "Director & CEO, Tech22Blocks",
-      sourceNote: "Founder Essay · Product & Market Craft",
-      summary: "Shipping software syntax is faster than ever, yet earning customer trust, framing clear product value, and solving real market friction remain deeply human capabilities.",
+      sourceNote: "Medium Essay · Market Opportunity",
+      mediumUrl: "https://shivasai8.medium.com/indias-duopoly-economy-why-more-competition-is-the-biggest-startup-opportunity-for-founders-5bf8d157d14d",
+      summary: "When critical Indian sectors settle into two dominant incumbents optimizing strictly for mass scale, overlooked regional nuances and niche pain points open wide opportunities for agile builders.",
       content: [
-        "Generative models and coding copilots have drastically lowered the barrier to generating functional prototypes and boilerplate code. Technical implementation alone is no longer a rare moat.",
-        "Where ambitious builders and early software companies actually win or stall is outside the editor: listening closely to frustrated customers, understanding operational bottlenecks, communicating value plainly, and earning long-term trust.",
-        "A software product only creates commercial value when buyers understand how it simplifies their day, reduces risk, or protects revenue. Empathy, persuasion, and honest founder accountability cannot be outsourced to an autocomplete prompt.",
-        "That balance guides how we engineer at Tech22Blocks — combining rapid, disciplined software execution with clear business positioning, transparent communication, and measurable real-world utility."
-      ]
-    },
-    {
-      slug: "how-ai-is-reshaping-business-software",
-      title: "How AI is Reshaping Business Software: Beyond the Hype",
-      category: "Artificial Intelligence",
-      readTime: "5 min read",
-      image: "/images/ai-cloud-automation.jpg",
-      date: "2026",
-      author: "Tech22Blocks Engineering Desk",
-      authorRole: "VoiSage & Applied AI Team",
-      summary: "Why the real AI revolution isn't about flashy demos — it's about eliminating operational friction and automating routine business communications.",
-      content: [
-        "Artificial intelligence in 2026 has transitioned from speculative experimentation into practical operational utility. For forward-thinking businesses, the true competitive advantage does not stem from generic generative chatbots, but from specialized, domain-tailored automation.",
-        "At Tech22Blocks, our focus is squarely on deploying AI where human attention is chronically fragmented. Consider inbound telephone communications: executive leadership and sales directors spend substantial working hours screening unsolicited calls, fearing that ignoring an unknown number might forfeit a high-value opportunity.",
-        "By engineering voice systems that handle caller intake, classify intent, and synthesize action items from the ground up, employees spend less time on repetitive triaging and more on strategic execution. The key for organizations is to adopt AI that directly eliminates specific operational friction."
+        "Across major consumer categories in India — from aviation and ride-hailing to food delivery, telecom, e-commerce, and digital payments — markets have increasingly consolidated around two dominant giants. When only two players dictate market habits, consumer experience often stagnates into incremental tweaks.",
+        "Large incumbents do not intentionally deliver mediocre edge-case experiences; they optimize ruthlessly for massive unit scale. In doing so, they inevitably overlook specialized enterprise workflows, regional nuances, personalized support, and high-touch niche segments that fail to move corporate revenue graphs.",
+        "For early-stage founders and independent software builders, those overlooked blind spots represent an extraordinary opportunity. Attempting to defeat duopolies through brute-force ad spend or heavy discounting is a losing battle.",
+        "Winning challengers focus sharply where scale giants look away: deep customer empathy, tailored local solutions, focused product craftsmanship, and unserved operational bottlenecks where responsiveness creates immediate loyalty."
       ]
     },
     {
       slug: "plan-b-startup-resilience-software-execution",
       title: "Plan A Fails, Execute Plan B: Navigating Early-Stage Software Resilience",
-      category: "Founder Perspectives",
+      category: "Startup Playbook",
       readTime: "4 min read",
       image: "/images/services/photos/team-laptops-office.jpg",
+      imageFocus: "center",
       date: "July 2025",
       author: "Shivasai Adepu",
       authorRole: "Director & CEO, Tech22Blocks",
@@ -395,39 +528,6 @@ export const COMPANY = {
         "Building an independent software company without institutional safety nets teaches clarity fast. Tight constraints, shifting client timelines, and imperfect initial plans quickly separate surface enthusiasm from durable execution.",
         "Early in an engineering company's journey, resilience means treating stalled assumptions as signals to adapt rapidly. When a go-to-market channel or initial scope hits friction, disciplined teams pivot immediately to Plan B without compromising code standards or client honesty.",
         "Every shipped website, mobile application, technical SEO turnaround, and internal R&D milestone compounds institutional capability. Staying committed to clear engineering fundamentals ensures long-term survival turns into steady momentum."
-      ]
-    },
-    {
-      slug: "building-better-digital-products",
-      title: "Building Better Digital Products: Why Simplicity and Speed Always Win",
-      category: "Engineering & Design",
-      readTime: "4 min read",
-      image: "/images/services/photos/uiux-figma-studio.jpg",
-      date: "2026",
-      author: "Tech22Blocks Engineering Desk",
-      authorRole: "Product Architecture Team",
-      summary: "Exploring the fundamental architectural and design choices that separate durable software products from bloated, abandoned systems.",
-      content: [
-        "Many software projects fail not because of missing features, but because of premature complexity. When teams attempt to launch with every conceivable feature on day one, release cycles drag on, codebases become brittle, and users are overwhelmed by cluttered interfaces.",
-        "Building better digital products begins with extreme clarity of purpose. What is the single core transaction your customer needs to perform? How quickly can they accomplish it without friction or error?",
-        "By focusing on disciplined architecture, fast load times, and intuitive typography, technology companies build products that retain users and withstand high operational loads without constant firefighting."
-      ]
-    },
-    {
-      slug: "what-businesses-should-consider-before-building-custom-software",
-      title: "What Businesses Should Consider Before Building Custom Software",
-      category: "Technology Advisory",
-      readTime: "6 min read",
-      image: "/images/services/photos/consulting-executive-docs.jpg",
-      date: "2026",
-      author: "Tech22Blocks Engineering Desk",
-      authorRole: "Systems & Advisory Practice",
-      summary: "An essential checklist for executives evaluating whether to buy off-the-shelf SaaS or invest in proprietary custom software solutions.",
-      content: [
-        "Deciding between commercial SaaS platforms and building custom software is one of the most critical technology decisions a founder or executive will face.",
-        "While SaaS provides rapid initial setup, recurring subscription costs escalate quickly as team sizes grow. More importantly, off-the-shelf software forces businesses to adapt their unique operational workflows to someone else's opinionated template.",
-        "Custom software becomes the superior investment when your process itself is your competitive differentiator, when data ownership and security are non-negotiable, and when scaling custom automation delivers direct operational savings.",
-        "Before writing a line of code, ensure your business requirements are clearly defined, your data schema is documented, and you are partnering with an engineering team that speaks plainly and ships reliably."
       ]
     }
   ] as BlogPost[],
