@@ -66,7 +66,7 @@ export default function Footer() {
                 { href: '/about/', label: 'About Us' },
                 { href: '/portfolio/', label: 'Portfolio' },
                 { href: '/blogs/', label: 'Blogs' },
-                { href: '/news-events/', label: 'News & Events' },
+                { href: '/news-events/', label: 'News & Letters' },
               ].map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="text-sky-100/90 hover:text-white hover:translate-x-0.5 inline-block transition-all duration-150">
@@ -87,7 +87,7 @@ export default function Footer() {
                 { href: '/services/uiux-design/', label: 'UI/UX Design' },
                 { href: '/services/custom-software/', label: 'Custom Software Development' },
                 { href: '/services/it-consulting/', label: 'IT Consulting & Advisory' },
-                { href: '/services/web3/', label: 'Web3.0 (Coming Soon)' },
+                { href: '/services/web3/', label: 'Web 3.0' },
                 { href: '/services/digital-marketing/', label: 'Digital Marketing & SEO / GEO' },
               ].map((item) => (
                 <li key={item.href}>
@@ -155,25 +155,25 @@ export default function Footer() {
           {/* Right: Authentic DPIIT #StartupIndia & MSME Recognition Marks (Original Official Colors on Transparent Background) */}
           <div className="flex items-center gap-5 sm:gap-7">
             {/* DPIIT #StartupIndia Official */}
-            <div className="relative h-9 w-28 sm:h-10 sm:w-32 transition-opacity hover:opacity-90">
+            <div className="relative h-12 w-36 sm:h-14 sm:w-44 transition-opacity hover:opacity-90">
               <Image
                 src={getAssetUrl('/images/dpiit-official-transparent.png')}
                 alt="DPIIT #StartupIndia - Government of India Recognized"
                 fill
-                sizes="140px"
+                sizes="176px"
                 className="object-contain object-center"
               />
             </div>
 
-            <div className="h-7 w-px bg-white/25" />
+            <div className="h-9 w-px bg-white/25" />
 
             {/* Ministry of MSME Official */}
-            <div className="relative h-9 w-28 sm:h-10 sm:w-32 transition-opacity hover:opacity-90">
+            <div className="relative h-12 w-32 sm:h-14 sm:w-36 transition-opacity hover:opacity-90">
               <Image
                 src={getAssetUrl('/images/msme-black-transparent.png')}
                 alt="Ministry of MSME, Govt. of India Registered Enterprise"
                 fill
-                sizes="130px"
+                sizes="144px"
                 className="object-contain object-center"
               />
             </div>

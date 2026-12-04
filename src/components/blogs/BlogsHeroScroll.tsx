@@ -3,7 +3,6 @@
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { ArrowRight, Feather, RotateCcw, ScrollText } from 'lucide-react';
-import { COMPANY } from '@/data/company';
 import { getAssetUrl } from '@/utils/assets';
 
 interface BlogsHeroScrollProps {
@@ -216,7 +215,7 @@ export default function BlogsHeroScroll({ onReadArticle }: BlogsHeroScrollProps)
 
       {/* Caption under scroll */}
       <p className="mt-3 text-[11px] font-mono text-[var(--text-muted)] text-center">
-        Interactive Dispatch Scroll &bull; {COMPANY.blogs.length} Founder Essays
+        Interactive Dispatch Scroll
       </p>
     </div>
   );

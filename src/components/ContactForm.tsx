@@ -7,6 +7,9 @@ import { COMPANY } from '@/data/company';
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 const WEB3FORMS_ACCESS_KEY =
   process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? '36a4fa12-3302-45a7-9575-ead3d8fce951';
+const GOOGLE_SHEET_SCRIPT_URL =
+  process.env.NEXT_PUBLIC_GOOGLE_SHEET_URL ??
+  'https://script.google.com/macros/s/AKfycbxZZTC4Wc2IUQojKJ8W_RipdBZr9MQWqgKCtzei6UTBbz9aaf_25xMJIXsSxjdG4KlOjA/exec';
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -30,8 +33,18 @@ export default function ContactForm() {
     setStatus('submitting');
     setErrorMessage('');
 
+    const inquiryPayload = {
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      company: formData.company.trim() || 'Not specified',
+      phone: formData.phone.trim(),
+      service: formData.service,
+      budget: formData.budget.trim() || 'Not specified',
+      message: formData.message.trim(),
+    };
+
     try {
-      const response = await fetch(WEB3FORMS_ENDPOINT, {
+      const web3Promise = fetch(WEB3FORMS_ENDPOINT, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -39,19 +52,28 @@ export default function ContactForm() {
         },
         body: JSON.stringify({
           access_key: WEB3FORMS_ACCESS_KEY,
-          subject: `New Project Inquiry from ${formData.name.trim()} — Tech22Blocks`,
+          subject: `New Project Inquiry from ${inquiryPayload.name} — Tech22Blocks`,
           from_name: 'Tech22Blocks Website Contact Form',
-          name: formData.name.trim(),
-          email: formData.email.trim(),
-          company: formData.company.trim() || 'Not specified',
-          phone: formData.phone.trim(),
-          service: formData.service,
-          budget: formData.budget.trim() || 'Not specified',
-          message: formData.message.trim(),
+          ...inquiryPayload,
           botcheck: false,
         }),
       });
 
+      const sheetPromise = GOOGLE_SHEET_SCRIPT_URL
+        ? fetch(GOOGLE_SHEET_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            // text/plain avoids CORS preflight OPTIONS requests rejected by Google Apps Script
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              ...inquiryPayload,
+              submittedAt: new Date().toISOString(),
+              source: 'Tech22Blocks Website Contact Form',
+            }),
+          }).catch(() => null)
+        : Promise.resolve(null);
+
+      const [response] = await Promise.all([web3Promise, sheetPromise]);
       const result = await response.json();
 
       if (response.ok && result.success) {
@@ -208,7 +230,7 @@ export default function ContactForm() {
                 <option value="UI/UX Design">UI/UX Design</option>
                 <option value="Custom Software">Custom Software</option>
                 <option value="IT Consulting & Advisory">IT Consulting &amp; Advisory</option>
-                <option value="Web3.0">Web3.0 Engineering</option>
+                <option value="Web 3.0">Web 3.0</option>
                 <option value="Digital Marketing & SEO / GEO">Digital Marketing &amp; SEO / GEO</option>
                 <option value="VoiSage AI Product">VoiSage AI (Proprietary Voice Product)</option>
                 <option value="Other">Other Custom Engagement</option>

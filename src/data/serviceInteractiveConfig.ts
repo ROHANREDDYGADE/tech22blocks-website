@@ -384,8 +384,8 @@ Scorecard = {
   web3: {
     slug: 'web3',
     heroKickerTag: 'Solidity · Foundry Fuzzing · ERC-4337 · Subgraphs · 24/7 RPC Ops',
-    heroTitlePrimary: 'Web3.0 Engineering',
-    heroTitleAccent: '& Maintenance',
+    heroTitlePrimary: 'Web',
+    heroTitleAccent: '3.0',
     spotlightImage: '/images/case_image_4.webp',
     whyChooseImage: '/images/services/web3-3d-visual.jpg',
     platformCodes: [
@@ -494,7 +494,7 @@ type Settlement @entity(immutable: true) {
       '/images/services/photos/network-racks-blue.jpg',
     ],
     whyChoosePrimary: 'Why Protocols Choose',
-    whyChooseAccent: 'Tech22Blocks Web3',
+    whyChooseAccent: 'Tech22Blocks Web 3.0',
   },
 
   'digital-marketing': {

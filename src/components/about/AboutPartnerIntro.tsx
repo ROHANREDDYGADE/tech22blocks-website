@@ -8,7 +8,7 @@ import { StaggeredText } from '@/components/design-system/KineticTypography';
 
 export default function AboutPartnerIntro() {
   const metrics = [
-    { label: 'Official Services', value: '06', desc: 'Specialized engineering disciplines from web to AI', icon: Code },
+    { label: 'Official Services', value: '07', desc: 'Specialized software, AI & digital growth practices', icon: Code },
     { label: 'Code Ownership', value: '100%', desc: 'Transparent git repos & complete IP ownership', icon: ShieldCheck },
     { label: 'Target Latency', value: '< 100ms', desc: 'Sub-second LCP and edge-optimized architecture', icon: Zap },
     { label: 'Production Uptime', value: '24/7', desc: 'Active telemetry, monitoring and post-launch SLAs', icon: Clock },
@@ -36,7 +36,7 @@ export default function AboutPartnerIntro() {
               Today, Tech22Blocks operates under <strong className="text-[var(--text-primary)] font-semibold">{COMPANY.legalName}</strong> as a dedicated software engineering and product laboratory headquartered in Hanamkonda (Warangal), Telangana.
             </p>
             <p>
-              We were founded to bridge the critical gap between superficial agency slide decks and production-ready software systems. Our service portfolio encompasses full-stack web platforms, fluid iOS and Android mobile engineering, atomic UI/UX design systems, cloud/DevOps architectures, and Web3.0 implementations &mdash; all delivered through agile sprints with fixed-price predictability and direct engineering accountability.
+              We were founded to bridge the critical gap between superficial agency slide decks and production-ready software systems. Our service portfolio encompasses full-stack web platforms, fluid iOS and Android mobile engineering, atomic UI/UX design systems, custom enterprise software, IT consulting, Web 3.0 implementations, and technical SEO / GEO &mdash; all delivered through agile sprints with fixed-price predictability and direct engineering accountability.
             </p>
           </div>
         </div>

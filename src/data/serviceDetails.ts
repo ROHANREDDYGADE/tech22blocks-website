@@ -1761,15 +1761,15 @@ export const DETAILED_SERVICES: Record<string, ServiceDetailData> = {
   },
 
   // =========================================================================
-  // 6. WEB3.0 ENGINEERING & MAINTENANCE (NO BUILT WORKS)
+  // 6. WEB 3.0 (NO BUILT WORKS)
   // =========================================================================
   'web3': {
     slug: 'web3',
     hero: {
       categoryBadge: 'Distributed Systems & Cryptography',
-      title: 'Web3.0 Engineering & Maintenance',
-      subtitle: 'Smart Contract Architecture, Cryptographic Verification & 24/7 Node Ops',
-      description: 'Decentralized architecture research, smart contract development, cryptographic verification, and 24/7 uptime infrastructure maintenance. We engineer secure, auditable distributed protocols and bridge Web2 enterprise systems with decentralized networks.',
+      title: 'Web 3.0',
+      subtitle: 'Smart Contract Architecture, Cryptographic Verification & Node Operations',
+      description: 'Decentralized architecture research, smart contract development, cryptographic verification, and 24/7 high-availability node operations. We develop secure, auditable distributed protocols and bridge Web2 enterprise systems with decentralized networks.',
       stats: [
         { label: 'Smart Contract Audits', value: '100% Tested' },
         { label: 'Reentrancy Safe', value: 'Formally Verified' },
@@ -1795,8 +1795,8 @@ export const DETAILED_SERVICES: Record<string, ServiceDetailData> = {
         features: ['Sign-In with Ethereum (SIWE)', 'ERC-4337 Account Abstraction', 'Zero-Knowledge Proof Logins', 'Custodial & Non-Custodial Bridges'],
       },
       {
-        title: 'Web3 RPC Node & Telemetry Operations',
-        subtitle: '24/7 Validator & Indexer Maintenance',
+        title: 'Web 3.0 RPC Node & Telemetry Operations',
+        subtitle: '24/7 Validator & Indexer Operations',
         description: 'Continuous monitoring, sub-100ms node latency tuning, automatic failover routing, and automated security patching for blockchain RPC nodes.',
         badge: 'Node Operations',
         features: ['24/7 Node Telemetry Alerts', 'Sub-100ms RPC Response SLAs', 'Automated Health Failover', 'Prometheus & Grafana Monitoring'],
@@ -1823,8 +1823,8 @@ export const DETAILED_SERVICES: Record<string, ServiceDetailData> = {
         features: ['The Graph Custom Subgraphs', 'Real-Time Event Webhooks', 'SQL Ledger Synchronization', 'Bi-Directional State Reconciliations'],
       },
     ],
-    capabilitiesHeading: 'Comprehensive Web3 Engineering Capabilities',
-    capabilitiesSubtitle: 'End-to-end decentralized protocol engineering, formal security auditing, and continuous infrastructure maintenance.',
+    capabilitiesHeading: 'Comprehensive Web 3.0 Capabilities',
+    capabilitiesSubtitle: 'End-to-end decentralized protocol development, formal security auditing, and resilient node infrastructure.',
     capabilities: [
       {
         title: 'Smart Contract Architecture & Design',
@@ -1857,7 +1857,7 @@ export const DETAILED_SERVICES: Record<string, ServiceDetailData> = {
         deliverables: ['Chainlink Price Feeds', 'VRF Randomness Contracts', 'Fallback Oracle Protections'],
       },
       {
-        title: '24/7 Node Maintenance & Uptime SLA',
+        title: '24/7 Node Operations & Uptime SLA',
         description: 'Dedicated infrastructure operations: automated chain snapshot restores, hardware resource tuning, and 24/7 latency alerting.',
         deliverables: ['Prometheus Node Dashboards', 'Sub-100ms Latency SLA', '24/7 On-Call Telemetry'],
       },
@@ -1980,8 +1980,8 @@ export const DETAILED_SERVICES: Record<string, ServiceDetailData> = {
         skills: ['Safe (Gnosis)', 'OpenZeppelin Contracts', 'ERC-4337 Bundlers', 'Ledger / Trezor HSM'],
       },
     ],
-    processHeading: 'Our 5-Stage Web3 Engineering Methodology',
-    processSubtitle: 'A paranoid, multi-phase engineering protocol ensuring zero vulnerabilities in immutable code.',
+    processHeading: 'Our 5-Stage Web 3.0 Methodology',
+    processSubtitle: 'A disciplined, multi-phase protocol ensuring zero vulnerabilities in immutable code.',
     process: [
       {
         step: '01',
@@ -2032,7 +2032,7 @@ export const DETAILED_SERVICES: Record<string, ServiceDetailData> = {
         deliverables: ['Vulnerability Severity Matrix', 'Gas Optimization Recommendations', 'Remediation Verification Sign-off', 'Executive Summary Report'],
       },
       {
-        title: '24/7 Node Telemetry & Maintenance',
+        title: '24/7 Node Telemetry & Operations',
         subtitle: 'Continuous Enterprise Infrastructure',
         description: 'Dedicated infrastructure operations: sub-100ms RPC node health monitoring, automated snapshot restorations, and emergency response SLAs.',
         timeline: 'Monthly Dedicated Retainer',
@@ -2083,7 +2083,7 @@ export const DETAILED_SERVICES: Record<string, ServiceDetailData> = {
         answer: 'You do — 100%. Upon mainnet deployment, all contract ownership and administrative rights are transferred directly to your team’s multi-signature wallet (such as Safe). Tech22Blocks retains zero keys, backdoors, or administrative privileges.',
       },
       {
-        question: 'What ongoing maintenance and monitoring do you provide after launch?',
+        question: 'What ongoing support and monitoring do you provide after launch?',
         answer: 'We offer continuous node telemetry retainers that monitor RPC node latency, track pending mempool activity, alert on unusual transaction spikes, and maintain subgraphs on The Graph to ensure your decentralized frontend operates with 99.98% uptime.',
       },
     ],

@@ -84,11 +84,11 @@ const TECHCO_SERVICES: TechcoServiceItem[] = [
   {
     id: '06',
     slug: 'web3',
-    title: 'Web3.0 Engineering & Maintenance',
+    title: 'Web 3.0',
     href: '/services/web3/',
     image: '/images/case_image_4.webp',
     categories: ['Smart Contracts', 'DeFi & Infra'],
-    description: 'Decentralized protocol research, smart contract auditing, cryptographic verification, and 24/7 uptime maintenance with sub-100ms latency.',
+    description: 'Decentralized protocol research, smart contract auditing, cryptographic verification, and sub-100ms node architecture.',
     deliverablesSummary: 'Smart contract development, continuous telemetry, and zero-downtime upgrades.'
   },
   {

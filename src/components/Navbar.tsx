@@ -57,7 +57,7 @@ const NAV_LINKS = [
   { href: '/products/', label: 'Our Products' },
   { href: '/portfolio/', label: 'Portfolio' },
   { href: '/blogs/', label: 'Blogs' },
-  { href: '/news-events/', label: 'News & Events' },
+  { href: '/news-events/', label: 'News & Letters' },
 ];
 
 export default function Navbar() {

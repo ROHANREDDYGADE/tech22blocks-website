@@ -33,13 +33,26 @@ export interface BlogPost {
   content: string[];
 }
 
+export type NewsAudience =
+  | 'Clients & Partners'
+  | 'Employees & Team'
+  | 'Stakeholders & Investors'
+  | 'Public & Media';
+
 export interface NewsItem {
   id: string;
   date: string;
-  category: 'Annual Letter' | 'Company Milestone' | 'Product Update' | 'Corporate Announcement';
+  referenceNo: string;
+  category: 'Annual Letter' | 'Company Milestone' | 'Product Update';
+  audiences: NewsAudience[];
+  issuedBy: string;
   title: string;
   summary: string;
+  pullQuote?: string;
+  keyTakeaways?: string[];
+  actionLink?: { href: string; label: string };
   content: string[];
+  featured?: boolean;
   pdfAvailable?: boolean;
 }
 
@@ -202,7 +215,7 @@ export const COMPANY = {
     },
     {
       id: "web3",
-      title: "Web3.0 (Coming Soon)",
+      title: "Web 3.0",
       category: "Enterprise Systems",
       badge: "Coming Soon",
       shortDesc: "Decentralized architecture research, cryptographic verification, and next-generation distributed systems.",
@@ -281,50 +294,92 @@ export const COMPANY = {
     {
       id: "annual-letter-fy25",
       date: "October 2026",
+      referenceNo: "T22B-LTR-2026-01",
       category: "Annual Letter",
+      audiences: ["Clients & Partners", "Employees & Team", "Stakeholders & Investors"],
+      issuedBy: "Office of the Directors — Shivasai Adepu & Rajkumar Adepu",
       title: "Tech22Blocks Annual Company Letter: Building Practical Software for the Next Decade",
-      summary: "A message from Director & CEO Shivasai Adepu and Director & Chairman Rajkumar Adepu on our foundational year, client partnerships, and technological focus.",
-      content: [
-        "To our partners, clients, and collaborators:",
-        "When Tech22Blocks was incorporated under RRK Software Technologies Private Limited, we set out with a clear mandate: build technology that delivers tangible commercial value to organizations without unnecessary agency overhead.",
-        "Over the past financial year, our commitment to shipping reliable code, working with transparency, and prioritizing software quality over vanity metrics has allowed us to establish enduring relationships with our clients.",
-        "As we look ahead, we continue to expand our engineering capabilities in AI-driven tools, custom enterprise software, and mission-critical digital platforms. We thank everyone who has placed their trust in our family and our team."
+      summary: "An executive message from Director & CEO Shivasai Adepu and Director & Chairman Rajkumar Adepu reviewing our foundational milestones, engineering accountability, client partnerships, and 22-product vision.",
+      pullQuote: "Technology should simplify real operational work, respect client trust, and remain accountable long after deployment day.",
+      keyTakeaways: [
+        "Quality & Outcome Ownership",
+        "VoiSage AI Product R&D",
+        "Long-Term 22-Product Vision"
       ],
-      pdfAvailable: false
-    },
-    {
-      id: "incorporation-milestone",
-      date: "January 2025",
-      category: "Company Milestone",
-      title: "Official Incorporation of RRK Software Technologies Private Limited (Operating as Tech22Blocks)",
-      summary: "Formal establishment of corporate operations, governance structure, and registration as an official technology enterprise.",
+      actionLink: { href: "/about/", label: "Explore Leadership & Story" },
+      featured: true,
       content: [
-        "RRK Software Technologies Private Limited announces the commencement of official corporate operations under the brand identity Tech22Blocks.",
-        "Founded by Shivasai Adepu (Director/CEO) and Rajkumar Adepu (Director/Chairman), the company establishes its headquarters in Warangal/Hanamkonda, Telangana, committed to providing enterprise-grade software development for emerging and established businesses."
+        "To our clients, engineering team members, collaborators, and stakeholders:",
+        "When Tech22Blocks was incorporated under RRK Software Technologies Private Limited, we set out with a clear mandate: build practical technology that delivers tangible commercial value to organizations without unnecessary agency overhead or fragile shortcuts.",
+        "Over our foundational operating period, our commitment to shipping reliable production code, working with transparent milestones, and prioritizing long-term engineering trust over low-cost volume has allowed us to establish enduring client relationships across healthcare platforms, FinTech mobile apps, and technical search visibility.",
+        "Inside the company, we follow a simple dual principle: deliver high-caliber client engagements with rigor, and channel internal R&D momentum into proprietary technology products — beginning with VoiSage AI — designed to solve real everyday business bottlenecks.",
+        "As we look toward the next decade, we continue investing deeply in applied AI engineering, modern cloud architectures, and clear corporate governance. Thank you to every client, teammate, partner, and family supporter who has placed trust in Tech22Blocks."
       ],
-      pdfAvailable: false
+      pdfAvailable: true
     },
     {
       id: "ai-call-assistant-preview",
       date: "August 2026",
+      referenceNo: "T22B-PRD-2026-02",
       category: "Product Update",
+      audiences: ["Clients & Partners", "Public & Media", "Employees & Team"],
+      issuedBy: "VoiSage AI Engineering & Product Division",
       title: "Tech22Blocks Initiates Development of In-House AI Call Assistant for Unknown Calls",
-      summary: "R&D update regarding our proprietary AI voice screener designed to shield business owners from unsolicited interruptions while preserving genuine leads.",
+      summary: "Official R&D notice announcing VoiSage AI, our proprietary conversational voice assistant built to screen unknown callers in real time and protect executive focus.",
+      keyTakeaways: [
+        "Sub-600ms Voice Screening",
+        "Real-Time Intent Classification",
+        "Instant Executive Briefings"
+      ],
+      actionLink: { href: "/products/voisage-ai/", label: "Explore VoiSage AI" },
       content: [
-        "Tech22Blocks announces active development of its internal product initiative: an AI Call Assistant for unknown numbers.",
-        "Designed to filter unsolicited calls and provide real-time transcription and intent detection, the product reflects the company's ethos of building tools for real-world daily operational frustrations."
+        "Tech22Blocks announces active development of its flagship proprietary product initiative: VoiSage AI — an intelligent AI Call Assistant designed specifically for unknown incoming phone calls.",
+        "Founders, executives, and business owners regularly lose deep work hours deciding whether unsolicited incoming rings are spam interruptions or genuine high-value commercial leads.",
+        "Built in-house by our applied AI engineering team, VoiSage AI answers unknown calls naturally in real time, verifies caller intent, filters automated spam, and immediately delivers structured actionable transcripts via WhatsApp and webhook dashboards."
       ],
       pdfAvailable: false
     },
     {
       id: "dpiit-startup-india-recognition",
       date: "March 2025",
-      category: "Corporate Announcement",
+      referenceNo: "T22B-REG-2025-02",
+      category: "Company Milestone",
+      audiences: ["Stakeholders & Investors", "Clients & Partners", "Public & Media"],
+      issuedBy: "Corporate Compliance & Governance Desk",
       title: "Tech22Blocks Awarded Official Recognition Under DPIIT #StartupIndia & MSME Schemes",
-      summary: "Statutory recognition and certification by the Government of India acknowledging our contribution to technology innovation.",
+      summary: "Statutory Government of India recognition acknowledging RRK Software Technologies Private Limited (Tech22Blocks) for innovation, enterprise governance, and verified regulatory compliance.",
+      keyTakeaways: [
+        "DPIIT #StartupIndia Certified",
+        "Ministry of MSME Registered",
+        "Enterprise Procurement Ready"
+      ],
+      actionLink: { href: "/about/#verified-standards", label: "Verify Official Credentials" },
       content: [
-        "RRK Software Technologies Private Limited (operating as Tech22Blocks) has been officially certified by the Department for Promotion of Industry and Internal Trade (DPIIT) under the #StartupIndia initiative.",
-        "Additionally certified under the Ministry of Micro, Small and Medium Enterprises (MSME), this recognition underscores our commitment to transparent compliance, technological innovation, and sustainable corporate governance."
+        "RRK Software Technologies Private Limited (operating as Tech22Blocks) has been officially recognized by the Department for Promotion of Industry and Internal Trade (DPIIT) under the Government of India's #StartupIndia initiative.",
+        "Additionally registered under the Ministry of Micro, Small and Medium Enterprises (MSME), this statutory accreditation reinforces our commitment to transparent governance, audit-ready documentation, and dependable enterprise delivery.",
+        "Enterprise clients, institutional partners, and stakeholders can verify our statutory corporate status on our About & Corporate Credentials page."
+      ],
+      pdfAvailable: false
+    },
+    {
+      id: "incorporation-milestone",
+      date: "January 2025",
+      referenceNo: "T22B-CORP-2025-01",
+      category: "Company Milestone",
+      audiences: ["Stakeholders & Investors", "Employees & Team", "Clients & Partners"],
+      issuedBy: "Board of Directors — RRK Software Technologies Pvt. Ltd.",
+      title: "Official Incorporation of RRK Software Technologies Private Limited (Operating as Tech22Blocks)",
+      summary: "Formal incorporation and launch of headquarters operations in Hanamkonda / Warangal, Telangana, uniting family governance with next-generation software engineering.",
+      keyTakeaways: [
+        "Registered Pvt. Ltd. Entity",
+        "Warangal / Hanamkonda HQ",
+        "Dual Products + Services Model"
+      ],
+      actionLink: { href: "/contact/", label: "Connect With Leadership" },
+      content: [
+        "RRK Software Technologies Private Limited formally announces the commencement of corporate operations under its technology brand identity, Tech22Blocks.",
+        "Founded by Shivasai Adepu (Director / CEO) and Rajkumar Adepu (Director / Chairman), the company establishes its registered office in Hanamkonda, Warangal, Telangana, pairing disciplined corporate accountability with modern web, mobile, cloud, and AI engineering capabilities.",
+        "Operating under a focused mandate of proprietary R&D and bespoke business software solutions, Tech22Blocks serves startups, SMBs, and established enterprises across India and global markets."
       ],
       pdfAvailable: false
     }
@@ -535,7 +590,7 @@ export const COMPANY = {
   faqs: [
     {
       question: "What capabilities and services does Tech22Blocks provide?",
-      answer: "Tech22Blocks provides 7 core software and growth services: Website Development, Mobile Application (iOS & Android), UI/UX Design, Custom Software, IT Consulting & Advisory, Web3.0 (Coming Soon), and Digital Marketing & SEO / GEO. In addition to client solutions, we develop proprietary technology products including our autonomous voice assistant, VoiSage AI."
+      answer: "Tech22Blocks provides 7 core software and growth services: Website Development, Mobile Application (iOS & Android), UI/UX Design, Custom Software, IT Consulting & Advisory, Web 3.0, and Digital Marketing & SEO / GEO. In addition to client solutions, we develop proprietary technology products including our autonomous voice assistant, VoiSage AI."
     },
     {
       question: "Does Tech22Blocks only work with startups?",

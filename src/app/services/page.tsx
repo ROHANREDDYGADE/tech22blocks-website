@@ -6,7 +6,7 @@ import FinalCTA from '@/components/FinalCTA';
 
 export const metadata: Metadata = {
   title: 'Our Services — Tech22Blocks',
-  description: 'Explore all 7 core services offered by Tech22Blocks: Website Development, Mobile Application Development (iOS & Android), UI/UX Design, Custom Software Development, IT Consulting & Advisory, Web3.0, and Digital Marketing & SEO / GEO.',
+  description: 'Explore all 7 core services offered by Tech22Blocks: Website Development, Mobile Application Development (iOS & Android), UI/UX Design, Custom Software Development, IT Consulting & Advisory, Web 3.0, and Digital Marketing & SEO / GEO.',
 };
 
 export default function ServicesPage() {

@@ -58,12 +58,12 @@ const SERVICE_FINAL_CTA: Record<
     primaryCtaText: 'Request Technical Audit',
   },
   web3: {
-    eyebrow: 'Explore Web3 Engineering',
+    eyebrow: 'Explore Web 3.0',
     titlePrimary: 'Building tamper-evident logic',
     titleAccent: 'or smart contract infrastructure?',
     description:
       'Evaluate EVM smart contract architectures, Foundry invariant testing, and hybrid Web2-Web3 integrations with senior systems engineers.',
-    primaryCtaText: 'Schedule Web3 Consultation',
+    primaryCtaText: 'Schedule Web 3.0 Consultation',
   },
   'digital-marketing': {
     eyebrow: 'Grow Organic & AI Visibility',

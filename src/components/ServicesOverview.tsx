@@ -180,8 +180,8 @@ const SERVICES_DATA: ServiceItem[] = [
     id: 'web3-engineering',
     code: '06',
     category: 'Enterprise Systems',
-    title: 'Web3.0 Engineering & Maintenance',
-    ctaLabel: 'Explore Web3.0 Systems & Audits',
+    title: 'Web 3.0',
+    ctaLabel: 'Explore Web 3.0',
     shortDesc: 'Decentralized architecture research, cryptographic verification, and next-generation distributed systems.',
     href: '/services/web3/',
     isComingSoon: true,
@@ -207,7 +207,7 @@ const SERVICES_DATA: ServiceItem[] = [
     features: [
       'Smart contract architecture & audits',
       'Decentralized cryptographic infrastructure',
-      'Continuous maintenance & zero-downtime SLA',
+      'Zero-downtime node SLA & operations',
     ],
   },
   {

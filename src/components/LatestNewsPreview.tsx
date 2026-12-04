@@ -31,7 +31,7 @@ export default function LatestNewsPreview() {
               href="/news-events"
               className="inline-flex items-center text-sm font-bold text-[#0a85b1] hover:text-[#0284c7] group transition-colors"
             >
-              <span>View All News &amp; Events</span>
+              <span>View All News &amp; Letters</span>
               <ArrowRight className="w-4 h-4 ml-1.5 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
@@ -87,6 +87,14 @@ export default function LatestNewsPreview() {
                     <span className="font-semibold text-slate-700">
                       {item.category}
                     </span>
+                    {item.audiences?.[0] && (
+                      <>
+                        <span>&bull;</span>
+                        <span className="px-2 py-0.5 rounded-full bg-sky-50 text-[#0a85b1] font-semibold border border-sky-100">
+                          For: {item.audiences.join(' / ')}
+                        </span>
+                      </>
+                    )}
                   </div>
 
                   <h4 className="text-base font-bold text-slate-900 group-hover:text-[#0a85b1] transition-colors leading-snug">

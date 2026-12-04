@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     'UI UX Design',
     'Custom Software',
     'IT Consulting Advisory',
-    'Web3.0 Distributed Systems',
+    'Web 3.0',
     'VoiSage AI Voice Assistant',
     'Warangal Software Company',
     'Telangana Technology Enterprise',
