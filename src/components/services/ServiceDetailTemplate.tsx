@@ -268,13 +268,13 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
       {/* 1. HERO SECTION (MOBILE KICKER + INTERACTIVE DOMAIN STUDIO CONSOLE)       */}
       {/* Note: No overflow-hidden on root wrapper so sticky child sections work!    */}
       {/* ========================================================================= */}
-      <section className="relative pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24 overflow-hidden border-b border-[var(--border)] bg-[var(--surface)] transition-colors duration-200">
+      <section className="relative pt-24 pb-8 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24 overflow-hidden border-b border-[var(--border)] bg-[var(--surface)] transition-colors duration-200">
         <StarWatermark size={660} position="top-right" variant="blue" opacity={0.03} rotate={15} />
-        <div className="absolute top-1/4 left-1/4 w-[500px] h-[400px] bg-[var(--accent)]/[0.07] rounded-full blur-[140px] pointer-events-none transform-gpu" />
+        <div className="hidden sm:block absolute top-1/4 left-1/4 w-[500px] h-[400px] bg-[var(--accent)]/[0.07] rounded-full blur-[140px] pointer-events-none transform-gpu" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Breadcrumb */}
-          <nav aria-label="Breadcrumb" className="mb-6">
+          <nav aria-label="Breadcrumb" className="mb-4 sm:mb-6">
             <ol className="flex items-center space-x-2 text-xs font-mono text-[var(--text-muted)]">
               <li>
                 <Link href="/" className="hover:text-[var(--accent)] transition-colors">
@@ -298,9 +298,9 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
             </ol>
           </nav>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-12 items-center">
             {/* Left Typography Column */}
-            <div className="lg:col-span-7 space-y-5">
+            <div className="lg:col-span-7 space-y-4 sm:space-y-5">
               {/* Pulsing Green Indicator Kicker (from Mobile page) */}
               <div>
                 <span className="ms-lh-kicker">
@@ -314,33 +314,33 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
                 <StaggeredText text={meta.heroTitleAccent} isShimmer />
               </h1>
 
-              <p className="text-lg sm:text-xl font-bold text-[var(--text-primary)] font-display">
+              <p className="text-base sm:text-xl font-bold text-[var(--text-primary)] font-display">
                 {data.hero.subtitle}
               </p>
 
-              <p className="text-sm sm:text-base lg:text-lg text-[var(--text-muted)] font-normal leading-relaxed max-w-2xl">
+              <p className="text-xs sm:text-base lg:text-lg text-[var(--text-muted)] font-normal leading-relaxed max-w-2xl">
                 {data.hero.description}
               </p>
 
               {/* Action Buttons */}
-              <div className="pt-2 flex flex-wrap items-center gap-4">
+              <div className="pt-1 sm:pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-4">
                 <Link
                   href="/contact/"
-                  className="btn-offset px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] shadow-lg shadow-[var(--accent)]/20 transition-all flex items-center gap-2"
+                  className="btn-offset px-6 py-3 sm:py-3.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] shadow-lg shadow-[var(--accent)]/20 transition-all flex items-center justify-center gap-2"
                 >
                   <span>Schedule Consultation</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <a
                   href="#capabilities"
-                  className="px-5 py-3.5 rounded-xl text-sm font-semibold text-[var(--text-primary)] bg-[var(--surface-elevated)] hover:bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] transition-all"
+                  className="px-5 py-3 sm:py-3.5 rounded-xl text-xs sm:text-sm font-semibold text-center text-[var(--text-primary)] bg-[var(--surface-elevated)] hover:bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] transition-all"
                 >
                   Explore Capabilities
                 </a>
               </div>
 
               {/* 4-Metric Trust Strip */}
-              <div className="pt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 items-stretch border-t border-[var(--border)]">
+              <div className="pt-4 sm:pt-6 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 items-stretch border-t border-[var(--border)]">
                 {data.hero.stats.map((stat, idx) => (
                   <div
                     key={idx}
@@ -371,10 +371,10 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
       {/* ========================================================================= */}
       <section
         id="disciplines"
-        className="relative py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)] overflow-hidden"
+        className="relative py-8 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)] overflow-hidden"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+          <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-14">
             <div className="mb-2.5">
               <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
                 Architectural Breadth
@@ -391,7 +391,7 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
 
           <div className="max-w-5xl mx-auto">
             {/* Pill Tabs Bar */}
-            <div className="flex flex-wrap items-center justify-center gap-2 p-1.5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] mb-8">
+            <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 p-1 sm:p-1.5 rounded-xl sm:rounded-2xl bg-[var(--surface)] border border-[var(--border)] mb-5 sm:mb-8">
               {data.platforms.map((plat, idx) => {
                 const isActive = activePlatformTab === idx;
                 return (
@@ -399,7 +399,7 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
                     key={plat.title}
                     type="button"
                     onClick={() => setActivePlatformTab(idx)}
-                    className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                    className={`px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg sm:rounded-xl text-[11px] sm:text-sm font-bold transition-all cursor-pointer ${
                       isActive
                         ? 'bg-[var(--accent)] text-white shadow-md'
                         : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-elevated)]'
@@ -413,7 +413,7 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
 
             {/* Active Pane: Glowing Medallion + Live Code/Spec Terminal */}
             {data.platforms[activePlatformTab] && (
-              <div className="p-6 sm:p-10 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xl grid grid-cols-1 md:grid-cols-12 gap-8 items-center transition-all duration-300">
+              <div className="p-4 sm:p-10 rounded-2xl sm:rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xl grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-8 items-center transition-all duration-300">
                 {/* Left Medallion Column (.ms-coin-box + Centered Badge Below) */}
                 <div className="md:col-span-4 flex flex-col items-center gap-3.5">
                   <div className="ms-coin-box">
@@ -471,10 +471,10 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
       {/* ========================================================================= */}
       <section
         id="capabilities"
-        className="relative py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)] overflow-hidden"
+        className="relative py-8 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)] overflow-hidden"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
+          <div className="text-center max-w-3xl mx-auto mb-5 sm:mb-12">
             <div className="mb-2.5">
               <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
                 End-to-End Capabilities
@@ -637,9 +637,9 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
       {/* ========================================================================= */}
       {/* 4. INTERACTIVE ARCHITECTURAL BLUEPRINT (3D TILT + HOTSPOTS FROM WEB PAGE) */}
       {/* ========================================================================= */}
-      <section className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)]">
+      <section className="py-8 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+          <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-14">
             <div className="mb-2.5">
               <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
                 Interactive Blueprint
@@ -665,10 +665,10 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
       {/* ========================================================================= */}
       <section
         id="solutions"
-        className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)]"
+        className="py-8 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+          <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-16">
             <div className="mb-2.5">
               <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
                 Industry Applications
@@ -880,10 +880,10 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
       {/* ========================================================================= */}
       <section
         id="process"
-        className="py-16 sm:py-24 ms-jr-sec ms-jr-themed border-b border-[var(--border)] relative"
+        className="py-8 sm:py-24 ms-jr-sec ms-jr-themed border-b border-[var(--border)] relative"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+          <div className="text-center max-w-3xl mx-auto mb-5 sm:mb-14">
             <div className="mb-2.5">
               <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
                 Engineering Process
@@ -978,9 +978,9 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
       {/* ========================================================================= */}
       {/* 9. WAYS TO WORK WITH US (HOME CORNER GLOW ENGAGEMENT CARDS)               */}
       {/* ========================================================================= */}
-      <section className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)] overflow-hidden">
+      <section className="py-8 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)] overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+          <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-16">
             <div className="mb-2.5">
               <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
                 Flexible Engagement
@@ -995,11 +995,11 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-8">
             {data.waysToWork.map((model, idx) => (
               <div
                 key={model.title}
-                className="group relative p-6 sm:p-8 rounded-3xl bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--accent)] hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden"
+                className="group relative p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--accent)] hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden"
               >
                 <div
                   aria-hidden="true"
@@ -1055,12 +1055,12 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
       {/* ========================================================================= */}
       {/* 10. WHY CHOOSE US (MOBILE SPLIT WITH GENERATED 3D VISUAL + TOP-BORDERED CARDS) */}
       {/* ========================================================================= */}
-      <section className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)]">
+      <section className="py-8 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-12 items-center">
             {/* Left Bespoke 3D Isometric Visual */}
             <div className="lg:col-span-5 flex flex-col items-center justify-center">
-              <div className="relative w-full max-w-[390px] aspect-square rounded-3xl overflow-hidden border border-[var(--border)] shadow-xl bg-white">
+              <div className="relative w-full max-w-[230px] sm:max-w-[390px] aspect-square rounded-2xl sm:rounded-3xl overflow-hidden border border-[var(--border)] shadow-xl bg-white">
                 <Image
                   src={getAssetUrl(meta.whyChooseImage)}
                   alt={`${data.hero.title} 3D Architecture Visual`}
@@ -1128,9 +1128,9 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
       {/* ========================================================================= */}
       {/* 11. TECHNICAL FAQS ACCORDION                                              */}
       {/* ========================================================================= */}
-      <section className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)]">
+      <section className="py-8 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12 sm:mb-14">
+          <div className="text-center mb-6 sm:mb-14">
             <div className="mb-2.5">
               <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
                 Frequently Asked Questions

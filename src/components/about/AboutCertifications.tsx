@@ -89,11 +89,11 @@ export default function AboutCertifications() {
   return (
     <section
       id="verified-standards"
-      className="relative py-10 sm:py-12 lg:py-14 bg-[var(--surface)] text-[var(--text-primary)] border-b border-[var(--border)] transition-colors duration-200"
+      className="relative py-8 sm:py-12 lg:py-14 bg-[var(--surface)] text-[var(--text-primary)] border-b border-[var(--border)] transition-colors duration-200"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="max-w-3xl mb-8 sm:mb-10">
+        <div className="max-w-3xl mb-5 sm:mb-10">
           <div>
             <span className="heading-focus-underline text-xs font-mono font-semibold uppercase tracking-wider text-[var(--accent)]">
               Verified Standards
@@ -103,39 +103,39 @@ export default function AboutCertifications() {
             <StaggeredText text="Certifications &" />{' '}
             <StaggeredText text="Recognition" isShimmer />
           </h2>
-          <p className="mt-3 text-xs sm:text-sm lg:text-base text-[var(--text-muted)] font-normal">
+          <p className="mt-2 sm:mt-3 text-xs sm:text-sm lg:text-base text-[var(--text-muted)] font-normal">
             Operating with verified government registrations and statutory compliance.
           </p>
         </div>
 
         {/* 2 Official Certification Cards */}
         <div className="relative max-w-4xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-8">
             {CERTIFICATES.map((cert) => {
               return (
                 <div
                   key={cert.id}
-                  className="relative rounded-3xl bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--accent)]/60 shadow-sm hover:shadow-xl z-10 transition-all duration-300 group"
+                  className="relative rounded-2xl sm:rounded-3xl bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--accent)]/60 shadow-sm hover:shadow-xl z-10 transition-all duration-300 group"
                 >
-                  <div className="p-6 sm:p-8 flex flex-col justify-between h-full">
+                  <div className="p-4 sm:p-8 flex flex-col justify-between h-full">
                     <div>
                       {/* Pure Authentic Logo Directly on Light Card, High-Contrast Backing in Dark Mode */}
-                      <div className="h-14 sm:h-16 inline-flex items-center mb-5 dark:bg-white/95 dark:px-3.5 dark:py-1.5 dark:rounded-xl">
+                      <div className="h-12 sm:h-16 inline-flex items-center mb-3 sm:mb-5 dark:bg-white/95 dark:px-3 dark:py-1 dark:rounded-xl">
                         <Image
                           src={getAssetUrl(cert.lightLogoSrc)}
                           alt={cert.logoAlt}
                           width={cert.logoWidth}
                           height={cert.logoHeight}
-                          className="object-contain object-left max-h-14 w-auto"
+                          className="object-contain object-left max-h-10 sm:max-h-14 w-auto"
                         />
                       </div>
 
-                      <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--accent)]/10 text-[var(--accent)] text-[11px] font-mono font-semibold mb-2">
+                      <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--accent)]/10 text-[var(--accent)] text-[10px] sm:text-[11px] font-mono font-semibold mb-1.5 sm:mb-2 ml-2 sm:ml-0">
                         <CheckCircle2 className="w-3 h-3" />
                         <span>{cert.badge}</span>
                       </div>
 
-                      <h3 className="text-lg sm:text-xl font-bold text-[var(--text-primary)] font-display tracking-tight mb-2">
+                      <h3 className="text-base sm:text-xl font-bold text-[var(--text-primary)] font-display tracking-tight mb-1.5 sm:mb-2">
                         {cert.title}
                       </h3>
 
@@ -144,7 +144,7 @@ export default function AboutCertifications() {
                       </p>
                     </div>
 
-                    <div className="pt-4 mt-5 border-t border-[var(--border)] flex items-center justify-between gap-2 text-[11px] font-mono text-[var(--text-muted)]">
+                    <div className="pt-3 sm:pt-4 mt-3.5 sm:mt-5 border-t border-[var(--border)] flex items-center justify-between gap-2 text-[10px] sm:text-[11px] font-mono text-[var(--text-muted)]">
                       <span>{cert.footerText}</span>
                       {/* Temporarily hidden hover/click prompt:
                       <span className="inline-flex items-center gap-1 text-[var(--accent)] font-semibold">

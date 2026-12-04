@@ -45,11 +45,11 @@ export default function AboutCultureLife() {
   ];
 
   return (
-    <section className="relative py-10 sm:py-14 lg:py-16 bg-[var(--canvas)] text-[var(--text-primary)] border-b border-[var(--border)] overflow-hidden transition-colors duration-200">
+    <section className="relative py-8 sm:py-14 lg:py-16 bg-[var(--canvas)] text-[var(--text-primary)] border-b border-[var(--border)] overflow-hidden transition-colors duration-200">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="max-w-3xl mb-7 sm:mb-9">
+        <div className="max-w-3xl mb-5 sm:mb-9">
           <div>
             <span className="heading-focus-underline text-xs font-mono font-semibold uppercase tracking-wider text-[var(--accent)]">
               Culture &amp; Team
@@ -59,27 +59,33 @@ export default function AboutCultureLife() {
             <StaggeredText text="Life @" />{' '}
             <StaggeredText text="Tech22Blocks" isShimmer />
           </h2>
-          <p className="mt-3 text-xs sm:text-sm lg:text-base text-[var(--text-muted)] font-normal">
+          <p className="mt-2 sm:mt-3 text-xs sm:text-sm lg:text-base text-[var(--text-muted)] font-normal">
             Great software is engineered by empowered, curious people. Here is what defines our engineering workplace.
           </p>
         </div>
 
-        {/* 6 Culture Cards (SVSS sv-icards cols-3 style-icon) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+        {/* Mobile Swipe Cue */}
+        <div className="flex md:hidden items-center justify-between text-[11px] font-mono text-[var(--text-muted)] mb-2.5 px-0.5">
+          <span>Swipe culture principles</span>
+          <span>06 Values &rarr;</span>
+        </div>
+
+        {/* 6 Culture Cards (Swipeable Carousel on Mobile < md, Multi-Column Grid on md+/Desktop) */}
+        <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory gap-3.5 md:gap-7 pb-2 md:pb-0 scrollbar-none">
           {cultureItems.map((item, idx) => {
             const Icon = item.icon;
             return (
               <div 
                 key={idx}
-                className="p-6 sm:p-7 rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)]/50 transition-all duration-300 hover:-translate-y-1 shadow-sm group relative overflow-hidden"
+                className="w-[78vw] max-w-[295px] md:w-full md:max-w-none flex-shrink-0 snap-start p-4 sm:p-7 rounded-xl sm:rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)]/50 transition-all duration-300 hover:-translate-y-1 shadow-sm group relative overflow-hidden"
               >
-                <div className={`absolute top-0 right-0 w-28 h-28 bg-gradient-to-bl ${item.tint} pointer-events-none rounded-bl-full`} />
+                <div className={`absolute top-0 right-0 w-24 sm:w-28 h-24 sm:h-28 bg-gradient-to-bl ${item.tint} pointer-events-none rounded-bl-full`} />
 
-                <div className="w-11 h-11 rounded-xl bg-[var(--accent)]/10 border border-[var(--accent)]/20 flex items-center justify-center text-[var(--accent)] mb-4 group-hover:bg-[var(--accent)] group-hover:text-white transition-colors duration-200">
-                  <Icon className="w-5 h-5" />
+                <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[var(--accent)]/10 border border-[var(--accent)]/20 flex items-center justify-center text-[var(--accent)] mb-3 sm:mb-4 group-hover:bg-[var(--accent)] group-hover:text-white transition-colors duration-200">
+                  <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
 
-                <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)] font-display tracking-tight mb-2">
+                <h3 className="text-sm sm:text-lg font-bold text-[var(--text-primary)] font-display tracking-tight mb-1.5 sm:mb-2">
                   {item.title}
                 </h3>
 

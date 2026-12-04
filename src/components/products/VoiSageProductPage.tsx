@@ -427,14 +427,14 @@ export default function VoiSageProductPage() {
       {/* ========================================================================= */}
       {/* 1. HERO SECTION ALIGNED WITH https://voisage.in/ + EXACT MOBILE HERO UI   */}
       {/* ========================================================================= */}
-      <section className="relative bg-[var(--surface)] text-[var(--text-primary)] pt-28 sm:pt-32 lg:pt-36 pb-16 sm:pb-24 border-b border-[var(--border)] overflow-hidden transition-colors duration-200">
+      <section className="relative bg-[var(--surface)] text-[var(--text-primary)] pt-24 pb-8 sm:pt-32 sm:pb-24 lg:pt-36 border-b border-[var(--border)] overflow-hidden transition-colors duration-200">
         <StarWatermark size={650} position="top-right" variant="blue" opacity={0.03} rotate={15} />
-        <div className="absolute top-1/4 left-1/4 w-[520px] h-[420px] bg-[var(--accent)]/[0.06] rounded-full blur-[140px] pointer-events-none transform-gpu" />
+        <div className="hidden sm:block absolute top-1/4 left-1/4 w-[520px] h-[420px] bg-[var(--accent)]/[0.06] rounded-full blur-[140px] pointer-events-none transform-gpu" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-12 lg:gap-10 items-center">
             {/* Left Copy (Matched to voisage.in Hero Copy & Store Status) */}
-            <div className="lg:col-span-6 space-y-5 sm:space-y-6">
+            <div className="lg:col-span-6 space-y-4 sm:space-y-6">
               <div>
                 <span className="ms-lh-kicker">
                   <i aria-hidden="true" />
@@ -442,7 +442,7 @@ export default function VoiSageProductPage() {
                 </span>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] xl:text-[4rem] font-extrabold tracking-tight leading-[1.08] text-[var(--text-primary)] font-display">
+              <h1 className="text-[2rem] leading-[1.1] sm:text-5xl lg:text-[3.5rem] xl:text-[4rem] font-extrabold tracking-tight sm:leading-[1.08] text-[var(--text-primary)] font-display">
                 <span className="block">
                   <StaggeredText text="Your calls, handled." />
                 </span>
@@ -451,17 +451,17 @@ export default function VoiSageProductPage() {
                 </span>
               </h1>
 
-              <p className="text-sm sm:text-base lg:text-lg text-[var(--text-muted)] font-normal leading-relaxed max-w-xl">
+              <p className="text-xs sm:text-base lg:text-lg text-[var(--text-muted)] font-normal leading-relaxed max-w-xl">
                 For the calls you choose. Your assistant takes the message, gets the details, and brings you in when it matters.
               </p>
 
               {/* Action Buttons */}
-              <div className="pt-1 flex flex-wrap items-center gap-3.5">
+              <div className="pt-1 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3.5">
                 <a
                   href={VOISAGE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-offset px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] shadow-lg shadow-[var(--accent)]/20 transition-all inline-flex items-center gap-2"
+                  className="btn-offset px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] shadow-lg shadow-[var(--accent)]/20 transition-all inline-flex items-center justify-center gap-2"
                 >
                   <Globe className="w-4 h-4" />
                   <span>Visit voisage.in</span>
@@ -470,7 +470,7 @@ export default function VoiSageProductPage() {
 
                 <a
                   href="#hear-it-in-action"
-                  className="px-5 py-3.5 rounded-xl text-sm font-semibold text-[var(--text-primary)] bg-[var(--surface-elevated)] hover:bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--accent)] transition-all inline-flex items-center gap-2"
+                  className="px-5 py-3 sm:py-3.5 rounded-xl text-xs sm:text-sm font-semibold text-[var(--text-primary)] bg-[var(--surface-elevated)] hover:bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--accent)] transition-all inline-flex items-center justify-center gap-2"
                 >
                   <Play className="w-4 h-4 text-[var(--accent)] fill-current" />
                   <span>Hear a conversation</span>
@@ -478,8 +478,8 @@ export default function VoiSageProductPage() {
               </div>
 
               {/* Google Play & App Store Coming Soon Badges (From voisage.in) */}
-              <div className="pt-2 flex flex-wrap gap-3" aria-label="Mobile apps coming soon">
-                <div className="inline-flex items-center gap-3 px-4 py-2.5 rounded-xl bg-[var(--canvas)] border border-[var(--border)] shadow-sm min-w-[155px]">
+              <div className="pt-1 sm:pt-2 flex flex-wrap gap-2.5 sm:gap-3" aria-label="Mobile apps coming soon">
+                <div className="flex-1 sm:flex-initial inline-flex items-center gap-2.5 sm:gap-3 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-[var(--canvas)] border border-[var(--border)] shadow-sm min-w-[140px] sm:min-w-[155px]">
                   <svg viewBox="0 0 24 26" width="22" height="24" aria-hidden="true">
                     <path fill="#36D08D" d="M2 1 15 13 2 25Z" />
                     <path fill="#3DAAFF" d="M2 1 19 10 15 13Z" />
@@ -492,7 +492,7 @@ export default function VoiSageProductPage() {
                   </span>
                 </div>
 
-                <div className="inline-flex items-center gap-3 px-4 py-2.5 rounded-xl bg-[var(--canvas)] border border-[var(--border)] shadow-sm min-w-[155px]">
+                <div className="flex-1 sm:flex-initial inline-flex items-center gap-2.5 sm:gap-3 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-[var(--canvas)] border border-[var(--border)] shadow-sm min-w-[140px] sm:min-w-[155px]">
                   <svg viewBox="0 0 24 28" width="21" height="24" className="fill-current text-[var(--text-primary)]" aria-hidden="true">
                     <path d="M17 5c1-1 2-3 2-5-2 0-4 1-5 2-1 1-2 3-2 5 2 0 4-1 5-2ZM21 21c-1 3-3 6-5 6-2 0-3-1-5-1s-3 1-5 1c-2 0-5-4-6-8C-2 12 1 7 6 7c2 0 4 1 5 1s3-1 5-1c2 0 4 1 5 3-4 2-4 8 0 11Z" />
                   </svg>
@@ -511,25 +511,25 @@ export default function VoiSageProductPage() {
             </div>
 
             {/* Right Column: Authentic Mobile Device Visual from https://voisage.in/ Hero */}
-            <div className="lg:col-span-6 relative flex flex-col items-center justify-center py-4 sm:py-6">
+            <div className="lg:col-span-6 relative flex flex-col items-center justify-center py-1 sm:py-6">
               {/* Soft Ambient Aura behind Phone */}
               <div
                 aria-hidden="true"
-                className="absolute w-[320px] h-[420px] bg-[#087bff]/15 rounded-full blur-[90px] pointer-events-none"
+                className="absolute w-[260px] sm:w-[320px] h-[340px] sm:h-[420px] bg-[#087bff]/15 rounded-full blur-[90px] pointer-events-none"
               />
 
               <div className="relative flex items-center justify-center">
                 {/* Metallic Smartphone Shell matching voisage.in .phone-device */}
-                <div className="relative w-[290px] sm:w-[304px] rounded-[42px] p-[7px] bg-gradient-to-br from-[#16181c] via-[#3a3f47] to-[#111317] border border-slate-500/70 shadow-[0_0_0_3px_#0d0f13,0_28px_65px_rgba(2,6,23,0.65)] transform lg:rotate-[4deg] hover:rotate-0 transition-transform duration-500 text-white">
+                <div className="relative w-[265px] sm:w-[304px] rounded-[36px] sm:rounded-[42px] p-[7px] bg-gradient-to-br from-[#16181c] via-[#3a3f47] to-[#111317] border border-slate-500/70 shadow-[0_0_0_3px_#0d0f13,0_28px_65px_rgba(2,6,23,0.65)] transform lg:rotate-[4deg] hover:rotate-0 transition-transform duration-500 text-white">
                   {/* Top Notch Bar */}
-                  <div className="bg-[#090909] rounded-t-[35px] px-5 h-11 flex items-center justify-between text-[10px] font-semibold">
+                  <div className="bg-[#090909] rounded-t-[30px] sm:rounded-t-[35px] px-5 h-10 sm:h-11 flex items-center justify-between text-[10px] font-semibold">
                     <span>9:41</span>
                     <div className="w-20 h-5 rounded-full bg-black border border-slate-800" />
                     <span className="text-[9px] tracking-wider text-slate-300">5G •••</span>
                   </div>
 
                   {/* Screen Body */}
-                  <div className="bg-[#090909] rounded-b-[35px] px-4 pt-3 pb-4 min-h-[470px] flex flex-col justify-between">
+                  <div className="bg-[#090909] rounded-b-[30px] sm:rounded-b-[35px] px-4 pt-2 sm:pt-3 pb-4 min-h-[410px] sm:min-h-[470px] flex flex-col justify-between">
                     <div>
                       <span className="block text-center text-[9px] font-mono tracking-[0.18em] text-slate-400 uppercase">
                         YOUR ASSISTANT IS ON IT
@@ -655,10 +655,10 @@ export default function VoiSageProductPage() {
       {/* ========================================================================= */}
       <section
         id="hear-it-in-action"
-        className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)]"
+        className="py-8 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+          <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-12">
             <div className="mb-2.5">
               <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
                 The Sound of a Little More Freedom
@@ -674,9 +674,9 @@ export default function VoiSageProductPage() {
           </div>
 
           {/* Interactive Demo Shell (Scenario + Language Switcher + Details Summary) */}
-          <div className="max-w-6xl mx-auto rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-xl overflow-hidden">
+          <div className="max-w-6xl mx-auto rounded-2xl sm:rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-xl overflow-hidden">
             {/* Toolbar */}
-            <div className="p-4 sm:p-6 border-b border-[var(--border)] bg-[var(--surface-elevated)]/60 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="p-3.5 sm:p-6 border-b border-[var(--border)] bg-[var(--surface-elevated)]/60 flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
               {/* Scenario Buttons */}
               <div className="flex flex-wrap gap-2" role="tablist" aria-label="Demo Call Scenarios">
                 {DEMO_SCENARIOS.map((sc, sIdx) => {
@@ -727,7 +727,7 @@ export default function VoiSageProductPage() {
             {/* Split Demo Columns: Left Conversation, Right Details That Matter */}
             <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border)]">
               {/* Left Conversation Feed */}
-              <div className="lg:col-span-7 p-6 sm:p-8 space-y-5">
+              <div className="lg:col-span-7 p-4 sm:p-8 space-y-3.5 sm:space-y-5">
                 <div className="flex items-center justify-between text-xs font-mono text-[var(--text-muted)]">
                   <span className="uppercase tracking-wider font-semibold text-[var(--accent)]">
                     Sample conversation &bull; {activeLang.label}
@@ -845,10 +845,10 @@ export default function VoiSageProductPage() {
       {/* ========================================================================= */}
       {/* 3. LESS INTERRUPTION. MORE INTENTION. (01..06 INTERACTIVE MEDALLION)       */}
       {/* ========================================================================= */}
-      <section className="relative py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)] overflow-hidden">
+      <section className="relative py-8 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)] overflow-hidden">
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+          <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-14">
             <div className="mb-2.5">
               <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
                 Less Interruption. More Intention.
@@ -864,7 +864,7 @@ export default function VoiSageProductPage() {
           </div>
 
           <div className="max-w-5xl mx-auto">
-            <div className="flex flex-wrap items-center justify-center gap-2 p-1.5 rounded-2xl bg-[var(--canvas)] border border-[var(--border)] mb-8">
+            <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 p-1 sm:p-1.5 rounded-xl sm:rounded-2xl bg-[var(--canvas)] border border-[var(--border)] mb-5 sm:mb-8">
               {FEATURE_CONTROLS.map((fc, idx) => {
                 const isActive = activeFeatureIdx === idx;
                 return (
@@ -872,7 +872,7 @@ export default function VoiSageProductPage() {
                     key={fc.num}
                     type="button"
                     onClick={() => setActiveFeatureIdx(idx)}
-                    className={`px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                    className={`px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-lg sm:rounded-xl text-[11px] sm:text-sm font-bold transition-all cursor-pointer ${
                       isActive
                         ? 'bg-[var(--accent)] text-white shadow-md'
                         : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-elevated)]'
@@ -885,7 +885,7 @@ export default function VoiSageProductPage() {
               })}
             </div>
 
-            <div className="p-6 sm:p-10 rounded-3xl bg-[var(--canvas)] border border-[var(--border)] shadow-xl grid grid-cols-1 md:grid-cols-12 gap-8 items-center transition-all duration-300">
+            <div className="p-4 sm:p-10 rounded-2xl sm:rounded-3xl bg-[var(--canvas)] border border-[var(--border)] shadow-xl grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-8 items-center transition-all duration-300">
               <div className="md:col-span-4 flex flex-col items-center gap-3.5">
                 <div className="ms-coin-box">
                   <VoiSageFeatureEmblem idx={activeFeatureIdx} />
@@ -936,9 +936,9 @@ export default function VoiSageProductPage() {
       {/* ========================================================================= */}
       {/* 4. OPERATIONAL IMPACT (STICKY NAV + BUILT FOR HIGH-FOCUS DECISION MAKERS) */}
       {/* ========================================================================= */}
-      <section className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)]">
+      <section className="py-8 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+          <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-16">
             <div className="mb-2.5">
               <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
                 Operational Impact
@@ -1040,9 +1040,9 @@ export default function VoiSageProductPage() {
       {/* ========================================================================= */}
       {/* 5. DEEP TECHNICAL ARCHITECTURE (TECH22BLOCKS ENGINEERING RIGOR)         */}
       {/* ========================================================================= */}
-      <section className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)] overflow-hidden">
+      <section className="py-8 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)] overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
+          <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-14">
             <div className="mb-2.5">
               <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
                 Deep Technical Architecture
@@ -1057,13 +1057,13 @@ export default function VoiSageProductPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
             {archCards.map((card, idx) => {
               const IconComp = card.icon;
               return (
                 <div
                   key={card.title}
-                  className="group relative p-6 rounded-2xl bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--accent)] hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 overflow-hidden"
+                  className="group relative p-4 sm:p-6 rounded-2xl bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--accent)] hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 overflow-hidden"
                 >
                   <div
                     aria-hidden="true"
@@ -1095,9 +1095,9 @@ export default function VoiSageProductPage() {
       {/* ========================================================================= */}
       {/* 6. CORE TECHNOLOGY STACK                                                  */}
       {/* ========================================================================= */}
-      <section className="py-10 sm:py-12 border-b border-[var(--border)] bg-[var(--canvas)]">
+      <section className="py-8 sm:py-12 border-b border-[var(--border)] bg-[var(--canvas)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+          <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-12">
             <div className="mb-2.5">
               <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
                 Technology Foundation
@@ -1135,16 +1135,16 @@ export default function VoiSageProductPage() {
             })}
           </div>
 
-          <ul className="flex flex-wrap justify-center gap-4 sm:gap-6 max-w-4xl mx-auto">
+          <ul className="flex flex-wrap justify-center gap-3 sm:gap-6 max-w-4xl mx-auto">
             {VOISAGE_TECH_TABS[activeTechTab]?.items.map((tech) => (
-              <li key={tech.name} className="flex flex-col items-center gap-2 group" title={tech.name}>
-                <span className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white border border-[var(--border)] shadow-sm group-hover:shadow-md group-hover:-translate-y-1 transition-all duration-200 flex items-center justify-center p-3">
+              <li key={tech.name} className="flex flex-col items-center gap-1.5 sm:gap-2 group" title={tech.name}>
+                <span className="w-16 h-16 sm:w-24 sm:h-24 rounded-2xl bg-white border border-[var(--border)] shadow-sm group-hover:shadow-md group-hover:-translate-y-1 transition-all duration-200 flex items-center justify-center p-2.5 sm:p-3">
                   <Image
                     src={getAssetUrl(tech.icon)}
                     alt={tech.name}
                     width={56}
                     height={56}
-                    className="object-contain w-12 h-12 sm:w-14 sm:h-14"
+                    className="object-contain w-10 h-10 sm:w-14 sm:h-14"
                   />
                 </span>
                 <small className="text-xs font-mono text-[var(--text-muted)] font-medium text-center max-w-[120px] leading-snug">
@@ -1159,15 +1159,15 @@ export default function VoiSageProductPage() {
       {/* ========================================================================= */}
       {/* 7. OFFICIAL PLATFORM BANNER (https://voisage.in/)                         */}
       {/* ========================================================================= */}
-      <section className="py-12 sm:py-16 border-b border-[var(--border)] bg-[var(--surface)]">
+      <section className="py-8 sm:py-16 border-b border-[var(--border)] bg-[var(--surface)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative p-6 sm:p-10 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-950 to-sky-950 border border-slate-800 text-white shadow-2xl overflow-hidden flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-            <div className="space-y-2.5 max-w-2xl relative z-10">
-              <div className="inline-flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-widest text-sky-400">
+          <div className="relative p-5 sm:p-10 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-slate-900 via-slate-950 to-sky-950 border border-slate-800 text-white shadow-2xl overflow-hidden flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 sm:gap-6">
+            <div className="space-y-2 sm:space-y-2.5 max-w-2xl relative z-10">
+              <div className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-widest text-sky-400">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>A little less ringing. A lot more room for your day.</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight font-display">
+              <h2 className="text-xl sm:text-3xl font-extrabold tracking-tight font-display">
                 Explore VoiSage AI Live at <span className="text-sky-400">voisage.in</span>
               </h2>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
@@ -1175,12 +1175,12 @@ export default function VoiSageProductPage() {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 relative z-10 flex-shrink-0">
+            <div className="flex flex-col sm:flex-row flex-wrap w-full lg:w-auto items-stretch sm:items-center gap-2.5 sm:gap-3 relative z-10 flex-shrink-0">
               <a
                 href={VOISAGE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-3.5 rounded-xl bg-[#087bff] hover:bg-sky-500 text-white text-xs sm:text-sm font-extrabold transition-all shadow-lg inline-flex items-center gap-2"
+                className="px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-[#087bff] hover:bg-sky-500 text-white text-xs sm:text-sm font-extrabold transition-all shadow-lg inline-flex items-center justify-center gap-2"
               >
                 <Globe className="w-4 h-4" />
                 <span>Visit https://voisage.in/</span>
@@ -1188,7 +1188,7 @@ export default function VoiSageProductPage() {
               </a>
               <Link
                 href="/contact/"
-                className="px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white text-xs sm:text-sm font-bold transition-all inline-flex items-center gap-2"
+                className="px-5 py-3 sm:py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white text-xs sm:text-sm font-bold transition-all inline-flex items-center justify-center gap-2"
               >
                 <span>Talk to Engineering</span>
                 <ArrowRight className="w-4 h-4" />
@@ -1201,9 +1201,9 @@ export default function VoiSageProductPage() {
       {/* ========================================================================= */}
       {/* 8. AUTHENTIC VOISAGE FAQS (FROM https://voisage.in/)                      */}
       {/* ========================================================================= */}
-      <section className="py-10 sm:py-12 bg-[var(--surface-elevated)] border-b border-[var(--border)]">
+      <section className="py-8 sm:py-12 bg-[var(--surface-elevated)] border-b border-[var(--border)]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+          <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-12">
             <div className="mb-2.5">
               <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
                 A Few Things You Might Ask

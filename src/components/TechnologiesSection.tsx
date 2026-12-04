@@ -340,43 +340,43 @@ export default function TechnologiesSection() {
 
   return (
     <section 
-      className="py-10 sm:py-12 lg:py-14 bg-[var(--surface-elevated)] text-[var(--text-primary)] border-t border-[var(--border)] relative overflow-hidden transition-colors duration-200" 
+      className="py-8 sm:py-12 lg:py-14 bg-[var(--surface-elevated)] text-[var(--text-primary)] border-t border-[var(--border)] relative overflow-hidden transition-colors duration-200" 
       aria-labelledby="tech-heading"
     >
       {/* Background Volumetric Glows */}
       <div 
         aria-hidden="true" 
-        className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-[var(--accent)]/[0.04] rounded-full blur-[140px] pointer-events-none transform-gpu" 
+        className="hidden sm:block absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-[var(--accent)]/[0.04] rounded-full blur-[140px] pointer-events-none transform-gpu" 
       />
 
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-8 lg:mb-10">
-          <div className="mb-3">
-            <span className="heading-focus-underline text-sm sm:text-base font-bold uppercase tracking-wider font-mono text-[var(--accent)]">
+        <div className="text-center max-w-3xl mx-auto mb-5 sm:mb-8 lg:mb-10">
+          <div className="mb-2 sm:mb-3">
+            <span className="heading-focus-underline text-xs sm:text-base font-bold uppercase tracking-wider font-mono text-[var(--accent)]">
               Technologies
             </span>
           </div>
 
-          <h2 id="tech-heading" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--text-primary)] tracking-[-0.03em] leading-tight">
+          <h2 id="tech-heading" className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--text-primary)] tracking-[-0.03em] leading-tight">
             Technologies We <span className="text-[var(--accent)]">Deploy</span>
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-[var(--text-muted)] leading-relaxed font-normal">
+          <p className="mt-2.5 sm:mt-4 text-sm sm:text-lg text-[var(--text-muted)] leading-relaxed font-normal">
             Battle-tested frameworks, languages, and distributed systems engineered for speed and longevity.
           </p>
         </div>
 
         {/* Moving Technology Logos Marquee (Inspired by SVSS) */}
-        <div className="mb-10">
+        <div className="mb-5 sm:mb-10">
           <TechMarquee />
         </div>
 
         {/* Tab Navigation Pill Bar */}
-        <div className="flex justify-center mb-8 lg:mb-12">
+        <div className="flex justify-center mb-5 sm:mb-8 lg:mb-12">
           <div 
-            className="inline-flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-2xl sm:rounded-full bg-[var(--surface)] border border-[var(--border)] shadow-sm max-w-full"
+            className="inline-flex flex-wrap items-center justify-center gap-1.5 p-1 sm:p-1.5 rounded-2xl sm:rounded-full bg-[var(--surface)] border border-[var(--border)] shadow-sm max-w-full"
             role="tablist"
             aria-label="Technology categories"
           >
@@ -390,7 +390,7 @@ export default function TechnologiesSection() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveCategory(cat.id)}
-                  className={`px-4 sm:px-7 py-2 rounded-full text-xs sm:text-sm font-medium tracking-wide transition-all duration-200 cursor-pointer ${
+                  className={`px-3 sm:px-7 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-sm font-medium tracking-wide transition-all duration-200 cursor-pointer ${
                     isActive
                       ? 'bg-[var(--accent)] text-white shadow-sm font-semibold'
                       : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-elevated)]'
@@ -404,16 +404,16 @@ export default function TechnologiesSection() {
         </div>
 
         {/* Tech Grid with Elevated Bento Tiles */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4 lg:gap-6 justify-items-center">
+        <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-4 lg:gap-6 justify-items-center">
           {currentItems.map((item, idx) => (
             <div
               key={idx}
-              className="w-full max-w-[170px] card-surface p-6 sm:p-7 flex flex-col items-center justify-center text-center transition-all duration-200 hover:-translate-y-1 hover:border-[var(--accent)] group"
+              className="w-full max-w-[170px] card-surface p-3.5 sm:p-7 flex flex-col items-center justify-center text-center transition-all duration-200 hover:-translate-y-1 hover:border-[var(--accent)] group"
             >
-              <div className="mb-4 transition-transform duration-200 group-hover:scale-105">
+              <div className="mb-2 sm:mb-4 scale-75 sm:scale-100 transition-transform duration-200 group-hover:scale-105">
                 {item.svg}
               </div>
-              <span className="text-xs font-mono font-medium text-[var(--text-primary)] tracking-wide group-hover:text-[var(--accent)] transition-colors">
+              <span className="text-[11px] sm:text-xs font-mono font-medium text-[var(--text-primary)] tracking-wide group-hover:text-[var(--accent)] transition-colors">
                 {item.name}
               </span>
             </div>

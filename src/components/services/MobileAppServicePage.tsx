@@ -483,13 +483,13 @@ self.addEventListener('fetch', (event) => {
       {/* ========================================================================= */}
       {/* 1. HERO SECTION WITH AUTHENTIC SVSS ms-lh-kicker & COMPACT PHONE          */}
       {/* ========================================================================= */}
-      <section className="relative pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24 border-b border-[var(--border)] overflow-hidden">
+      <section className="relative pt-24 pb-8 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24 border-b border-[var(--border)] overflow-hidden">
         
         {/* Ambient Gradient Glow */}
-        <div className="absolute top-1/4 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-gradient-to-tr from-[var(--accent)]/15 via-sky-500/10 to-transparent rounded-full blur-3xl pointer-events-none" />
+        <div className="hidden sm:block absolute top-1/4 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-gradient-to-tr from-[var(--accent)]/15 via-sky-500/10 to-transparent rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-8 items-center">
             
             {/* Left Copy Column */}
             <div className="lg:col-span-7 space-y-4">
@@ -514,17 +514,17 @@ self.addEventListener('fetch', (event) => {
               </p>
 
               {/* Action Buttons */}
-              <div className="pt-2 flex flex-wrap items-center gap-4">
+              <div className="pt-1 sm:pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-4">
                 <Link
                   href="/contact/"
-                  className="px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] shadow-lg shadow-[var(--accent)]/20 transition-all flex items-center gap-2"
+                  className="px-6 py-3 sm:py-3.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] shadow-lg shadow-[var(--accent)]/20 transition-all flex items-center justify-center gap-2"
                 >
                   <span>Get a Free Project Estimate</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <a
                   href="#our-apps"
-                  className="text-xs sm:text-sm font-semibold text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors inline-flex items-center gap-1.5 px-3 py-2"
+                  className="text-xs sm:text-sm font-semibold text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors inline-flex items-center justify-center gap-1.5 px-3 py-2"
                 >
                   <span>See apps we built</span>
                   <span aria-hidden="true">→</span>
@@ -532,7 +532,7 @@ self.addEventListener('fetch', (event) => {
               </div>
 
               {/* Hero Stats Grid */}
-              <div className="pt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 items-stretch border-t border-[var(--border)]">
+              <div className="pt-4 sm:pt-6 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 items-stretch border-t border-[var(--border)]">
                 <div className="flex flex-col justify-between p-3 sm:p-3.5 rounded-xl bg-[var(--surface-elevated)]/70 border border-[var(--border)]">
                   <div className="text-sm sm:text-base xl:text-lg font-extrabold font-mono text-[var(--text-primary)] leading-snug">
                     60 FPS
@@ -665,10 +665,10 @@ self.addEventListener('fetch', (event) => {
       {/* ========================================================================= */}
       {/* 2. ONE TEAM FOR EVERY PLATFORM (SVSS COIN & TERMINAL BOX)                 */}
       {/* ========================================================================= */}
-      <section className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)]" id="platforms">
+      <section className="py-8 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)]" id="platforms">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+          <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-14">
             <div className="mb-2">
               <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
                 Platform Stack
@@ -685,7 +685,7 @@ self.addEventListener('fetch', (event) => {
 
           {/* Interactive SVSS Platform Tabs Bar */}
           <div className="max-w-4xl mx-auto">
-            <div className="flex flex-wrap items-center justify-center gap-2 p-1.5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] mb-8">
+            <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 p-1 sm:p-1.5 rounded-xl sm:rounded-2xl bg-[var(--surface)] border border-[var(--border)] mb-5 sm:mb-8">
               {platformTabs.map((plat, idx) => {
                 const isActive = activePlatformTab === idx;
                 return (
@@ -693,7 +693,7 @@ self.addEventListener('fetch', (event) => {
                     key={idx}
                     type="button"
                     onClick={() => setActivePlatformTab(idx)}
-                    className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                    className={`px-3 sm:px-5 py-2 sm:py-2.5 rounded-lg sm:rounded-xl text-[11px] sm:text-sm font-bold transition-all cursor-pointer ${
                       isActive
                         ? 'bg-[var(--accent)] text-white shadow-md'
                         : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-elevated)]'
@@ -707,7 +707,7 @@ self.addEventListener('fetch', (event) => {
 
             {/* Active Platform Pane with SVSS ms-coin and ms-term */}
             {platformTabs[activePlatformTab] && (
-              <div className="p-6 sm:p-10 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xl grid grid-cols-1 md:grid-cols-12 gap-8 items-center transition-all duration-300">
+              <div className="p-4 sm:p-10 rounded-2xl sm:rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-xl grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-8 items-center transition-all duration-300">
                 
                 {/* Left Coin Box (ms-coin) */}
                 <div className="md:col-span-4 flex justify-center">
@@ -764,11 +764,11 @@ self.addEventListener('fetch', (event) => {
       {/* 3. SOLUTIONS: FULL-SPECTRUM STACKING CARDS (LEFT VERTICAL SCROLLING NAV)  */}
       {/* (Replaces repetitive Services and Features sections with 1 Unified Section) */}
       {/* ========================================================================= */}
-      <section className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)]" id="solutions">
+      <section className="py-8 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)]" id="solutions">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Section Header */}
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+          <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-16">
             <div className="mb-2">
               <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
                 Solutions
@@ -902,10 +902,10 @@ self.addEventListener('fetch', (event) => {
       {/* ========================================================================= */}
       {/* 4. APPS WE'VE BUILT (LIVE PROPRIETARY & CLIENT RELEASES)                  */}
       {/* ========================================================================= */}
-      <section id="our-apps" className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)]">
+      <section id="our-apps" className="py-8 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+          <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-16">
             <div className="mb-2">
               <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
                 Proven Delivery
@@ -920,10 +920,10 @@ self.addEventListener('fetch', (event) => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8">
             
             {/* App 1: VoiSage AI (Proprietary Product) */}
-            <div className="p-6 sm:p-8 rounded-3xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)]/50 transition-all shadow-md group flex flex-col justify-between">
+            <div className="p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)]/50 transition-all shadow-md group flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-4">
                   <span className="px-3 py-1 rounded-full text-xs font-bold bg-sky-500/10 text-sky-500 border border-sky-500/20">
@@ -974,7 +974,7 @@ self.addEventListener('fetch', (event) => {
             </div>
 
             {/* App 2: Saveiy App (Real Client App) */}
-            <div className="p-6 sm:p-8 rounded-3xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)]/50 transition-all shadow-md group flex flex-col justify-between">
+            <div className="p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)]/50 transition-all shadow-md group flex flex-col justify-between">
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
                   <div className="flex items-center gap-3">
@@ -1072,10 +1072,10 @@ self.addEventListener('fetch', (event) => {
       {/* 5. APPS WE BUILD: AUTHENTIC 3D COVER FLOW SIDEWAYS SCROLLING (420x300)    */}
       {/* (Technique from SVSS Transforming 20+ Industries With Innovation)         */}
       {/* ========================================================================= */}
-      <section className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)] overflow-hidden" id="apps-we-build">
+      <section className="py-8 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)] overflow-hidden" id="apps-we-build">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
+          <div className="text-center max-w-3xl mx-auto mb-5 sm:mb-12">
             <div className="mb-2">
               <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
                 Industry Domains
@@ -1227,10 +1227,10 @@ self.addEventListener('fetch', (event) => {
       {/* ========================================================================= */}
       {/* 6. OUR CUSTOM MOBILE APP DEVELOPMENT PROCESS (NORMAL THEME ADAPTIVE)      */}
       {/* ========================================================================= */}
-      <section className="py-10 sm:py-12 lg:py-14 ms-jr-sec ms-jr-themed border-b border-[var(--border)] relative" id="process">
+      <section className="py-8 sm:py-12 lg:py-14 ms-jr-sec ms-jr-themed border-b border-[var(--border)] relative" id="process">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+          <div className="text-center max-w-3xl mx-auto mb-5 sm:mb-14">
             <div className="mb-2">
               <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
                 Engineering Process
@@ -1320,14 +1320,14 @@ self.addEventListener('fetch', (event) => {
       {/* ========================================================================= */}
       {/* 7. WHY CHOOSE US (SVSS 2-COLUMN WITH sv-teche.png & 4 CARDS)               */}
       {/* ========================================================================= */}
-      <section className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)]" id="why-choose-us">
+      <section className="py-8 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)]" id="why-choose-us">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-12 items-center">
             
             {/* Left Column: Authentic SVSS Illustration */}
             <div className="lg:col-span-5 flex flex-col items-center justify-center">
-              <div className="relative w-full max-w-[380px] aspect-square">
+              <div className="relative w-full max-w-[230px] sm:max-w-[380px] aspect-square">
                 <Image
                   src={getAssetUrl('images/svss/sv-teche.png')}
                   alt="Why Choose Us for Mobile App Development"
@@ -1363,10 +1363,10 @@ self.addEventListener('fetch', (event) => {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 pt-2">
                 
                 {/* Card 1: Quality */}
-                <div className="sv-why-card-item p-6 bg-[var(--surface)] border border-[var(--border)] space-y-2">
+                <div className="sv-why-card-item p-4 sm:p-6 bg-[var(--surface)] border border-[var(--border)] space-y-2">
                   <div className="w-9 h-9 rounded-xl bg-sky-500/10 text-sky-500 flex items-center justify-center font-bold font-mono text-sm">
                     01
                   </div>
@@ -1379,7 +1379,7 @@ self.addEventListener('fetch', (event) => {
                 </div>
 
                 {/* Card 2: Reliability */}
-                <div className="sv-why-card-item p-6 bg-[var(--surface)] border border-[var(--border)] space-y-2">
+                <div className="sv-why-card-item p-4 sm:p-6 bg-[var(--surface)] border border-[var(--border)] space-y-2">
                   <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center font-bold font-mono text-sm">
                     02
                   </div>
@@ -1392,7 +1392,7 @@ self.addEventListener('fetch', (event) => {
                 </div>
 
                 {/* Card 3: Flexibility */}
-                <div className="sv-why-card-item p-6 bg-[var(--surface)] border border-[var(--border)] space-y-2">
+                <div className="sv-why-card-item p-4 sm:p-6 bg-[var(--surface)] border border-[var(--border)] space-y-2">
                   <div className="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center font-bold font-mono text-sm">
                     03
                   </div>
@@ -1405,7 +1405,7 @@ self.addEventListener('fetch', (event) => {
                 </div>
 
                 {/* Card 4: Competence */}
-                <div className="sv-why-card-item p-6 bg-[var(--surface)] border border-[var(--border)] space-y-2">
+                <div className="sv-why-card-item p-4 sm:p-6 bg-[var(--surface)] border border-[var(--border)] space-y-2">
                   <div className="w-9 h-9 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center font-bold font-mono text-sm">
                     04
                   </div>
@@ -1429,10 +1429,10 @@ self.addEventListener('fetch', (event) => {
       {/* ========================================================================= */}
       {/* 8. FREQUENTLY ASKED QUESTIONS (ACCORDION FAQ)                             */}
       {/* ========================================================================= */}
-      <section className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)]">
+      <section className="py-8 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="text-center mb-10 sm:mb-14">
+          <div className="text-center mb-6 sm:mb-14">
             <div className="mb-2">
               <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
                 Clear Answers
@@ -1447,18 +1447,18 @@ self.addEventListener('fetch', (event) => {
             </p>
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-3 sm:space-y-4">
             {data.faqs.map((faq, idx) => {
               const isOpen = openFaq === idx;
               return (
                 <div
                   key={idx}
-                  className="rounded-2xl border border-[var(--border)] bg-[var(--canvas)] overflow-hidden transition-all"
+                  className="rounded-xl sm:rounded-2xl border border-[var(--border)] bg-[var(--canvas)] overflow-hidden transition-all"
                 >
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="w-full p-5 text-left font-bold text-sm sm:text-base text-[var(--text-primary)] flex items-center justify-between gap-4 cursor-pointer hover:bg-[var(--surface-elevated)] transition-colors"
+                    className="w-full p-4 sm:p-5 text-left font-bold text-[13.5px] sm:text-base text-[var(--text-primary)] flex items-center justify-between gap-3 sm:gap-4 cursor-pointer hover:bg-[var(--surface-elevated)] transition-colors"
                   >
                     <span>{faq.question}</span>
                     <ChevronDown className={`w-4 h-4 text-[var(--text-muted)] shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />

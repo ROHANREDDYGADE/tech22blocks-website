@@ -99,6 +99,12 @@ export default function Navbar() {
     };
   }, [mobileMenuOpen]);
 
+  // Ensure mobile menu closes automatically on route navigation
+  useEffect(() => {
+    setMobileMenuOpen(false);
+    setMobileServicesExpanded(false);
+  }, [pathname]);
+
   const isActive = (path: string) => {
     if (path === '/') return pathname === '/' || pathname === '';
     return pathname.startsWith(path) || pathname.startsWith(path.replace(/\/$/, ''));
@@ -305,14 +311,14 @@ export default function Navbar() {
       {/* 5. Mobile Slide-In / Dropdown Drawer (100% Solid Opaque Background) */}
       {mobileMenuOpen && (
         <div 
-          className="lg:hidden fixed inset-x-0 top-[72px] bottom-0 w-full p-6 flex flex-col justify-between overflow-y-auto z-[9999] shadow-2xl border-t border-[var(--border)]"
+          className="lg:hidden fixed inset-x-0 top-[72px] bottom-0 w-full p-4 sm:p-6 flex flex-col justify-between overflow-y-auto overscroll-contain z-[9999] shadow-2xl border-t border-[var(--border)]"
           style={{ 
             backgroundColor: 'var(--canvas)', 
             height: 'calc(100dvh - 72px)',
           }}
         >
-          <div className="space-y-2">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-[var(--accent)] px-1 block mb-3 font-semibold">
+          <div className="space-y-1.5 sm:space-y-2">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[var(--accent)] px-1 block mb-2.5 sm:mb-3 font-semibold">
               Navigation Menu
             </span>
             {NAV_LINKS.map((link) => {
@@ -324,7 +330,7 @@ export default function Navbar() {
                     <button
                       type="button"
                       onClick={() => setMobileServicesExpanded(!mobileServicesExpanded)}
-                      className={`flex items-center justify-between w-full px-4 min-h-[50px] rounded-xl text-[16px] font-semibold transition-all ${
+                      className={`flex items-center justify-between w-full px-3.5 sm:px-4 min-h-[44px] sm:min-h-[50px] rounded-xl text-[15px] sm:text-[16px] font-semibold transition-all ${
                         active
                           ? 'bg-[var(--accent)] text-white shadow-md'
                           : 'text-[var(--text-primary)] bg-[var(--surface)] hover:bg-[var(--surface-elevated)] border border-[var(--border)] hover:border-[var(--accent)]/50'
@@ -335,18 +341,26 @@ export default function Navbar() {
                     </button>
 
                     {mobileServicesExpanded && (
-                      <div className="p-1 space-y-0.5 bg-[var(--surface-elevated)] rounded-xl border border-[var(--border)] mt-1">
+                      <div className="p-1.5 space-y-0.5 bg-[var(--surface-elevated)] rounded-xl border border-[var(--border)] mt-1">
+                        <Link
+                          href="/services/"
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="flex items-center justify-between px-3 py-2 rounded-lg text-[13px] font-semibold text-[var(--accent)] hover:bg-[var(--surface)] transition-colors"
+                        >
+                          <span>All 07 Official Services</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </Link>
                         {COMPANY.services.map((svc) => (
                           <Link
                             key={svc.id}
                             href={`/services/${svc.id}/`}
                             onClick={() => setMobileMenuOpen(false)}
-                            className="svss-dropdown-item !py-2"
+                            className="svss-dropdown-item !py-2 !min-h-[40px]"
                           >
                             <span className="svss-dropdown-icon !w-7 !h-7">
                               {getServiceIcon(svc.id)}
                             </span>
-                            <span className="svss-dropdown-label truncate font-medium text-[13.5px]">{svc.title}</span>
+                            <span className="svss-dropdown-label truncate font-medium text-[13px]">{svc.title}</span>
                           </Link>
                         ))}
                       </div>
@@ -360,7 +374,7 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`flex items-center justify-between px-4 min-h-[50px] rounded-xl text-[16px] font-semibold transition-all ${
+                  className={`flex items-center justify-between px-3.5 sm:px-4 min-h-[44px] sm:min-h-[50px] rounded-xl text-[15px] sm:text-[16px] font-semibold transition-all ${
                     active
                       ? 'bg-[var(--accent)] text-white shadow-md'
                       : 'text-[var(--text-primary)] bg-[var(--surface)] hover:bg-[var(--surface-elevated)] border border-[var(--border)] hover:border-[var(--accent)]/50'
@@ -377,11 +391,11 @@ export default function Navbar() {
             })}
           </div>
 
-          <div className="pt-6 border-t border-[var(--border)] space-y-3 mt-6">
+          <div className="pt-4 sm:pt-6 border-t border-[var(--border)] space-y-2.5 sm:space-y-3 mt-4 sm:mt-6 pb-2">
             <Link
               href="/contact/"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-center gap-2 w-full min-h-[50px] rounded-xl text-[14px] font-semibold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] shadow-lg transition-all"
+              className="flex items-center justify-center gap-2 w-full min-h-[46px] sm:min-h-[50px] rounded-xl text-[14px] font-semibold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] shadow-lg transition-all"
             >
               <span>Schedule a Consultation</span>
               <ArrowUpRight className="w-4 h-4" />

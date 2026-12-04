@@ -15,10 +15,10 @@ export default function AboutPartnerIntro() {
   ];
 
   return (
-    <section className="relative py-10 sm:py-14 lg:py-16 bg-[var(--canvas)] text-[var(--text-primary)] border-b border-[var(--border)] overflow-hidden transition-colors duration-200">
+    <section className="relative py-8 sm:py-14 lg:py-16 bg-[var(--canvas)] text-[var(--text-primary)] border-b border-[var(--border)] overflow-hidden transition-colors duration-200">
       <StarWatermark size={550} position="top-right" variant="blue" opacity={0.02} rotate={12} />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-8 sm:space-y-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6 sm:space-y-10">
         
         {/* Intro Copy */}
         <div className="max-w-3xl">
@@ -27,12 +27,12 @@ export default function AboutPartnerIntro() {
               Generational Trust &bull; Modern Craft
             </span>
           </div>
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--text-primary)] tracking-tight mt-2.5 font-display">
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--text-primary)] tracking-tight mt-2 sm:mt-2.5 font-display">
             <StaggeredText text="Your Trusted" />{' '}
             <StaggeredText text="Technology Partner" isShimmer />
           </h2>
-          <div className="mt-5 sm:mt-6 space-y-4 text-sm sm:text-base lg:text-lg text-[var(--text-muted)] leading-relaxed font-normal">
-            <p className="text-base sm:text-xl font-medium text-[var(--text-primary)] leading-snug">
+          <div className="mt-3.5 sm:mt-6 space-y-3 sm:space-y-4 text-xs sm:text-base lg:text-lg text-[var(--text-muted)] leading-relaxed font-normal">
+            <p className="text-sm sm:text-xl font-medium text-[var(--text-primary)] leading-snug">
               Today, Tech22Blocks operates under <strong className="text-[var(--text-primary)] font-semibold">{COMPANY.legalName}</strong> as a dedicated software engineering and product laboratory headquartered in Hanamkonda (Warangal), Telangana.
             </p>
             <p>
@@ -42,24 +42,24 @@ export default function AboutPartnerIntro() {
         </div>
 
         {/* 4 Metric Counter Cards */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {metrics.map((m, idx) => {
             const Icon = m.icon;
             return (
               <div 
                 key={idx}
-                className="p-5 sm:p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)]/50 transition-all duration-300 hover:-translate-y-1 shadow-sm group"
+                className="p-3.5 sm:p-6 rounded-xl sm:rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)]/50 transition-all duration-300 hover:-translate-y-1 shadow-sm group"
               >
-                <div className="w-10 h-10 rounded-xl bg-[var(--accent)]/10 border border-[var(--accent)]/20 flex items-center justify-center text-[var(--accent)] mb-3 group-hover:bg-[var(--accent)] group-hover:text-white transition-colors duration-200">
-                  <Icon className="w-5 h-5" />
+                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-[var(--accent)]/10 border border-[var(--accent)]/20 flex items-center justify-center text-[var(--accent)] mb-2 sm:mb-3 group-hover:bg-[var(--accent)] group-hover:text-white transition-colors duration-200">
+                  <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
-                <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[var(--text-primary)] font-display tracking-tight">
+                <div className="text-xl sm:text-3xl lg:text-4xl font-extrabold text-[var(--text-primary)] font-display tracking-tight">
                   {m.value}
                 </div>
-                <div className="text-xs sm:text-sm font-bold text-[var(--text-primary)] mt-1 font-display">
+                <div className="text-xs sm:text-sm font-bold text-[var(--text-primary)] mt-0.5 sm:mt-1 font-display">
                   {m.label}
                 </div>
-                <div className="text-[11px] sm:text-xs text-[var(--text-muted)] mt-1.5 leading-snug">
+                <div className="text-[11px] sm:text-xs text-[var(--text-muted)] mt-1 sm:mt-1.5 leading-snug">
                   {m.desc}
                 </div>
               </div>

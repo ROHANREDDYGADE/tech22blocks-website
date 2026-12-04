@@ -121,34 +121,34 @@ export default function IndustriesSection() {
     <section 
       ref={sectionRef}
       id="industries"
-      className="relative py-10 sm:py-12 lg:py-14 bg-[var(--canvas)] text-[var(--text-primary)] border-t border-[var(--border)] transition-colors duration-200 overflow-hidden"
+      className="relative py-8 sm:py-12 lg:py-14 bg-[var(--canvas)] text-[var(--text-primary)] border-t border-[var(--border)] transition-colors duration-200 overflow-hidden"
       aria-labelledby="industries-heading"
     >
       {/* Background Volumetric Flares */}
       <div 
         aria-hidden="true" 
-        className="absolute top-1/3 -left-40 w-[600px] h-[600px] bg-[var(--accent)]/[0.04] rounded-full blur-[140px] pointer-events-none transform-gpu" 
+        className="hidden sm:block absolute top-1/3 -left-40 w-[600px] h-[600px] bg-[var(--accent)]/[0.04] rounded-full blur-[140px] pointer-events-none transform-gpu" 
       />
       <div 
         aria-hidden="true" 
-        className="absolute bottom-10 right-0 w-[500px] h-[500px] bg-sky-500/[0.04] rounded-full blur-[140px] pointer-events-none transform-gpu" 
+        className="hidden sm:block absolute bottom-10 right-0 w-[500px] h-[500px] bg-sky-500/[0.04] rounded-full blur-[140px] pointer-events-none transform-gpu" 
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header (SVSS Style Eyebrow + Subtitle) */}
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-          <div className="mb-3">
+        <div className="text-center max-w-3xl mx-auto mb-5 sm:mb-12">
+          <div className="mb-2 sm:mb-3">
             <span className="heading-focus-underline text-xs sm:text-sm font-bold uppercase tracking-wider font-mono text-[var(--accent)]">
               Industries
             </span>
           </div>
 
-          <h2 id="industries-heading" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--text-primary)] tracking-[-0.03em] leading-tight cursor-default">
+          <h2 id="industries-heading" className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--text-primary)] tracking-[-0.03em] leading-tight cursor-default">
             <StaggeredText text="Industries" />{' '}
             <StaggeredText text="We Serve" isShimmer />
           </h2>
-          <p className="mt-3 text-base sm:text-lg text-[var(--text-muted)] leading-relaxed font-normal">
+          <p className="mt-2 sm:mt-3 text-sm sm:text-lg text-[var(--text-muted)] leading-relaxed font-normal">
             Experience across sectors means we already understand your customers and your workflows.
           </p>
         </div>
@@ -254,11 +254,15 @@ export default function IndustriesSection() {
         </div>
 
         {/* 2. Mobile Responsive Swipeable Cards Carousel (< lg) */}
-        <div className="flex lg:hidden overflow-x-auto gap-4 pb-4 snap-x snap-mandatory scrollbar-none">
+        <div className="flex lg:hidden items-center justify-between text-[11px] font-mono text-[var(--text-muted)] mb-2.5 px-0.5">
+          <span>Swipe to explore sectors</span>
+          <span>08 Industries &rarr;</span>
+        </div>
+        <div className="flex lg:hidden overflow-x-auto gap-3.5 sm:gap-4 pb-3 sm:pb-4 snap-x snap-mandatory scrollbar-none">
           {INDUSTRIES_DATA.map((ind) => (
             <div
               key={ind.id}
-              className="relative w-[82vw] max-w-[340px] flex-shrink-0 h-[380px] snap-start rounded-[24px] overflow-hidden border border-[var(--border)] shadow-md flex flex-col justify-between p-6 bg-slate-900"
+              className="relative w-[78vw] max-w-[310px] sm:max-w-[340px] flex-shrink-0 h-[300px] sm:h-[380px] snap-start rounded-[20px] sm:rounded-[24px] overflow-hidden border border-[var(--border)] shadow-md flex flex-col justify-between p-5 sm:p-6 bg-slate-900"
             >
               <Image
                 src={getAssetUrl(ind.image)}
@@ -279,13 +283,13 @@ export default function IndustriesSection() {
               </div>
 
               <div className="relative z-10 space-y-2">
-                <h3 className="text-xl font-extrabold text-white">
+                <h3 className="text-lg sm:text-xl font-extrabold text-white">
                   {ind.title}
                 </h3>
                 <p className="text-xs text-slate-200 font-normal leading-relaxed line-clamp-2">
                   {ind.description}
                 </p>
-                <div className="pt-2">
+                <div className="pt-1.5 sm:pt-2">
                   <Link
                     href={ind.href}
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold text-slate-900 bg-white"
@@ -300,10 +304,10 @@ export default function IndustriesSection() {
         </div>
 
         {/* Bottom Call to Action strip */}
-        <div className="mt-10 text-center">
+        <div className="mt-5 sm:mt-10 text-center">
           <Link
             href="/contact/"
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] shadow-lg shadow-[var(--accent)]/20 transition-all btn-offset"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] shadow-lg shadow-[var(--accent)]/20 transition-all btn-offset"
           >
             <span>Discuss your industry</span>
             <ArrowRight className="w-4 h-4" />

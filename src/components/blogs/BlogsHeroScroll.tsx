@@ -136,23 +136,23 @@ export default function BlogsHeroScroll({ onReadArticle }: BlogsHeroScrollProps)
             'repeating-linear-gradient(transparent, transparent 29px, rgba(0, 127, 162, 0.10) 30px)',
         }}
       >
-        <div className="p-5 sm:p-7 bg-gradient-to-b from-white/95 via-[#F2FAFC]/95 to-[#E4F4F9]/95 dark:from-[#0E1A30]/95 dark:via-[#11223E]/95 dark:to-[#0A1629]/95 text-[#0F172A] dark:text-slate-100 space-y-4">
+        <div className="p-4 sm:p-7 bg-gradient-to-b from-white/95 via-[#F2FAFC]/95 to-[#E4F4F9]/95 dark:from-[#0E1A30]/95 dark:via-[#11223E]/95 dark:to-[#0A1629]/95 text-[#0F172A] dark:text-slate-100 space-y-3 sm:space-y-4">
           {/* Crest Header + Date */}
-          <div className="flex items-center justify-between border-b border-[#007FA2]/20 dark:border-[#38BDF8]/20 pb-3">
+          <div className="flex items-center justify-between border-b border-[#007FA2]/20 dark:border-[#38BDF8]/20 pb-2.5 sm:pb-3">
             <div className="flex items-center gap-2">
-              <Feather className="w-4 h-4 text-[#007FA2] dark:text-[#38BDF8]" />
-              <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#007FA2] dark:text-[#38BDF8]">
+              <Feather className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#007FA2] dark:text-[#38BDF8]" />
+              <span className="text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-widest text-[#007FA2] dark:text-[#38BDF8]">
                 Founder Chronicle &bull; {current.tab}
               </span>
             </div>
-            <span className="text-[11px] font-mono text-[#0A6E8F] dark:text-sky-200/80">
+            <span className="text-[10px] sm:text-[11px] font-mono text-[#0A6E8F] dark:text-sky-200/80">
               {current.date}
             </span>
           </div>
 
           {/* Dispatch Headline & Letter Body */}
-          <div className="space-y-2.5">
-            <h3 className="text-lg sm:text-xl font-extrabold font-display tracking-tight leading-snug text-[#0F172A] dark:text-white">
+          <div className="space-y-2">
+            <h3 className="text-base sm:text-xl font-extrabold font-display tracking-tight leading-snug text-[#0F172A] dark:text-white">
               &ldquo;{current.headline}&rdquo;
             </h3>
             <p className="text-xs sm:text-sm leading-relaxed text-[#334155] dark:text-slate-200 font-medium">

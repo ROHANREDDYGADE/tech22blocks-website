@@ -13,7 +13,7 @@ export default function CompanyIntro() {
   return (
     <section 
       id="about-mission"
-      className="relative py-10 sm:py-12 lg:py-14 bg-[var(--canvas)] text-[var(--text-primary)] border-t border-[var(--border)] transition-colors duration-200 overflow-hidden" 
+      className="relative py-8 sm:py-12 lg:py-14 bg-[var(--canvas)] text-[var(--text-primary)] border-t border-[var(--border)] transition-colors duration-200 overflow-hidden" 
       aria-labelledby="about-heading"
     >
       {/* 1. Ambient Section Background (Architectural prism anchor - Vivid in light mode) */}
@@ -21,48 +21,48 @@ export default function CompanyIntro() {
 
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-12 lg:gap-16 items-center">
           
           {/* Left Column: Heading, Focus Underline, and Mission Statement */}
-          <div className="lg:col-span-6 space-y-6">
+          <div className="lg:col-span-6 space-y-4 sm:space-y-6">
             <div>
-              <span className="heading-focus-underline text-sm sm:text-base font-bold uppercase tracking-wider font-mono text-[var(--accent)]">
+              <span className="heading-focus-underline text-xs sm:text-base font-bold uppercase tracking-wider font-mono text-[var(--accent)]">
                 About Us
               </span>
             </div>
 
             <div>
-              <h2 id="about-heading" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.03em] leading-tight text-[var(--text-primary)] cursor-default">
+              <h2 id="about-heading" className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-[-0.03em] leading-tight text-[var(--text-primary)] cursor-default">
                 <StaggeredText text="Tech22Blocks" />{' '}
                 <StaggeredText text="Mission & Goal" isShimmer />
               </h2>
             </div>
 
-            <p className="text-base sm:text-lg text-[var(--text-muted)] leading-relaxed font-normal">
+            <p className="text-sm sm:text-lg text-[var(--text-muted)] leading-relaxed font-normal">
               At Tech22Blocks, our mission is to empower businesses and visionary founders through innovative software solutions that streamline operations, foster growth, and drive success. With a commitment to engineering excellence and customer satisfaction, we deliver production software that ships reliably.
             </p>
 
-            <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed font-normal">
+            <p className="text-xs sm:text-base text-[var(--text-muted)] leading-relaxed font-normal">
               Operating under RRK Software Technologies Private Limited, our technical leadership combines battle-tested architectural principles with modern cloud technologies to engineer scalable digital systems, real-time mobile platforms, and proprietary intelligence products.
             </p>
 
             {/* Core Capability Checklist with Surface Capsules */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
-              <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] text-sm text-[var(--text-primary)] shadow-sm transition-all cursor-default">
-                <CheckCircle2 className="w-4 h-4 text-[var(--accent)] flex-shrink-0" />
-                <span className="font-medium">Proprietary Tech IP</span>
+            <div className="grid grid-cols-2 sm:grid-cols-2 gap-2 sm:gap-3.5 pt-1 sm:pt-2">
+              <div className="flex items-center gap-2 sm:gap-3 px-2.5 sm:px-4 py-2 sm:py-3 rounded-lg sm:rounded-xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] text-xs sm:text-sm text-[var(--text-primary)] shadow-sm transition-all cursor-default">
+                <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[var(--accent)] flex-shrink-0" />
+                <span className="font-medium truncate">Proprietary Tech IP</span>
               </div>
-              <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] text-sm text-[var(--text-primary)] shadow-sm transition-all cursor-default">
-                <CheckCircle2 className="w-4 h-4 text-[var(--accent)] flex-shrink-0" />
-                <span className="font-medium">Zero Architectural Shortcuts</span>
+              <div className="flex items-center gap-2 sm:gap-3 px-2.5 sm:px-4 py-2 sm:py-3 rounded-lg sm:rounded-xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] text-xs sm:text-sm text-[var(--text-primary)] shadow-sm transition-all cursor-default">
+                <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[var(--accent)] flex-shrink-0" />
+                <span className="font-medium truncate">Zero Architectural Shortcuts</span>
               </div>
-              <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] text-sm text-[var(--text-primary)] shadow-sm transition-all cursor-default">
-                <CheckCircle2 className="w-4 h-4 text-[var(--accent)] flex-shrink-0" />
-                <span className="font-medium">Direct Git Repo Access</span>
+              <div className="flex items-center gap-2 sm:gap-3 px-2.5 sm:px-4 py-2 sm:py-3 rounded-lg sm:rounded-xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] text-xs sm:text-sm text-[var(--text-primary)] shadow-sm transition-all cursor-default">
+                <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[var(--accent)] flex-shrink-0" />
+                <span className="font-medium truncate">Direct Git Repo Access</span>
               </div>
-              <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] text-sm text-[var(--text-primary)] shadow-sm transition-all cursor-default">
-                <CheckCircle2 className="w-4 h-4 text-[var(--accent)] flex-shrink-0" />
-                <span className="font-medium">Statutory Compliance Handover</span>
+              <div className="flex items-center gap-2 sm:gap-3 px-2.5 sm:px-4 py-2 sm:py-3 rounded-lg sm:rounded-xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] text-xs sm:text-sm text-[var(--text-primary)] shadow-sm transition-all cursor-default">
+                <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[var(--accent)] flex-shrink-0" />
+                <span className="font-medium truncate">Statutory Compliance Handover</span>
               </div>
             </div>
           </div>
@@ -71,20 +71,20 @@ export default function CompanyIntro() {
           <div className="lg:col-span-6 relative flex flex-col items-center lg:items-end">
             
             {/* Engineer Working Photo with Concentric Squircle Radius */}
-            <div className="relative w-full max-w-[440px] rounded-[var(--radius-shell)] overflow-hidden shadow-2xl border border-[var(--border)] group">
+            <div className="relative w-full max-w-[440px] h-[220px] sm:h-auto rounded-[var(--radius-shell)] overflow-hidden shadow-2xl border border-[var(--border)] group">
               <Image 
                 src={getAssetUrl('/images/about_image_6.webp')} 
                 alt="Tech22Blocks Engineering Team at work" 
                 width={396} 
                 height={480} 
-                className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105"
+                className="w-full h-full sm:h-auto object-cover object-top transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[var(--canvas)] via-transparent to-transparent opacity-80" />
             </div>
 
             {/* Overlapping Surface Funfact Card (Exact Techco Software Company Staging) */}
             <div 
-              className="relative -mt-8 sm:-mt-14 lg:-mt-22 w-full max-w-[490px] bg-[var(--surface)] text-[var(--text-primary)] p-5 sm:p-7 rounded-[26px] shadow-[0_20px_50px_-15px_rgba(0,0,0,0.3)] border border-[var(--border)] hover:border-[var(--accent)]/50 z-20 transition-all duration-300 group/card overflow-hidden"
+              className="relative -mt-6 sm:-mt-14 lg:-mt-22 w-full max-w-[490px] bg-[var(--surface)] text-[var(--text-primary)] p-4 sm:p-7 rounded-2xl sm:rounded-[26px] shadow-[0_20px_50px_-15px_rgba(0,0,0,0.3)] border border-[var(--border)] hover:border-[var(--accent)]/50 z-20 transition-all duration-300 group/card overflow-hidden"
             >
               {/* Corner Ambient Glow Accent */}
               <div 
@@ -93,7 +93,7 @@ export default function CompanyIntro() {
               />
 
               {/* Top Row: Customer Count (Avatars + Happy Customers) and Learn More Action */}
-              <div className="flex items-center justify-between pb-5 border-b border-[var(--border)] relative z-10">
+              <div className="flex items-center justify-between pb-3.5 sm:pb-5 border-b border-[var(--border)] relative z-10">
                 <div>
                   {/* Overlapping Avatar Stack with prominent (+) badge */}
                   <div className="flex items-center -space-x-3">
@@ -128,7 +128,7 @@ export default function CompanyIntro() {
               </div>
 
               {/* Bottom Area: Exact Techco Layout with Glowing Globe on Left and Counters on Right */}
-              <div className="pt-6 flex items-center justify-between gap-4 relative z-10">
+              <div className="pt-4 sm:pt-6 flex items-center justify-between gap-3 sm:gap-4 relative z-10">
                 {/* Techco-Style Exact Glowing Icon Globe with Staggered Expanding Ripples */}
                 <div className="techco-icon-globe flex-shrink-0" aria-label="Global Software Engineering">
                   <svg 
@@ -148,21 +148,21 @@ export default function CompanyIntro() {
                 </div>
 
                 {/* Techco Funfact Metric Counters */}
-                <div className="flex items-center gap-6 sm:gap-8 justify-end flex-1">
+                <div className="flex items-center gap-4 sm:gap-8 justify-end flex-1">
                   <div className="text-right">
-                    <div className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] font-display tracking-tight leading-none">
+                    <div className="text-xl sm:text-3xl font-extrabold text-[var(--text-primary)] font-display tracking-tight leading-none">
                       10<span className="text-[var(--accent)] font-bold">+</span>
                     </div>
-                    <h3 className="text-xs text-[var(--text-muted)] mt-1 font-normal font-sans">
+                    <h3 className="text-[11px] sm:text-xs text-[var(--text-muted)] mt-1 font-normal font-sans">
                       Projects Done
                     </h3>
                   </div>
 
                   <div className="text-right">
-                    <div className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] font-display tracking-tight leading-none">
+                    <div className="text-xl sm:text-3xl font-extrabold text-[var(--text-primary)] font-display tracking-tight leading-none">
                       100<span className="text-[var(--accent)] font-bold">%</span>
                     </div>
-                    <h3 className="text-xs text-[var(--text-muted)] mt-1 font-normal font-sans">
+                    <h3 className="text-[11px] sm:text-xs text-[var(--text-muted)] mt-1 font-normal font-sans">
                       Results Guaranteed
                     </h3>
                   </div>

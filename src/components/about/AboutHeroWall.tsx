@@ -29,36 +29,36 @@ const WALL_TILES_ROW2 = [
 
 export default function AboutHeroWall() {
   return (
-    <section className="relative pt-28 sm:pt-32 lg:pt-36 pb-6 sm:pb-8 bg-[var(--canvas)] border-b border-[var(--border)] overflow-hidden transition-colors duration-200">
+    <section className="relative pt-24 sm:pt-32 lg:pt-36 pb-4 sm:pb-8 bg-[var(--canvas)] border-b border-[var(--border)] overflow-hidden transition-colors duration-200">
       
       {/* Background Soft Glow */}
       <div 
         aria-hidden="true" 
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[700px] h-[300px] bg-[var(--accent)]/[0.07] rounded-full blur-[140px] pointer-events-none transform-gpu" 
+        className="hidden sm:block absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[700px] h-[300px] bg-[var(--accent)]/[0.07] rounded-full blur-[140px] pointer-events-none transform-gpu" 
       />
 
       {/* Hero Copy (Modeled on SVSS ab-wall-copy) */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 mb-5 sm:mb-7">
-        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-[var(--text-primary)] font-display">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 mb-4 sm:mb-7">
+        <h1 className="text-[1.85rem] sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12] sm:leading-[1.1] text-[var(--text-primary)] font-display">
           <StaggeredText text="Engineering Digital Success" />{' '}
           <StaggeredText text="Since 2025" isShimmer />
         </h1>
 
-        <p className="mt-4 sm:mt-6 text-sm sm:text-base lg:text-lg text-[var(--text-muted)] font-normal leading-relaxed max-w-2xl mx-auto">
+        <p className="mt-3 sm:mt-6 text-xs sm:text-base lg:text-lg text-[var(--text-muted)] font-normal leading-relaxed max-w-2xl mx-auto">
           Operating under <strong className="text-[var(--text-primary)] font-semibold">RRK Software Technologies Private Limited</strong>, Tech22Blocks unites strategic business perspective with modern software craftsmanship &mdash; engineering proprietary products and custom digital solutions that ship reliably.
         </p>
 
-        <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+        <div className="mt-4 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-4">
           <Link
             href="/contact/"
-            className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold shadow-md transition-all duration-200 group"
+            className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-2.5 sm:py-3 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs sm:text-sm font-semibold shadow-md transition-all duration-200 group"
           >
             <span>Start Your Project</span>
             <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
           <Link
             href="/services/"
-            className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-xl bg-[var(--surface)] hover:bg-[var(--surface-elevated)] border border-[var(--border)] text-[var(--text-primary)] text-sm font-semibold transition-all duration-200"
+            className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-2.5 sm:py-3 rounded-xl bg-[var(--surface)] hover:bg-[var(--surface-elevated)] border border-[var(--border)] text-[var(--text-primary)] text-xs sm:text-sm font-semibold transition-all duration-200"
           >
             <span>Explore Our 7 Services</span>
           </Link>

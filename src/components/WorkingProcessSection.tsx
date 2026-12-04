@@ -115,20 +115,20 @@ export default function WorkingProcessSection() {
   return (
     <section 
       id="working-process"
-      className="relative py-10 sm:py-12 lg:py-14 ms-jr-sec ms-jr-themed border-t border-[var(--border)] overflow-x-clip transition-colors duration-200"
+      className="relative py-8 sm:py-12 lg:py-14 ms-jr-sec ms-jr-themed border-t border-[var(--border)] overflow-x-clip transition-colors duration-200"
       aria-labelledby="process-heading"
     >
       {/* Ambient Radial Flare */}
       <div 
         aria-hidden="true" 
-        className="absolute top-1/4 -right-20 w-[450px] h-[450px] bg-[var(--accent)]/[0.04] rounded-full blur-[120px] pointer-events-none transform-gpu" 
+        className="hidden sm:block absolute top-1/4 -right-20 w-[450px] h-[450px] bg-[var(--accent)]/[0.04] rounded-full blur-[120px] pointer-events-none transform-gpu" 
       />
 
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="mb-8 sm:mb-10 text-center max-w-3xl mx-auto">
+        <div className="mb-5 sm:mb-10 text-center max-w-3xl mx-auto">
           <div className="mb-2.5">
             <span className="heading-focus-underline text-xs sm:text-sm font-bold uppercase tracking-wider font-mono text-[var(--accent)]">
               Working Process
@@ -212,13 +212,13 @@ export default function WorkingProcessSection() {
                   <p>{step.shortDesc}</p>
 
                   {/* Deliverables Badges */}
-                  <div className="flex flex-wrap gap-2 mt-4">
+                  <div className="flex flex-wrap gap-1.5 sm:gap-2 mt-2.5 sm:mt-4">
                     {step.deliverables.map((item, dIdx) => (
                       <span 
                         key={dIdx}
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[var(--surface-elevated)] border border-[var(--border)] text-[var(--text-primary)]"
+                        className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-[var(--surface-elevated)] border border-[var(--border)] text-[var(--text-primary)]"
                       >
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" />
+                        <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[var(--accent)] shrink-0" />
                         <span>{item}</span>
                       </span>
                     ))}

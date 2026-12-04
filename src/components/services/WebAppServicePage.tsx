@@ -664,13 +664,13 @@ export default function WebAppServicePage() {
       {/* ========================================================================= */}
       {/* 1. HERO SECTION WITH INTERACTIVE WIREFRAME/LIVE BROWSER MOCKUP            */}
       {/* ========================================================================= */}
-      <section className="relative pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24 border-b border-[var(--border)] bg-[var(--surface)] overflow-hidden transition-colors duration-200">
+      <section className="relative pt-24 pb-8 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24 border-b border-[var(--border)] bg-[var(--surface)] overflow-hidden transition-colors duration-200">
         <StarWatermark size={680} position="top-right" variant="blue" opacity={0.03} rotate={15} />
-        <div className="absolute top-1/4 left-1/4 w-[500px] h-[400px] bg-[var(--accent)]/[0.06] rounded-full blur-[140px] pointer-events-none transform-gpu" />
+        <div className="hidden sm:block absolute top-1/4 left-1/4 w-[500px] h-[400px] bg-[var(--accent)]/[0.06] rounded-full blur-[140px] pointer-events-none transform-gpu" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Breadcrumb */}
-          <nav aria-label="Breadcrumb" className="mb-6">
+          <nav aria-label="Breadcrumb" className="mb-4 sm:mb-6">
             <ol className="flex items-center space-x-2 text-xs font-mono text-[var(--text-muted)]">
               <li>
                 <Link href="/" className="hover:text-[var(--accent)] transition-colors">
@@ -693,7 +693,7 @@ export default function WebAppServicePage() {
           </nav>
 
           {/* Hero Copy */}
-          <div className="text-center max-w-4xl mx-auto space-y-5 mb-10 sm:mb-12">
+          <div className="text-center max-w-4xl mx-auto space-y-4 sm:space-y-5 mb-7 sm:mb-12">
             <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[var(--accent)] px-3.5 py-1.5 rounded-full bg-[var(--accent)]/10 border border-[var(--accent)]/30 backdrop-blur-sm">
               <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] animate-pulse" />
               <span>Website designing &amp; web apps</span>
@@ -704,24 +704,24 @@ export default function WebAppServicePage() {
               <StaggeredText text="Development Company" isShimmer />
             </h1>
 
-            <p className="text-sm sm:text-base lg:text-lg text-[var(--text-muted)] font-normal leading-relaxed max-w-2xl mx-auto">
+            <p className="text-xs sm:text-base lg:text-lg text-[var(--text-muted)] font-normal leading-relaxed max-w-2xl mx-auto">
               With a team of dedicated engineers, Tech22Blocks offers personalised web application
               development services tailored to your unique requirements, from business websites to
               full SaaS platforms.
             </p>
 
             {/* Buttons */}
-            <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
+            <div className="pt-1 sm:pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-2.5 sm:gap-4">
               <Link
                 href="/contact/"
-                className="px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] shadow-lg shadow-[var(--accent)]/20 transition-all flex items-center gap-2"
+                className="px-6 py-3 sm:py-3.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] shadow-lg shadow-[var(--accent)]/20 transition-all flex items-center justify-center gap-2"
               >
                 <span>Get Your Custom WebApp</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <a
                 href="#our-works"
-                className="px-5 py-3.5 rounded-xl text-sm font-semibold text-[var(--text-primary)] bg-[var(--surface-elevated)] hover:bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] transition-all"
+                className="px-5 py-3 sm:py-3.5 rounded-xl text-xs sm:text-sm font-semibold text-center text-[var(--text-primary)] bg-[var(--surface-elevated)] hover:bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] transition-all"
               >
                 See our work
               </a>
@@ -855,10 +855,10 @@ export default function WebAppServicePage() {
       {/* ========================================================================= */}
       <section
         id="web-services"
-        className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)] overflow-hidden"
+        className="py-8 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)] overflow-hidden"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
+          <div className="text-center max-w-3xl mx-auto mb-5 sm:mb-12">
             <div className="mb-2">
               <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
                 Engineering Services
@@ -1009,9 +1009,9 @@ export default function WebAppServicePage() {
       {/* ========================================================================= */}
       {/* 3. EXPLORE A WEBSITE WE DESIGN (INTERACTIVE SVG + 5 HOTSPOTS)             */}
       {/* ========================================================================= */}
-      <section className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)]">
+      <section className="py-8 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+          <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-14">
             <div className="mb-2">
               <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
                 Anatomy &amp; Architecture
@@ -1180,10 +1180,10 @@ export default function WebAppServicePage() {
       {/* ========================================================================= */}
       <section
         id="industries"
-        className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)]"
+        className="py-8 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+          <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-16">
             <div className="mb-2">
               <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
                 Domain Engineering
@@ -1314,10 +1314,10 @@ export default function WebAppServicePage() {
       {/* ========================================================================= */}
       <section
         id="our-works"
-        className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)]"
+        className="py-8 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-20">
+          <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-20">
             <div className="mb-2">
               <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
                 Live Client Deployments
@@ -1332,9 +1332,9 @@ export default function WebAppServicePage() {
             </p>
           </div>
 
-          <div className="space-y-16 sm:space-y-24">
+          <div className="space-y-10 sm:space-y-24">
             {/* LIVE CLIENT WORK 01: Aparna Nursing Home */}
-            <article className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <article className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-14 items-center">
               <div className="lg:col-span-6">
                 <div className="wd-browser-window relative group">
                   <div className="wd-browser-bar">
@@ -1352,7 +1352,7 @@ export default function WebAppServicePage() {
                   </div>
 
                   {/* Interactive Preview Window */}
-                  <div className="bg-slate-950 p-5 sm:p-6 text-white space-y-4 h-[340px] overflow-y-auto scrollbar-thin">
+                  <div className="bg-slate-950 p-4 sm:p-6 text-white space-y-3 sm:space-y-4 h-[265px] sm:h-[340px] overflow-y-auto scrollbar-thin">
                     <div className="flex items-center justify-between pb-3 border-b border-slate-800 gap-3">
                       <div className="inline-flex items-center bg-white/95 px-3.5 py-1.5 rounded-xl">
                         <Image
@@ -1453,7 +1453,7 @@ export default function WebAppServicePage() {
             </article>
 
             {/* LIVE CLIENT WORK 02: Bare Boho Living */}
-            <article className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <article className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-14 items-center">
               <div className="lg:col-span-6 lg:order-2">
                 <div className="wd-browser-window">
                   <div className="wd-browser-bar">
@@ -1470,7 +1470,7 @@ export default function WebAppServicePage() {
                     </span>
                   </div>
 
-                  <div className="bg-slate-950 p-5 sm:p-6 text-white space-y-4 h-[340px] overflow-y-auto scrollbar-thin">
+                  <div className="bg-slate-950 p-4 sm:p-6 text-white space-y-3 sm:space-y-4 h-[265px] sm:h-[340px] overflow-y-auto scrollbar-thin">
                     <div className="flex items-center justify-between pb-3 border-b border-slate-800 gap-3">
                       <Image
                         src={getAssetUrl('/images/clients/bareboho-logo-white.png')}
@@ -1574,9 +1574,9 @@ export default function WebAppServicePage() {
       {/* ========================================================================= */}
       {/* 6. REASONS TO INVEST IN WEB APPLICATION DEVELOPMENT                       */}
       {/* ========================================================================= */}
-      <section className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)]">
+      <section className="py-8 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
+          <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-14">
             <div className="mb-2">
               <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
                 Strategic ROI
@@ -1615,9 +1615,9 @@ export default function WebAppServicePage() {
       {/* ========================================================================= */}
       {/* 7. TECH22BLOCKS IS YOUR ULTIMATE DESTINATION FOR WEB DEVELOPMENT SERVICES */}
       {/* ========================================================================= */}
-      <section className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)]">
+      <section className="py-8 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+          <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-16">
             <div className="mb-2">
               <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
                 Why Tech22Blocks
@@ -1666,9 +1666,9 @@ export default function WebAppServicePage() {
       {/* ========================================================================= */}
       {/* 8. OUR WEB APP DEVELOPMENT COMPANY’S TECHNOLOGY STACK                     */}
       {/* ========================================================================= */}
-      <section className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)]">
+      <section className="py-8 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+          <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-12">
             <div className="mb-2">
               <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
                 Technology Stack
@@ -1740,9 +1740,9 @@ export default function WebAppServicePage() {
       {/* ========================================================================= */}
       {/* 9. OUR WEB APP DEVELOPMENT PROCESS (SCROLL-DRIVEN VERTICAL TIMELINE)      */}
       {/* ========================================================================= */}
-      <section className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)]">
+      <section className="py-8 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+          <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-16">
             <div className="mb-2">
               <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
                 Engineering Roadmap
@@ -1790,9 +1790,9 @@ export default function WebAppServicePage() {
       {/* ========================================================================= */}
       {/* 10. WEB APPLICATION DEVELOPMENT FAQS                                      */}
       {/* ========================================================================= */}
-      <section className="py-10 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)]">
+      <section className="py-8 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12 sm:mb-14">
+          <div className="text-center mb-6 sm:mb-14">
             <div className="mb-2">
               <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
                 Clear Answers

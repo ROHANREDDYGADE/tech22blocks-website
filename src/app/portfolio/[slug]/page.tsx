@@ -75,14 +75,14 @@ export default function PortfolioCaseDetailPage({ params }: PageProps) {
   return (
     <div className="bg-[var(--canvas)] text-[var(--text-primary)] transition-colors duration-200">
       {/* 1. Case Study Hero Section */}
-      <section className="relative pt-24 sm:pt-28 pb-12 sm:pb-16 lg:py-24 bg-[var(--surface)] border-b border-[var(--border)] overflow-hidden">
+      <section className="relative pt-24 pb-8 sm:pt-28 sm:pb-16 lg:py-24 bg-[var(--surface)] border-b border-[var(--border)] overflow-hidden">
         <StarWatermark size={620} position="top-right" variant="blue" opacity={0.03} rotate={15} />
         <div
           aria-hidden="true"
-          className="absolute top-1/4 left-1/4 w-[480px] h-[360px] bg-[var(--accent)]/[0.07] rounded-full blur-[140px] pointer-events-none transform-gpu"
+          className="hidden sm:block absolute top-1/4 left-1/4 w-[480px] h-[360px] bg-[var(--accent)]/[0.07] rounded-full blur-[140px] pointer-events-none transform-gpu"
         />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-5 sm:space-y-8">
           {/* Breadcrumb & Back Link */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Link
@@ -173,13 +173,13 @@ export default function PortfolioCaseDetailPage({ params }: PageProps) {
           </div>
 
           {/* 4-Column Project Metadata Strip */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-4 border-t border-[var(--border)]">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 pt-4 border-t border-[var(--border)]">
             {metadataItems.map((meta) => {
               const Icon = meta.icon;
               return (
                 <div
                   key={meta.label}
-                  className="p-4 rounded-2xl bg-[var(--canvas)] border border-[var(--border)] flex items-start gap-3"
+                  className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-[var(--canvas)] border border-[var(--border)] flex items-start gap-2.5 sm:gap-3"
                 >
                   <div className="w-8 h-8 rounded-lg bg-[var(--accent)]/10 text-[var(--accent)] flex items-center justify-center flex-shrink-0">
                     <Icon className="w-4 h-4" />
@@ -209,18 +209,18 @@ export default function PortfolioCaseDetailPage({ params }: PageProps) {
       </section>
 
       {/* 2. Measured Impact KPIs */}
-      <section className="py-10 sm:py-12 bg-[var(--canvas)] border-b border-[var(--border)]">
+      <section className="py-8 sm:py-12 bg-[var(--canvas)] border-b border-[var(--border)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-6">
             {study.metrics.map((metric) => (
               <div
                 key={metric.label}
-                className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)] space-y-1.5 shadow-sm"
+                className="p-4 sm:p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)] space-y-1 sm:space-y-1.5 shadow-sm"
               >
-                <div className="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)]">
+                <div className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-[var(--text-muted)]">
                   {metric.label}
                 </div>
-                <div className="text-2xl sm:text-3xl font-extrabold font-mono text-[var(--accent)]">
+                <div className="text-xl sm:text-3xl font-extrabold font-mono text-[var(--accent)]">
                   {metric.value}
                 </div>
                 <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
@@ -233,8 +233,8 @@ export default function PortfolioCaseDetailPage({ params }: PageProps) {
       </section>
 
       {/* 3. Interactive Live Proof + Challenge & Tech Stack */}
-      <section className="py-10 sm:py-12 lg:py-14 bg-[var(--surface)] border-b border-[var(--border)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+      <section className="py-8 sm:py-12 lg:py-14 bg-[var(--surface)] border-b border-[var(--border)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-start">
           {/* Interactive Proof Stage & Testimonial */}
           <div className="lg:col-span-7 space-y-6">
             <div>
@@ -265,21 +265,21 @@ export default function PortfolioCaseDetailPage({ params }: PageProps) {
           </div>
 
           {/* Right Column: Challenge + Technologies + Service Mapping */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="p-6 rounded-3xl bg-[var(--canvas)] border border-[var(--border)] space-y-3 shadow-sm">
+          <div className="lg:col-span-5 space-y-4 sm:space-y-6">
+            <div className="p-4 sm:p-6 rounded-2xl sm:rounded-3xl bg-[var(--canvas)] border border-[var(--border)] space-y-2.5 sm:space-y-3 shadow-sm">
               <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-amber-500">
                 <ShieldCheck className="w-4 h-4" />
                 <span>The Challenge</span>
               </div>
-              <h3 className="text-lg font-extrabold font-display text-[var(--text-primary)]">
+              <h3 className="text-base sm:text-lg font-extrabold font-display text-[var(--text-primary)]">
                 Business &amp; Engineering Problem Solved
               </h3>
-              <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
                 {study.challenge}
               </p>
             </div>
 
-            <div className="p-6 rounded-3xl bg-[var(--canvas)] border border-[var(--border)] space-y-4 shadow-sm">
+            <div className="p-4 sm:p-6 rounded-2xl sm:rounded-3xl bg-[var(--canvas)] border border-[var(--border)] space-y-3.5 sm:space-y-4 shadow-sm">
               <div className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--accent)]">
                 Stack &amp; Capabilities Deployed
               </div>
@@ -315,24 +315,24 @@ export default function PortfolioCaseDetailPage({ params }: PageProps) {
       </section>
 
       {/* 4. Execution Phases, Before/After Transformation & Company Visual Gallery */}
-      <section className="py-10 sm:py-12 lg:py-14 bg-[var(--canvas)] border-b border-[var(--border)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <section className="py-8 sm:py-12 lg:py-14 bg-[var(--canvas)] border-b border-[var(--border)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
           {/* Solution Execution Phases */}
-          <div className="space-y-6">
+          <div className="space-y-4 sm:space-y-6">
             <div className="max-w-2xl">
               <span className="text-xs font-mono font-bold uppercase tracking-widest text-[var(--accent)]">
                 Strategy &amp; Execution
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold font-display text-[var(--text-primary)] mt-1">
+              <h2 className="text-xl sm:text-3xl font-extrabold font-display text-[var(--text-primary)] mt-1">
                 How We Engineered &amp; Shipped It
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
               {study.solutionPhases.map((phase, idx) => (
                 <div
                   key={phase.title}
-                  className="p-6 sm:p-7 rounded-3xl bg-[var(--surface)] border border-[var(--border)] space-y-4 shadow-sm"
+                  className="p-4 sm:p-7 rounded-2xl sm:rounded-3xl bg-[var(--surface)] border border-[var(--border)] space-y-3 sm:space-y-4 shadow-sm"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[var(--accent)]">
@@ -440,8 +440,8 @@ export default function PortfolioCaseDetailPage({ params }: PageProps) {
       </section>
 
       {/* 5. Similar / Other Case Studies Navigation Strip */}
-      <section className="py-12 sm:py-16 bg-[var(--surface)] border-b border-[var(--border)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <section className="py-8 sm:py-16 bg-[var(--surface)] border-b border-[var(--border)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5 sm:space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <span className="text-xs font-mono font-bold uppercase tracking-widest text-[var(--accent)]">

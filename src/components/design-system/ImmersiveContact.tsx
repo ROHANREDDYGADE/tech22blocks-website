@@ -8,21 +8,21 @@ import ContactForm from '@/components/ContactForm';
 export default function ImmersiveContact() {
   return (
     <section 
-      className="relative py-10 sm:py-12 lg:py-14 bg-[var(--canvas)] text-[var(--text-primary)] overflow-hidden border-t border-[var(--border)] transition-colors duration-200"
+      className="relative py-8 sm:py-12 lg:py-14 bg-[var(--canvas)] text-[var(--text-primary)] overflow-hidden border-t border-[var(--border)] transition-colors duration-200"
       aria-label="Direct Engineering Consultation"
     >
       {/* Background Volumetric Flares */}
-      <div className="absolute inset-0 pointer-events-none">
+      <div className="hidden sm:block absolute inset-0 pointer-events-none">
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-[var(--accent)]/[0.04] rounded-full blur-[140px]" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* Simple Two-Column Layout: Direct Details + Contact Form */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-start">
+        {/* Two-Column Layout: Form first on Mobile (< lg), Direct Details Left + Form Right on Desktop (lg+) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-14 items-start">
           
-          {/* Left Column: Clean Direct Communication Channels */}
-          <div className="lg:col-span-5 space-y-4">
+          {/* Left Column on Desktop (Below Form on Mobile): Clean Direct Communication Channels */}
+          <div className="lg:col-span-5 order-2 lg:order-1 space-y-3 sm:space-y-4">
             
             <div>
               <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--accent)]">
@@ -101,8 +101,8 @@ export default function ImmersiveContact() {
 
           </div>
 
-          {/* Right Column: Clean Contact Form */}
-          <div className="lg:col-span-7">
+          {/* Right Column on Desktop (First on Mobile): Clean Contact Form */}
+          <div className="lg:col-span-7 order-1 lg:order-2">
             <ContactForm />
           </div>
 

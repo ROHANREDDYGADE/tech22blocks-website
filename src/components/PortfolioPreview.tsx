@@ -81,10 +81,10 @@ function PortfolioProjectCard({ study }: { study: PortfolioCaseStudy }) {
       </Link>
 
       {/* Structured Card Content Body */}
-      <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-5 relative z-10">
-        <div className="space-y-4">
+      <div className="p-4 sm:p-7 flex-1 flex flex-col justify-between gap-4 sm:gap-5 relative z-10">
+        <div className="space-y-3 sm:space-y-4">
           {/* Verified Client Logo + Location */}
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
             <ClientLogoBadge study={study} size="sm" />
             <span className="text-[11px] font-mono text-[var(--text-muted)] flex items-center gap-1">
               <MapPin className="w-3 h-3 text-[var(--accent)] flex-shrink-0" />
@@ -94,20 +94,20 @@ function PortfolioProjectCard({ study }: { study: PortfolioCaseStudy }) {
 
           {/* Headline + Summary */}
           <div>
-            <h3 className="text-lg sm:text-xl lg:text-[1.35rem] font-extrabold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors font-display tracking-tight leading-snug">
+            <h3 className="text-base sm:text-xl lg:text-[1.35rem] font-extrabold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors font-display tracking-tight leading-snug">
               <Link href={detailHref}>{study.headline}</Link>
             </h3>
-            <p className="mt-2 text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed line-clamp-3">
+            <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed line-clamp-2 sm:line-clamp-3">
               {study.shortDesc}
             </p>
           </div>
 
           {/* 3 Compact Measured Outcomes */}
-          <div className="grid grid-cols-3 gap-2 sm:gap-2.5 pt-1">
+          <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5 pt-1">
             {study.metrics.map((metric) => (
               <div
                 key={metric.label}
-                className="p-2.5 sm:p-3 rounded-xl bg-[var(--canvas)] border border-[var(--border)]"
+                className="p-2 sm:p-3 rounded-lg sm:rounded-xl bg-[var(--canvas)] border border-[var(--border)]"
               >
                 <div className="text-[11px] sm:text-xs font-extrabold font-mono text-[var(--accent)] truncate">
                   {metric.value}
@@ -182,31 +182,31 @@ export default function PortfolioPreview() {
   return (
     <section
       id="client-case-studies"
-      className="py-10 sm:py-12 lg:py-14 bg-[var(--canvas)] text-[var(--text-primary)] border-b border-[var(--border)] transition-colors duration-200"
+      className="py-8 sm:py-12 lg:py-14 bg-[var(--canvas)] text-[var(--text-primary)] border-b border-[var(--border)] transition-colors duration-200"
       aria-labelledby="portfolio-heading"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading + Filter Bar */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-8 sm:mb-10 gap-6">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-6 sm:mb-10 gap-4 sm:gap-6">
           <div className="max-w-2xl">
             <span className="heading-focus-underline text-xs font-mono font-bold uppercase tracking-widest text-[var(--accent)]">
               Verified Client Case Studies
             </span>
             <h2
               id="portfolio-heading"
-              className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--text-primary)] tracking-tight mt-3 font-display"
+              className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--text-primary)] tracking-tight mt-2.5 sm:mt-3 font-display"
             >
               <StaggeredText text="Real Clients." />{' '}
               <StaggeredText text="Measured Outcomes." isShimmer />
             </h2>
-            <p className="mt-3 sm:mt-4 text-sm sm:text-base text-[var(--text-muted)] font-normal">
+            <p className="mt-2.5 sm:mt-4 text-xs sm:text-base text-[var(--text-muted)] font-normal">
               Select any client card to open its full case study—complete with interactive proof demos, challenge breakdown, architecture strategy, and measured business outcomes.
             </p>
           </div>
 
           {/* Filter Pills */}
           <div
-            className="flex flex-wrap gap-2 p-1.5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] self-start lg:self-end"
+            className="flex flex-wrap gap-1.5 sm:gap-2 p-1 sm:p-1.5 rounded-xl sm:rounded-2xl bg-[var(--surface)] border border-[var(--border)] self-start lg:self-end"
             role="tablist"
             aria-label="Filter case studies by discipline"
           >
@@ -217,7 +217,7 @@ export default function PortfolioPreview() {
                 role="tab"
                 aria-selected={activeFilter === tab.id}
                 onClick={() => setActiveFilter(tab.id)}
-                className={`px-3.5 py-2 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer ${
+                className={`px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-mono font-bold transition-all cursor-pointer ${
                   activeFilter === tab.id
                     ? 'bg-[var(--accent)] text-white shadow-md'
                     : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-elevated)]'
@@ -230,14 +230,14 @@ export default function PortfolioPreview() {
         </div>
 
         {/* 2-Column Balanced Portfolio Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8">
           {filteredStudies.map((study) => (
             <PortfolioProjectCard key={study.slug} study={study} />
           ))}
         </div>
 
         {/* Bottom CTA Strip */}
-        <div className="mt-12 sm:mt-16 p-6 sm:p-8 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div className="mt-8 sm:mt-16 p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-6">
           <div>
             <h3 className="text-lg sm:text-xl font-bold text-[var(--text-primary)] font-display">
               Ready to Build Your Next Flagship Case Study?

@@ -13,15 +13,15 @@ export default function CaseStudiesSection() {
   return (
     <section
       id="case-studies"
-      className="relative pt-10 sm:pt-12 pb-8 sm:pb-10 bg-[var(--surface-elevated)] text-[var(--text-primary)] border-t border-[var(--border)] overflow-x-clip transition-colors duration-200"
+      className="relative pt-8 sm:pt-12 pb-6 sm:pb-10 bg-[var(--surface-elevated)] text-[var(--text-primary)] border-t border-[var(--border)] overflow-x-clip transition-colors duration-200"
       aria-labelledby="case-studies-heading"
     >
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-7 lg:mb-9">
-          <div className="mb-3">
-            <span className="heading-focus-underline text-sm sm:text-base font-bold uppercase tracking-wider font-mono text-[var(--accent)]">
+        <div className="text-center max-w-3xl mx-auto mb-5 sm:mb-7 lg:mb-9">
+          <div className="mb-2 sm:mb-3">
+            <span className="heading-focus-underline text-xs sm:text-base font-bold uppercase tracking-wider font-mono text-[var(--accent)]">
               Case Studies
             </span>
           </div>
@@ -29,18 +29,18 @@ export default function CaseStudiesSection() {
           <div>
             <h2
               id="case-studies-heading"
-              className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--text-primary)] tracking-[-0.03em] leading-[1.15] cursor-default"
+              className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--text-primary)] tracking-[-0.03em] leading-[1.15] cursor-default"
             >
               <StaggeredText text="Our latest" />{' '}
               <StaggeredText text="Case Studies" isShimmer />
             </h2>
           </div>
-          <p className="mt-4 sm:mt-5 text-sm sm:text-base lg:text-lg text-[var(--text-muted)] leading-relaxed font-normal">
+          <p className="mt-2.5 sm:mt-5 text-sm sm:text-base lg:text-lg text-[var(--text-muted)] leading-relaxed font-normal">
             Explore real production launches and measurable SEO &amp; GEO transformations shipped for startups, healthcare leaders, and D2C brands.
           </p>
         </div>
 
-        {/* Responsive Sticky Stacking Cards Deck (Tuned for both Mobile & Desktop Viewports) */}
+        {/* Responsive Sticky Stacking Cards Deck (Sticky Stack on Mobile, Tablet & Desktop) */}
         <div className="relative pb-6 sm:pb-8 space-y-5 sm:space-y-8">
           {PORTFOLIO_CASE_STUDIES.map((study, idx) => (
             <article
@@ -57,7 +57,7 @@ export default function CaseStudiesSection() {
                 {/* Visual Preview Panel: Compact Top Banner on Mobile, Full Side Stage on Desktop */}
                 <Link
                   href={`/portfolio/${study.slug}/`}
-                  className="lg:col-span-5 lg:order-2 relative h-44 sm:h-56 lg:h-auto lg:min-h-[390px] bg-slate-950 overflow-hidden block"
+                  className="lg:col-span-5 lg:order-2 relative h-36 sm:h-56 lg:h-auto lg:min-h-[390px] bg-slate-950 overflow-hidden block"
                   aria-label={`Inspect ${study.client} case study`}
                 >
                   <Image
@@ -84,29 +84,29 @@ export default function CaseStudiesSection() {
                 </Link>
 
                 {/* Content Column */}
-                <div className="lg:col-span-7 lg:order-1 p-5 sm:p-7 lg:p-10 flex flex-col justify-between gap-4 sm:gap-5">
-                  <div className="space-y-3 sm:space-y-4">
+                <div className="lg:col-span-7 lg:order-1 p-4 sm:p-7 lg:p-10 flex flex-col justify-between gap-3 sm:gap-5">
+                  <div className="space-y-2.5 sm:space-y-4">
                     {/* Top Row: Real Client Logo + Category Pill */}
-                    <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
                       <div
-                        className={`inline-flex items-center h-12 sm:h-14 px-4 rounded-xl border ${
+                        className={`inline-flex items-center h-10 sm:h-14 px-3 sm:px-4 rounded-xl border ${
                           study.logoNeedsLightPill
                             ? 'bg-white/95 border-slate-200 shadow-2xs'
                             : 'bg-[var(--surface-elevated)] border-[var(--border)]'
                         }`}
                       >
-                        <div className="relative h-9 sm:h-10 w-40 sm:w-48">
+                        <div className="relative h-7 sm:h-10 w-32 sm:w-48">
                           <ClientLogoImage study={study} sizes="200px" />
                         </div>
                       </div>
 
-                      <span className="px-2.5 sm:px-3 py-1 rounded-md bg-[var(--accent)]/10 border border-[var(--accent)]/20 text-[10px] sm:text-xs font-mono font-semibold uppercase tracking-wider text-[var(--accent)]">
+                      <span className="px-2 sm:px-3 py-0.5 sm:py-1 rounded-md bg-[var(--accent)]/10 border border-[var(--accent)]/20 text-[10px] sm:text-xs font-mono font-semibold uppercase tracking-wider text-[var(--accent)]">
                         {study.category}
                       </span>
                     </div>
 
                     {/* Title linking directly to Dedicated Portfolio Case Study Page */}
-                    <h3 className="text-lg sm:text-2xl lg:text-[1.65rem] font-extrabold text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors leading-snug font-display">
+                    <h3 className="text-base sm:text-2xl lg:text-[1.65rem] font-extrabold text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors leading-snug font-display">
                       <Link href={`/portfolio/${study.slug}/`}>
                         {study.client}: {study.headline}
                       </Link>
@@ -118,16 +118,16 @@ export default function CaseStudiesSection() {
                     </p>
 
                     {/* Key Outcomes Highlights */}
-                    <div className="grid grid-cols-3 gap-2 sm:gap-3 pt-1">
+                    <div className="grid grid-cols-3 gap-1.5 sm:gap-3 pt-1">
                       {study.metrics.map((metric) => (
                         <div
                           key={metric.label}
-                          className="p-2.5 sm:p-3 rounded-xl bg-[var(--canvas)] border border-[var(--border)]"
+                          className="p-2 sm:p-3 rounded-lg sm:rounded-xl bg-[var(--canvas)] border border-[var(--border)]"
                         >
                           <div className="text-[11px] sm:text-sm font-extrabold font-mono text-[var(--accent)] truncate">
                             {metric.value}
                           </div>
-                          <div className="text-[10px] sm:text-[11px] text-[var(--text-muted)] truncate mt-0.5">
+                          <div className="text-[9.5px] sm:text-[11px] text-[var(--text-muted)] truncate mt-0.5">
                             {metric.label}
                           </div>
                         </div>

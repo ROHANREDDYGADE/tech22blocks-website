@@ -125,14 +125,14 @@ export function SingleCounter({
 
 export default function AnimatedStatsStrip() {
   return (
-    <div className="w-full mt-10 pt-8 border-t border-[var(--border)]">
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+    <div className="w-full mt-6 sm:mt-10 pt-5 sm:pt-8 border-t border-[var(--border)]">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-8">
         {COMPANY_STATS.map((stat) => (
           <div 
             key={stat.id}
-            className="flex flex-col p-4 sm:p-5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-sm hover:border-[var(--accent)] transition-all duration-300 group"
+            className="flex flex-col p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-sm hover:border-[var(--accent)] transition-all duration-300 group"
           >
-            <div className="text-3xl sm:text-4xl lg:text-5xl text-[var(--accent)] font-extrabold mb-1">
+            <div className="text-2xl sm:text-4xl lg:text-5xl text-[var(--accent)] font-extrabold mb-0.5 sm:mb-1">
               <SingleCounter
                 value={stat.value}
                 decimals={stat.decimals}
@@ -140,11 +140,11 @@ export default function AnimatedStatsStrip() {
                 suffix={stat.suffix}
               />
             </div>
-            <div className="text-sm font-semibold text-[var(--text-primary)]">
+            <div className="text-xs sm:text-sm font-semibold text-[var(--text-primary)]">
               {stat.label}
             </div>
             {stat.description && (
-              <div className="text-xs text-[var(--text-muted)] mt-0.5 line-clamp-1">
+              <div className="text-[11px] sm:text-xs text-[var(--text-muted)] mt-0.5 line-clamp-1">
                 {stat.description}
               </div>
             )}

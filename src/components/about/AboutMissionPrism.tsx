@@ -49,11 +49,11 @@ export default function AboutMissionPrism() {
   ];
 
   return (
-    <section className="relative py-10 sm:py-14 lg:py-16 bg-[var(--canvas)] text-[var(--text-primary)] border-b border-[var(--border)] overflow-hidden transition-colors duration-200">
+    <section className="relative py-8 sm:py-14 lg:py-16 bg-[var(--canvas)] text-[var(--text-primary)] border-b border-[var(--border)] overflow-hidden transition-colors duration-200">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
         
         {/* Section Header */}
-        <div className="max-w-2xl mx-auto mb-6 sm:mb-8">
+        <div className="max-w-2xl mx-auto mb-4 sm:mb-8">
           <div>
             <span className="heading-focus-underline text-xs font-mono font-semibold uppercase tracking-wider text-[var(--accent)]">
               Core Philosophy
@@ -114,7 +114,7 @@ export default function AboutMissionPrism() {
 
         {/* Tab Controls (Modeled after SVSS ab-prism-tabs, pauses auto-cycle on hover) */}
         <div
-          className="mt-8 inline-flex items-center gap-1.5 sm:gap-2 p-1.5 rounded-full bg-[var(--surface-elevated)] border border-[var(--border)] shadow-sm"
+          className="mt-5 sm:mt-8 inline-flex items-center gap-1 sm:gap-2 p-1 sm:p-1.5 rounded-full bg-[var(--surface-elevated)] border border-[var(--border)] shadow-sm"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
@@ -125,7 +125,7 @@ export default function AboutMissionPrism() {
                 key={i}
                 type="button"
                 onClick={() => setActiveFace(i)}
-                className={`min-h-[40px] px-4 sm:px-6 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
+                className={`min-h-[36px] sm:min-h-[40px] px-3.5 sm:px-6 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
                   isSelected
                     ? 'bg-[var(--accent)] text-white shadow-sm'
                     : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface)]'

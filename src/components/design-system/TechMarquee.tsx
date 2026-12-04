@@ -135,17 +135,17 @@ export default function TechMarquee() {
   const duplicatedItems = [...MARQUEE_TECH_ITEMS, ...MARQUEE_TECH_ITEMS];
 
   return (
-    <div className="w-full relative overflow-hidden py-4 my-6">
+    <div className="w-full relative overflow-hidden py-2 sm:py-4 my-2 sm:my-6">
       {/* Left/Right Edge Fades for subtle smooth fade effect */}
-      <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-r from-[var(--canvas)] to-transparent z-10 pointer-events-none" />
-      <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-l from-[var(--canvas)] to-transparent z-10 pointer-events-none" />
+      <div className="absolute left-0 top-0 bottom-0 w-8 sm:w-28 bg-gradient-to-r from-[var(--canvas)] to-transparent z-10 pointer-events-none" />
+      <div className="absolute right-0 top-0 bottom-0 w-8 sm:w-28 bg-gradient-to-l from-[var(--canvas)] to-transparent z-10 pointer-events-none" />
 
       {/* Marquee Track */}
-      <div className="flex w-max space-x-4 animate-marquee hover:[animation-play-state:paused]">
+      <div className="flex w-max space-x-3 sm:space-x-4 animate-marquee hover:[animation-play-state:paused]">
         {duplicatedItems.map((item, idx) => (
           <div
             key={`${item.name}-${idx}`}
-            className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] shadow-sm hover:border-[var(--accent)] hover:shadow-md transition-all duration-200 cursor-pointer flex-shrink-0"
+            className="flex items-center gap-2.5 sm:gap-3 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] shadow-sm hover:border-[var(--accent)] hover:shadow-md transition-all duration-200 cursor-pointer flex-shrink-0"
           >
             <div className="w-8 h-8 rounded-lg bg-[var(--surface-elevated)] flex items-center justify-center flex-shrink-0">
               {item.svg ? (

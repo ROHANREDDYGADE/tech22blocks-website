@@ -11,14 +11,14 @@ import { getAssetUrl } from '@/utils/assets';
 export default function HeroSection() {
   return (
     <section 
-      className="relative min-h-[100dvh] lg:h-[100dvh] w-full flex items-center justify-center bg-[var(--canvas)] text-[var(--text-primary)] overflow-hidden pt-[72px] pb-8 transition-colors duration-200"
+      className="relative md:min-h-[100dvh] lg:h-[100dvh] w-full flex items-center justify-center bg-[var(--canvas)] text-[var(--text-primary)] overflow-hidden pt-[88px] pb-8 md:pt-[72px] md:pb-8 transition-colors duration-200"
       aria-label="Tech22Blocks Corporate Hero"
     >
       {/* Background Volumetric Vignette & Precision Grid */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         {/* Soft Ambient Radial Flares */}
-        <div className="absolute top-1/4 left-1/4 w-[600px] max-w-full h-[500px] bg-sky-500/[0.08] rounded-full blur-[140px] transform-gpu pointer-events-none" />
-        <div className="absolute top-1/3 right-1/4 w-[550px] max-w-full h-[550px] bg-[var(--accent)]/[0.12] rounded-full blur-[150px] transform-gpu pointer-events-none" />
+        <div className="hidden sm:block absolute top-1/4 left-1/4 w-[600px] max-w-full h-[500px] bg-sky-500/[0.08] rounded-full blur-[140px] transform-gpu pointer-events-none" />
+        <div className="hidden sm:block absolute top-1/3 right-1/4 w-[550px] max-w-full h-[550px] bg-[var(--accent)]/[0.12] rounded-full blur-[150px] transform-gpu pointer-events-none" />
 
         {/* Micro-Grid with Radial Mask */}
         <div 
@@ -36,15 +36,15 @@ export default function HeroSection() {
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 lg:gap-10 items-center">
           
           {/* Left Column: Premium Architectural Typography */}
-          <div className="md:col-span-7 space-y-8 lg:space-y-9">
+          <div className="md:col-span-7 space-y-5 md:space-y-8 lg:space-y-9">
 
             {/* Core Typography with Stagger and Clean Leading */}
-            <div className="space-y-5 group/heading">
+            <div className="space-y-3 md:space-y-5 group/heading">
               <h1 
-                className="font-extrabold text-[var(--text-primary)] tracking-[-0.035em] leading-[1.12] cursor-default text-4xl sm:text-6xl lg:text-7xl xl:text-[4.75rem]"
+                className="font-extrabold text-[var(--text-primary)] tracking-[-0.035em] leading-[1.1] sm:leading-[1.12] cursor-default text-[2.15rem] sm:text-6xl lg:text-7xl xl:text-[4.75rem]"
               >
                 <span className="block lg:whitespace-nowrap">
                   <StaggeredText text="Engineering software" interactiveHover />
@@ -54,21 +54,21 @@ export default function HeroSection() {
                 </span>
               </h1>
 
-              <p className="text-2xl sm:text-3xl lg:text-[2rem] font-semibold text-[var(--text-primary)]/90 tracking-[-0.02em] leading-snug cursor-default">
+              <p className="text-lg sm:text-3xl lg:text-[2rem] font-semibold text-[var(--text-primary)]/90 tracking-[-0.02em] leading-snug cursor-default">
                 From ambitious ideas to enterprise-scale solutions.
               </p>
             </div>
 
             {/* Narrative */}
-            <p className="text-lg sm:text-xl text-[var(--text-muted)] leading-relaxed max-w-2xl font-medium">
+            <p className="text-sm sm:text-xl text-[var(--text-muted)] leading-relaxed max-w-2xl font-medium">
               We build proprietary technology products and develop tailored digital solutions that help businesses solve real-world challenges and move forward with confidence.
             </p>
 
             {/* Action Buttons with 180ms Hover Lift & Hard Offset Shadow */}
-            <div className="pt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            <div className="pt-1 sm:pt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
               <Link
                 href="/contact/"
-                className="inline-flex items-center justify-center px-9 py-4 sm:py-4.5 text-xs sm:text-sm font-bold uppercase tracking-wider font-mono text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] rounded-xl shadow-[0_4px_20px_rgba(10,133,177,0.45)] btn-offset group"
+                className="inline-flex items-center justify-center px-6 py-3.5 sm:px-9 sm:py-4.5 text-xs sm:text-sm font-bold uppercase tracking-wider font-mono text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] rounded-xl shadow-[0_4px_20px_rgba(10,133,177,0.45)] btn-offset group"
               >
                 <span>Discuss Your Project</span>
                 <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-200 group-hover:translate-x-1" />
@@ -76,7 +76,7 @@ export default function HeroSection() {
 
               <Link
                 href="/services/"
-                className="inline-flex items-center justify-center px-9 py-4 sm:py-4.5 text-xs sm:text-sm font-bold uppercase tracking-wider font-mono text-[var(--text-primary)] bg-[var(--surface-elevated)] hover:bg-[var(--surface)] border border-[var(--border)] rounded-xl shadow-sm btn-offset"
+                className="inline-flex items-center justify-center px-6 py-3.5 sm:px-9 sm:py-4.5 text-xs sm:text-sm font-bold uppercase tracking-wider font-mono text-[var(--text-primary)] bg-[var(--surface-elevated)] hover:bg-[var(--surface)] border border-[var(--border)] rounded-xl shadow-sm btn-offset"
               >
                 <span>Explore Our Capabilities</span>
               </Link>
@@ -85,16 +85,16 @@ export default function HeroSection() {
           </div>
 
           {/* Right Column: Interactive Rotating 3D Woven Star Engine (All Screens) */}
-          <div className="md:col-span-5 flex justify-center relative mt-2 md:mt-0">
+          <div className="md:col-span-5 flex justify-center relative mt-1 md:mt-0">
             {/* Soft Ambient Aura */}
             <div
-              className="w-[220px] h-[220px] md:w-[320px] md:h-[320px] lg:w-[480px] lg:h-[480px] absolute bg-sky-500/[0.12] rounded-full blur-[90px] pointer-events-none"
+              className="w-[170px] h-[170px] md:w-[320px] md:h-[320px] lg:w-[480px] lg:h-[480px] absolute bg-sky-500/[0.12] rounded-full blur-[90px] pointer-events-none"
               aria-hidden="true"
             />
 
             {/* Interactive Rotating Star Engine */}
-            <div className="relative z-10 w-full max-w-[230px] h-[230px] md:max-w-[320px] md:h-[320px] lg:max-w-[480px] lg:h-[480px] flex items-center justify-center">
-              <Star3DEngine size={220} interactive={true} autoRotateSpeed={36} showCoordinates={false} className="md:hidden" />
+            <div className="relative z-10 w-full max-w-[176px] h-[176px] md:max-w-[320px] md:h-[320px] lg:max-w-[480px] lg:h-[480px] flex items-center justify-center">
+              <Star3DEngine size={168} interactive={true} autoRotateSpeed={36} showCoordinates={false} className="md:hidden" />
               <Star3DEngine size={320} interactive={true} autoRotateSpeed={36} className="hidden md:flex lg:hidden" />
               <Star3DEngine size={460} interactive={true} autoRotateSpeed={36} className="hidden lg:flex" />
             </div>

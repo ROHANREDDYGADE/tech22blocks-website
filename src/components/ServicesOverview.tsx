@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, Sparkles, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Sparkles, CheckCircle2, ChevronDown } from 'lucide-react';
 import { getAssetUrl } from '@/utils/assets';
 import { StaggeredText } from '@/components/design-system/KineticTypography';
 
@@ -238,33 +238,35 @@ const SERVICES_DATA: ServiceItem[] = [
 ];
 
 export default function ServicesOverview() {
+  const [showAllMobile, setShowAllMobile] = useState(false);
+
   return (
     <section 
       id="services-overview"
-      className="relative py-10 sm:py-12 lg:py-14 bg-[var(--surface-elevated)] text-[var(--text-primary)] border-t border-[var(--border)] transition-colors duration-200 overflow-hidden"
+      className="relative py-8 sm:py-12 lg:py-14 bg-[var(--surface-elevated)] text-[var(--text-primary)] border-t border-[var(--border)] transition-colors duration-200 overflow-hidden"
       aria-labelledby="services-heading"
     >
       {/* Ambient Radial Vignette */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[450px] bg-[var(--accent)]/[0.05] rounded-full blur-[140px] pointer-events-none" />
+      <div className="hidden sm:block absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[450px] bg-[var(--accent)]/[0.05] rounded-full blur-[140px] pointer-events-none" />
 
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header (SVSS Style Eyebrow + Crisp Typography) */}
-        <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-8">
-          <div className="mb-3">
+        <div className="text-center max-w-3xl mx-auto mb-5 sm:mb-8">
+          <div className="mb-2 sm:mb-3">
             <span className="heading-focus-underline text-xs sm:text-sm font-bold uppercase tracking-wider font-mono text-[var(--accent)]">
               Our Services
             </span>
           </div>
 
           <div>
-            <h2 id="services-heading" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--text-primary)] tracking-[-0.03em] leading-tight cursor-default">
+            <h2 id="services-heading" className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--text-primary)] tracking-[-0.03em] leading-tight cursor-default">
               <StaggeredText text="How We Can" />{' '}
               <StaggeredText text="Help You" isShimmer />
             </h2>
           </div>
-          <p className="mt-4 text-base sm:text-lg text-[var(--text-muted)] leading-relaxed font-normal">
+          <p className="mt-2.5 sm:mt-4 text-sm sm:text-lg text-[var(--text-muted)] leading-relaxed font-normal">
             End-to-end software engineering and organic growth capabilities tailored for ambitious product founders, modern businesses, and enterprise systems.
           </p>
         </div>
@@ -274,13 +276,14 @@ export default function ServicesOverview() {
             - Tablet (md): 2 columns (2+2+2) + full-width 7th featured card
             - Medium Desktop (lg): 3 cols (3+3) + centered wide 7th card
             - Large Desktop (xl+): 4 cards in Row 1 + 3 cards centered in Row 2 */}
-        <div className="flex flex-wrap justify-center gap-6 sm:gap-7">
+        <div className="flex flex-wrap justify-center gap-4 sm:gap-7">
           {SERVICES_DATA.map((service, idx) => {
             const isSeventh = idx === SERVICES_DATA.length - 1;
+            const hideOnCompactMobile = !showAllMobile && idx >= 3;
             return (
             <div
               key={service.id}
-              className={`group card-surface p-6 sm:p-7 flex flex-col justify-between hover:border-[var(--accent)] hover:shadow-2xl transition-all duration-500 ease-out relative rounded-tl-[26px] rounded-bl-[26px] rounded-br-[30px] rounded-tr-[10px] overflow-hidden hover:-translate-y-2 cursor-pointer w-full ${
+              className={`group card-surface p-4 sm:p-7 ${hideOnCompactMobile ? 'hidden sm:flex' : 'flex'} flex-col justify-between hover:border-[var(--accent)] hover:shadow-2xl transition-all duration-500 ease-out relative rounded-[20px] sm:rounded-tl-[26px] sm:rounded-bl-[26px] sm:rounded-br-[30px] sm:rounded-tr-[10px] overflow-hidden hover:-translate-y-2 cursor-pointer w-full ${
                 isSeventh
                   ? 'md:w-full lg:w-[calc(50%-14px)] xl:w-[calc(25%-21px)]'
                   : 'md:w-[calc(50%-14px)] lg:w-[calc(33.333%-19px)] xl:w-[calc(25%-21px)]'
@@ -314,18 +317,18 @@ export default function ServicesOverview() {
 
               <div className="relative z-10 flex-1 flex flex-col">
                 {/* Top Row: Icon Container + Monospace Index Capsule */}
-                <div className="flex items-center justify-between mb-6">
+                <div className="flex items-center justify-between mb-3.5 sm:mb-6">
                   
                   {/* Interactive Colored Icon Vessel (matching Why Tech22Blocks palette) */}
-                  <div className="w-16 h-16 p-2.5 rounded-2xl bg-[var(--accent)]/[0.08] dark:bg-slate-800/90 border border-[var(--accent)]/25 flex items-center justify-center transition-all duration-400 group-hover:scale-110 group-hover:border-[var(--accent)] group-hover:shadow-[0_0_24px_rgba(10,133,177,0.3)] shadow-sm relative overflow-hidden">
+                  <div className="w-12 h-12 sm:w-16 sm:h-16 p-2 sm:p-2.5 rounded-xl sm:rounded-2xl bg-[var(--accent)]/[0.08] dark:bg-slate-800/90 border border-[var(--accent)]/25 flex items-center justify-center transition-all duration-400 group-hover:scale-110 group-hover:border-[var(--accent)] group-hover:shadow-[0_0_24px_rgba(10,133,177,0.3)] shadow-sm relative overflow-hidden">
                     <div className={`absolute inset-0 bg-gradient-to-br ${service.accentGradient} opacity-0 group-hover:opacity-15 transition-opacity duration-300`} />
-                    <div className="relative z-10 transition-transform duration-300 group-hover:scale-105">
+                    <div className="relative z-10 scale-75 sm:scale-100 transition-transform duration-300 group-hover:scale-105">
                       {service.iconSvg}
                     </div>
                   </div>
                   
                   {/* Status & Glowing Number Capsule */}
-                  <div className="flex items-center gap-2 pr-2">
+                  <div className="flex items-center gap-2 pr-1 sm:pr-2">
                     {service.isComingSoon ? (
                       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-[10px] font-mono tracking-wider text-amber-500 uppercase font-bold">
                         <Sparkles className="w-3 h-3 text-amber-500" />
@@ -334,31 +337,31 @@ export default function ServicesOverview() {
                     ) : null}
 
                     {/* Number Badge: Inverts to glowing gradient on hover */}
-                    <span className={`text-xs font-mono font-bold px-3 py-1 rounded-full border border-[var(--border)] text-[var(--text-muted)] transition-all duration-300 bg-[var(--surface-elevated)] group-hover:text-white group-hover:border-transparent group-hover:shadow-md group-hover:bg-gradient-to-r ${service.accentGradient}`}>
+                    <span className={`text-xs font-mono font-bold px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full border border-[var(--border)] text-[var(--text-muted)] transition-all duration-300 bg-[var(--surface-elevated)] group-hover:text-white group-hover:border-transparent group-hover:shadow-md group-hover:bg-gradient-to-r ${service.accentGradient}`}>
                       {service.code}
                     </span>
                   </div>
                 </div>
 
                 {/* Service Category */}
-                <span className="text-[11px] font-mono uppercase tracking-wider text-[var(--accent)] font-bold block mb-1.5 transition-colors group-hover:text-[var(--accent-light)]">
+                <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-[var(--accent)] font-bold block mb-1 sm:mb-1.5 transition-colors group-hover:text-[var(--accent-light)]">
                   {service.category}
                 </span>
 
                 {/* Service Title */}
-                <h3 className="text-xl sm:text-2xl xl:text-[1.3rem] font-bold text-[var(--text-primary)] mb-3 leading-snug group-hover:text-[var(--accent)] transition-colors font-display">
+                <h3 className="text-lg sm:text-2xl xl:text-[1.3rem] font-bold text-[var(--text-primary)] mb-1.5 sm:mb-3 leading-snug group-hover:text-[var(--accent)] transition-colors font-display">
                   <Link href={service.href} className="hover:underline">
                     {service.title}
                   </Link>
                 </h3>
 
                 {/* Short Description */}
-                <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed mb-6 line-clamp-2">
+                <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed mb-3.5 sm:mb-6 line-clamp-2">
                   {service.shortDesc}
                 </p>
 
-                {/* Key Deliverables / Points with Interactive Hover Micro-Interactions */}
-                <ul className="space-y-2.5 mb-8">
+                {/* Key Deliverables / Points (Full boxes on sm+, concise tags hidden on compact mobile cards to keep scroll light) */}
+                <ul className="hidden sm:block space-y-2.5 mb-8">
                   {service.features.map((feat, idx) => (
                     <li
                       key={idx}
@@ -372,10 +375,10 @@ export default function ServicesOverview() {
               </div>
 
               {/* Luminous Shimmer Explore Service Button with Left-to-Right Continuous Shimmer */}
-              <div className="pt-5 border-t border-[var(--border)] relative z-10 mt-auto">
+              <div className="pt-3 sm:pt-5 border-t border-[var(--border)] relative z-10 mt-auto">
                 <Link 
                   href={service.href}
-                  className={`relative w-full min-h-[60px] inline-flex items-center justify-between gap-3 px-5 py-3 rounded-xl text-xs sm:text-sm font-bold text-white text-left leading-snug transition-all duration-300 btn-shimmer-sweep shadow-sm hover:shadow-lg hover:-translate-y-0.5 group/btn overflow-hidden bg-gradient-to-r ${service.accentGradient}`}
+                  className={`relative w-full min-h-[46px] sm:min-h-[60px] inline-flex items-center justify-between gap-3 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-bold text-white text-left leading-snug transition-all duration-300 btn-shimmer-sweep shadow-sm hover:shadow-lg hover:-translate-y-0.5 group/btn overflow-hidden bg-gradient-to-r ${service.accentGradient}`}
                 >
                   <span className="relative z-10 font-display">
                     {service.ctaLabel || `Explore ${service.title}`}
@@ -387,6 +390,18 @@ export default function ServicesOverview() {
             </div>
             );
           })}
+        </div>
+
+        {/* Mobile Expand Toggle so users can explore all 7 without an oversized vertical scroll */}
+        <div className="mt-5 flex sm:hidden justify-center">
+          <button
+            type="button"
+            onClick={() => setShowAllMobile(!showAllMobile)}
+            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-wider font-mono text-[var(--text-primary)] bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] shadow-sm transition-all cursor-pointer"
+          >
+            <span>{showAllMobile ? 'Show Fewer Services' : 'View All 07 Official Services (4 More)'}</span>
+            <ChevronDown className={`w-4 h-4 text-[var(--accent)] transition-transform duration-200 ${showAllMobile ? 'rotate-180' : ''}`} />
+          </button>
         </div>
 
       </div>

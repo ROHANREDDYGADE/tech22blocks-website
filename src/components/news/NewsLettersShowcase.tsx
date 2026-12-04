@@ -132,36 +132,36 @@ export default function NewsLettersShowcase() {
   return (
     <>
       {/* 1. Classic Official Corporate Letterhead Hero (Pure Typographic Architecture — Zero Images) */}
-      <section className="relative bg-[var(--surface)] text-[var(--text-primary)] pt-28 sm:pt-32 pb-12 sm:pb-16 border-b border-[var(--border)] overflow-hidden transition-colors duration-200">
+      <section className="relative bg-[var(--surface)] text-[var(--text-primary)] pt-24 pb-8 sm:pt-32 sm:pb-16 border-b border-[var(--border)] overflow-hidden transition-colors duration-200">
         {/* Crisp top architectural divider line */}
         <div
           aria-hidden="true"
           className="absolute inset-x-0 top-[72px] h-px bg-gradient-to-r from-transparent via-[#007FA2]/40 dark:via-[#38BDF8]/40 to-transparent"
         />
 
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-6">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-4 sm:space-y-6">
           {/* Formal Entity Kicker Bar */}
-          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] font-mono uppercase tracking-[0.22em] text-[#007FA2] dark:text-[#38BDF8] font-bold">
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.2em] sm:tracking-[0.22em] text-[#007FA2] dark:text-[#38BDF8] font-bold">
             <span>{COMPANY.legalName}</span>
             <span aria-hidden="true" className="text-[var(--border)]">&bull;</span>
             <span className="text-[var(--text-muted)]">Official Communications</span>
           </div>
 
-          <div className="w-16 h-0.5 bg-[#007FA2] dark:bg-[#38BDF8] mx-auto rounded-full" />
+          <div className="w-14 sm:w-16 h-0.5 bg-[#007FA2] dark:bg-[#38BDF8] mx-auto rounded-full" />
 
           {/* Main Formal Headline */}
-          <h1 className="text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight leading-[1.1] text-[var(--text-primary)] font-display">
+          <h1 className="text-[2rem] leading-[1.1] sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-[var(--text-primary)] font-display">
             <StaggeredText text="News &" />{' '}
             <StaggeredText text="Corporate Letters" isShimmer />
           </h1>
 
           {/* Concise Executive Lead */}
-          <p className="text-base sm:text-lg lg:text-xl text-[var(--text-muted)] font-normal leading-relaxed max-w-3xl mx-auto">
+          <p className="text-sm sm:text-lg lg:text-xl text-[var(--text-muted)] font-normal leading-relaxed max-w-3xl mx-auto">
             Formal annual letters from corporate leadership, product R&amp;D disclosures, and statutory announcements — organized clearly for clients, teammates, and stakeholders.
           </p>
 
           {/* Formal Entity Ledger Row */}
-          <div className="pt-2 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-mono text-[var(--text-muted)] border-y border-[var(--border)] py-3.5 max-w-3xl mx-auto">
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-6 gap-y-1.5 sm:gap-y-2 text-[11px] sm:text-xs font-mono text-[var(--text-muted)] border-y border-[var(--border)] py-2.5 sm:py-3.5 max-w-3xl mx-auto">
             <span className="inline-flex items-center gap-1.5 text-[var(--text-primary)]">
               <ShieldCheck className="w-3.5 h-3.5 text-[#007FA2] dark:text-[#38BDF8]" />
               <span>Est. January 2025</span>
@@ -173,11 +173,11 @@ export default function NewsLettersShowcase() {
           </div>
 
           {/* Official Actions */}
-          <div className="pt-2 flex flex-wrap items-center justify-center gap-3.5">
+          <div className="pt-1 sm:pt-2 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-2.5 sm:gap-3.5">
             <button
               type="button"
               onClick={() => setActiveRelease(annualLetterItem)}
-              className="btn-offset inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-xs font-mono font-bold uppercase tracking-wider text-white bg-[#007FA2] hover:bg-[#0A6E8F] dark:bg-[#0A85B1] dark:hover:bg-[#0EA5E9] shadow-md transition-all cursor-pointer"
+              className="btn-offset inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl text-xs font-mono font-bold uppercase tracking-wider text-white bg-[#007FA2] hover:bg-[#0A6E8F] dark:bg-[#0A85B1] dark:hover:bg-[#0EA5E9] shadow-md transition-all cursor-pointer"
             >
               <FileText className="w-4 h-4" />
               <span>Read 2026 Annual Letter</span>
@@ -186,7 +186,7 @@ export default function NewsLettersShowcase() {
 
             <a
               href="#official-dispatches"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-xs font-mono font-semibold uppercase tracking-wider text-[var(--text-primary)] bg-[var(--canvas)] hover:bg-[var(--surface-elevated)] border border-[var(--border)] hover:border-[#007FA2] dark:hover:border-[#38BDF8] transition-all"
+              className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl text-xs font-mono font-semibold uppercase tracking-wider text-[var(--text-primary)] bg-[var(--canvas)] hover:bg-[var(--surface-elevated)] border border-[var(--border)] hover:border-[#007FA2] dark:hover:border-[#38BDF8] transition-all"
             >
               <span>Filter By Audience</span>
               <ArrowDownRight className="w-4 h-4 text-[#007FA2] dark:text-[#38BDF8]" />
@@ -198,16 +198,16 @@ export default function NewsLettersShowcase() {
       {/* 2. Dual Filter Bar (Intended Audience + Release Category) & Dispatches */}
       <section
         id="official-dispatches"
-        className="py-10 sm:py-12 lg:py-14 bg-[var(--canvas)] text-[var(--text-primary)] border-b border-[var(--border)] transition-colors duration-200"
+        className="py-8 sm:py-12 lg:py-14 bg-[var(--canvas)] text-[var(--text-primary)] border-b border-[var(--border)] transition-colors duration-200"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-10">
           {/* Header */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
             <div>
               <span className="heading-focus-underline text-xs font-mono font-bold uppercase tracking-widest text-[var(--accent)]">
                 Corporate Newsroom
               </span>
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-[var(--text-primary)] tracking-tight leading-[1.15] mt-2.5 font-display">
+              <h2 className="text-2xl sm:text-4xl font-extrabold text-[var(--text-primary)] tracking-tight leading-[1.15] mt-2 sm:mt-2.5 font-display">
                 <StaggeredText text="Official Letters &" />{' '}
                 <StaggeredText text="Announcements" isShimmer />
               </h2>
@@ -218,14 +218,14 @@ export default function NewsLettersShowcase() {
           </div>
 
           {/* Unified Filter Panel (Audience + Category) */}
-          <div className="p-4 sm:p-5 rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-sm space-y-4">
+          <div className="p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-sm space-y-3 sm:space-y-4">
             {/* Filter 1: Intended Audience */}
-            <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[var(--text-primary)] sm:w-44 flex-shrink-0">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+              <div className="flex items-center gap-2 text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider text-[var(--text-primary)] sm:w-44 flex-shrink-0">
                 <Users className="w-4 h-4 text-[#007FA2] dark:text-[#38BDF8]" />
                 <span>Intended For:</span>
               </div>
-              <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter news by intended audience">
+              <div className="flex flex-wrap gap-1.5 sm:gap-2" role="tablist" aria-label="Filter news by intended audience">
                 {AUDIENCE_OPTIONS.map((aud) => (
                   <button
                     key={aud}
@@ -233,7 +233,7 @@ export default function NewsLettersShowcase() {
                     role="tab"
                     aria-selected={selectedAudience === aud}
                     onClick={() => setSelectedAudience(aud)}
-                    className={`px-3.5 py-1.5 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer border ${
+                    className={`px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-mono font-bold transition-all cursor-pointer border ${
                       selectedAudience === aud
                         ? 'bg-[#007FA2] dark:bg-[#0A85B1] text-white border-transparent shadow-sm'
                         : 'bg-[var(--canvas)] text-[var(--text-muted)] hover:text-[var(--text-primary)] border-[var(--border)] hover:border-[var(--accent)]/60'
@@ -248,12 +248,12 @@ export default function NewsLettersShowcase() {
             <div className="h-px bg-[var(--border)]" />
 
             {/* Filter 2: Release Category */}
-            <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[var(--text-primary)] sm:w-44 flex-shrink-0">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+              <div className="flex items-center gap-2 text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider text-[var(--text-primary)] sm:w-44 flex-shrink-0">
                 <Filter className="w-4 h-4 text-[#007FA2] dark:text-[#38BDF8]" />
                 <span>Release Type:</span>
               </div>
-              <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter news by release type">
+              <div className="flex flex-wrap gap-1.5 sm:gap-2" role="tablist" aria-label="Filter news by release type">
                 {CATEGORY_OPTIONS.map((cat) => (
                   <button
                     key={cat}
@@ -261,7 +261,7 @@ export default function NewsLettersShowcase() {
                     role="tab"
                     aria-selected={selectedCategory === cat}
                     onClick={() => setSelectedCategory(cat)}
-                    className={`px-3.5 py-1.5 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer border ${
+                    className={`px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-mono font-bold transition-all cursor-pointer border ${
                       selectedCategory === cat
                         ? 'bg-[#007FA2] dark:bg-[#0A85B1] text-white border-transparent shadow-sm'
                         : 'bg-[var(--canvas)] text-[var(--text-muted)] hover:text-[var(--text-primary)] border-[var(--border)] hover:border-[var(--accent)]/60'
@@ -295,12 +295,12 @@ export default function NewsLettersShowcase() {
           {featuredLetter && (
             <article
               id={featuredLetter.id}
-              className="scroll-mt-24 relative rounded-3xl bg-[var(--surface)] border-2 border-[#007FA2]/45 dark:border-[#38BDF8]/40 shadow-2xl overflow-hidden transition-all"
+              className="scroll-mt-24 relative rounded-2xl sm:rounded-3xl bg-[var(--surface)] border-2 border-[#007FA2]/45 dark:border-[#38BDF8]/40 shadow-2xl overflow-hidden transition-all"
             >
               <StarWatermark size={420} position="bottom-right" variant="blue" opacity={0.03} rotate={-10} />
 
               {/* Executive Letterhead Top Banner */}
-              <div className="px-6 sm:px-8 lg:px-10 py-4 bg-gradient-to-r from-[#007FA2]/12 via-[#0A85B1]/8 to-transparent border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-3 relative z-10">
+              <div className="px-4 sm:px-8 lg:px-10 py-3 sm:py-4 bg-gradient-to-r from-[#007FA2]/12 via-[#0A85B1]/8 to-transparent border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2 sm:gap-3 relative z-10">
                 <div className="flex flex-wrap items-center gap-2.5">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#007FA2] dark:bg-[#0A85B1] text-white text-[11px] font-mono font-bold uppercase tracking-wider shadow-sm">
                     <Sparkles className="w-3 h-3" />
@@ -317,12 +317,12 @@ export default function NewsLettersShowcase() {
                 </span>
               </div>
 
-              <div className="p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 relative z-10">
+              <div className="p-4 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 relative z-10">
                 {/* Main Narrative Column */}
-                <div className="lg:col-span-7 space-y-5">
+                <div className="lg:col-span-7 space-y-3.5 sm:space-y-5">
                   <AudiencePillList audiences={featuredLetter.audiences} />
 
-                  <h3 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] font-display tracking-tight leading-snug">
+                  <h3 className="text-xl sm:text-3xl font-extrabold text-[var(--text-primary)] font-display tracking-tight leading-snug">
                     <button
                       type="button"
                       onClick={() => setActiveRelease(featuredLetter)}
@@ -418,12 +418,12 @@ export default function NewsLettersShowcase() {
 
           {/* Balanced Releases Cards Grid */}
           {standardReleases.length > 0 && (
-            <div className={`grid ${gridColsClass} gap-6 sm:gap-7`}>
+            <div className={`grid ${gridColsClass} gap-4 sm:gap-7`}>
               {standardReleases.map((item) => (
                 <article
                   key={item.id}
                   id={item.id}
-                  className="scroll-mt-24 group rounded-3xl bg-[var(--surface)] border border-[var(--border)] hover:border-[#007FA2]/60 dark:hover:border-[#38BDF8]/50 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 p-6 sm:p-7 flex flex-col justify-between gap-5"
+                  className="scroll-mt-24 group rounded-2xl sm:rounded-3xl bg-[var(--surface)] border border-[var(--border)] hover:border-[#007FA2]/60 dark:hover:border-[#38BDF8]/50 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 p-4 sm:p-7 flex flex-col justify-between gap-4 sm:gap-5"
                 >
                   <div className="space-y-4">
                     {/* Header Row: Category & Reference Number */}
@@ -503,9 +503,9 @@ export default function NewsLettersShowcase() {
           )}
 
           {/* 3. Official Credentials & Press / Stakeholder Contacts Band */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-2">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 pt-2">
             {/* Statutory Recognition Panel */}
-            <div className="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-[var(--surface)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div className="lg:col-span-7 p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-[var(--surface)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-6">
               <div className="space-y-2 max-w-md">
                 <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-[#007FA2] dark:text-[#38BDF8]">
                   <Building2 className="w-4 h-4" />
@@ -554,7 +554,7 @@ export default function NewsLettersShowcase() {
             </div>
 
             {/* Press, Stakeholder & Team Relations Desk */}
-            <div className="lg:col-span-5 p-6 sm:p-8 rounded-3xl bg-[var(--surface)] border border-[var(--border)] flex flex-col justify-between gap-4">
+            <div className="lg:col-span-5 p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-[var(--surface)] border border-[var(--border)] flex flex-col justify-between gap-3 sm:gap-4">
               <div className="space-y-2">
                 <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#007FA2] dark:text-[#38BDF8]">
                   Media, Partner &amp; Stakeholder Desk
@@ -588,18 +588,18 @@ export default function NewsLettersShowcase() {
       {/* 4. Clean Release & Annual Letter Reader Modal */}
       {activeRelease && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-6 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-labelledby="release-modal-title"
           onClick={() => setActiveRelease(null)}
         >
           <div
-            className="relative w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-3xl bg-[var(--surface)] text-[var(--text-primary)] border border-[var(--border)] shadow-2xl overflow-hidden"
+            className="relative w-full max-w-3xl max-h-[90dvh] overflow-y-auto rounded-2xl sm:rounded-3xl bg-[var(--surface)] text-[var(--text-primary)] border border-[var(--border)] shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Letterhead Top Bar */}
-            <div className="px-6 sm:px-8 py-4 bg-gradient-to-r from-[#007FA2]/15 via-[#0A85B1]/10 to-transparent border-b border-[var(--border)] flex items-center justify-between gap-3">
+            <div className="px-4 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-[#007FA2]/15 via-[#0A85B1]/10 to-transparent border-b border-[var(--border)] flex items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono">
                 <span className="px-2.5 py-1 rounded-full bg-[#007FA2] text-white font-bold">
                   {activeRelease.category}
@@ -619,7 +619,7 @@ export default function NewsLettersShowcase() {
               </button>
             </div>
 
-            <div className="p-6 sm:p-9 space-y-6">
+            <div className="p-4 sm:p-9 space-y-4 sm:space-y-6">
               <div className="space-y-3 border-b border-[var(--border)] pb-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <AudiencePillList audiences={activeRelease.audiences} />

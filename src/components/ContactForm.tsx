@@ -93,9 +93,9 @@ export default function ContactForm() {
   };
 
   return (
-    <div className="bg-[var(--surface)] rounded-2xl sm:rounded-3xl border border-[var(--border)] p-6 sm:p-8 lg:p-10 shadow-lg text-[var(--text-primary)] transition-colors duration-200">
-      <div className="mb-6">
-        <h3 className="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] font-display">
+    <div className="bg-[var(--surface)] rounded-2xl sm:rounded-3xl border border-[var(--border)] p-4 sm:p-8 lg:p-10 shadow-lg text-[var(--text-primary)] transition-colors duration-200">
+      <div className="mb-4 sm:mb-6">
+        <h3 className="text-lg sm:text-2xl font-extrabold text-[var(--text-primary)] font-display">
           Tell Us About Your Project
         </h3>
         <p className="text-xs text-[var(--text-muted)] mt-1">
@@ -134,7 +134,7 @@ export default function ContactForm() {
           </div>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
+        <form onSubmit={handleSubmit} className="space-y-3.5 sm:space-y-5">
           {/* Web3Forms Honeypot Anti-Spam Protection */}
           <input
             type="checkbox"
@@ -146,7 +146,7 @@ export default function ContactForm() {
             aria-hidden="true"
             className="hidden"
           />
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             {/* Name */}
             <div>
               <label htmlFor="name" className="block text-xs font-mono uppercase tracking-wider text-[var(--text-primary)] mb-1.5 font-semibold">
@@ -180,7 +180,7 @@ export default function ContactForm() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             {/* Company */}
             <div>
               <label htmlFor="company" className="block text-xs font-mono uppercase tracking-wider text-[var(--text-primary)] mb-1.5 font-semibold">
@@ -213,7 +213,7 @@ export default function ContactForm() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             {/* Service Selector */}
             <div>
               <label htmlFor="service" className="block text-xs font-mono uppercase tracking-wider text-[var(--text-primary)] mb-1.5 font-semibold">

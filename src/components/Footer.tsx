@@ -12,10 +12,10 @@ export default function Footer() {
     <footer className="relative bg-[#0A85B1] text-sky-100 overflow-hidden transition-colors duration-200">
       {/* Main Footer Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 lg:py-9 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-7 lg:gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-5 gap-x-4 gap-y-6 md:gap-7 lg:gap-6">
 
           {/* Company Column */}
-          <div className="lg:col-span-2 space-y-3">
+          <div className="col-span-2 md:col-span-1 lg:col-span-2 space-y-2.5 sm:space-y-3">
             <div className="bg-white px-3.5 py-2 rounded-xl shadow-md inline-block">
               <div className="relative h-7 w-36 sm:h-8 sm:w-44">
                 <Image
@@ -59,9 +59,9 @@ export default function Footer() {
           </div>
 
           {/* Explore Pages */}
-          <div className="space-y-2.5">
+          <div className="col-span-1 space-y-2 sm:space-y-2.5">
             <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-white">Explore</h3>
-            <ul className="space-y-1.5 text-sm">
+            <ul className="space-y-1.5 text-xs sm:text-sm">
               {[
                 { href: '/about/', label: 'About Us' },
                 { href: '/portfolio/', label: 'Portfolio' },
@@ -78,9 +78,9 @@ export default function Footer() {
           </div>
 
           {/* Services — All 7 Official Services */}
-          <div className="space-y-2.5">
+          <div className="col-span-1 space-y-2 sm:space-y-2.5">
             <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-white">Our Services</h3>
-            <ul className="space-y-1.5 text-sm">
+            <ul className="space-y-1.5 text-xs sm:text-sm leading-snug">
               {[
                 { href: '/services/website-development/', label: 'Website Development' },
                 { href: '/services/mobile-applications/', label: 'Mobile Application Development' },
@@ -100,9 +100,9 @@ export default function Footer() {
           </div>
 
           {/* Contact */}
-          <div className="space-y-2.5">
+          <div className="col-span-2 md:col-span-1 space-y-2 sm:space-y-2.5">
             <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-white">Contact</h3>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-2 text-xs sm:text-sm">
               <li>
                 <a
                   href={`mailto:${COMPANY.email}`}
@@ -143,7 +143,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar with copyright & authentic recognition logos */}
-        <div className="mt-7 pt-5 border-t border-white/20 flex flex-col lg:flex-row items-center justify-between text-xs text-sky-100/90 gap-4">
+        <div className="mt-6 sm:mt-7 pt-5 border-t border-white/20 flex flex-col lg:flex-row items-center justify-between text-[11px] sm:text-xs text-sky-100/90 gap-4">
           
           {/* Left: Copyright & Statutory Operating Entity */}
           <div className="text-center lg:text-left">
@@ -153,9 +153,9 @@ export default function Footer() {
           </div>
 
           {/* Right: Authentic DPIIT #StartupIndia & MSME Recognition Marks (Original Official Colors on Transparent Background) */}
-          <div className="flex items-center gap-5 sm:gap-7">
+          <div className="flex items-center gap-4 sm:gap-7">
             {/* DPIIT #StartupIndia Official */}
-            <div className="relative h-12 w-36 sm:h-14 sm:w-44 transition-opacity hover:opacity-90">
+            <div className="relative h-10 w-32 sm:h-14 sm:w-44 transition-opacity hover:opacity-90">
               <Image
                 src={getAssetUrl('/images/dpiit-official-transparent.png')}
                 alt="DPIIT #StartupIndia - Government of India Recognized"
@@ -165,10 +165,10 @@ export default function Footer() {
               />
             </div>
 
-            <div className="h-9 w-px bg-white/25" />
+            <div className="h-8 sm:h-9 w-px bg-white/25" />
 
             {/* Ministry of MSME Official */}
-            <div className="relative h-12 w-32 sm:h-14 sm:w-36 transition-opacity hover:opacity-90">
+            <div className="relative h-10 w-28 sm:h-14 sm:w-36 transition-opacity hover:opacity-90">
               <Image
                 src={getAssetUrl('/images/msme-black-transparent.png')}
                 alt="Ministry of MSME, Govt. of India Registered Enterprise"

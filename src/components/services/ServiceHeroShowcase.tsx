@@ -295,8 +295,8 @@ export default function ServiceHeroShowcase({ slug, spotlightImage }: ServiceHer
     const Icon = active.icon;
 
     return (
-      <div className="w-full max-w-[480px] mx-auto rounded-3xl bg-[var(--surface-elevated)] border border-[var(--border)] p-5 sm:p-6 shadow-2xl">
-        <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-[var(--border)]">
+      <div className="w-full max-w-[480px] mx-auto rounded-2xl sm:rounded-3xl bg-[var(--surface-elevated)] border border-[var(--border)] p-4 sm:p-6 shadow-2xl">
+        <div className="flex items-center justify-between gap-2 pb-3 sm:pb-3.5 mb-3 sm:mb-4 border-b border-[var(--border)]">
           <div className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
             <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
@@ -308,13 +308,13 @@ export default function ServiceHeroShowcase({ slug, spotlightImage }: ServiceHer
         </div>
 
         {/* Clickable Cluster Layer Pills */}
-        <div className="grid grid-cols-3 gap-2 mb-4">
+        <div className="grid grid-cols-3 gap-1.5 sm:gap-2 mb-3 sm:mb-4">
           {nodes.map((n, idx) => (
             <button
               key={n.name}
               type="button"
               onClick={() => setCsNode(idx)}
-              className={`px-2.5 py-2 rounded-xl text-[11px] font-mono font-bold transition-all cursor-pointer border ${
+              className={`px-1.5 sm:px-2.5 py-2 rounded-xl text-[10px] sm:text-[11px] font-mono font-bold transition-all cursor-pointer border truncate ${
                 csNode === idx
                   ? 'bg-[var(--accent)] text-white border-[var(--accent)] shadow-md'
                   : 'bg-[var(--surface)] text-[var(--text-muted)] border-[var(--border)] hover:text-[var(--text-primary)]'
@@ -392,8 +392,8 @@ export default function ServiceHeroShowcase({ slug, spotlightImage }: ServiceHer
         ];
 
     return (
-      <div className="w-full max-w-[480px] mx-auto rounded-3xl bg-[var(--surface-elevated)] border border-[var(--border)] p-5 sm:p-6 shadow-2xl">
-        <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-[var(--border)]">
+      <div className="w-full max-w-[480px] mx-auto rounded-2xl sm:rounded-3xl bg-[var(--surface-elevated)] border border-[var(--border)] p-4 sm:p-6 shadow-2xl">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 sm:pb-3.5 mb-3 sm:mb-4 border-b border-[var(--border)]">
           <div className="flex items-center gap-2">
             <Gauge className="w-4 h-4 text-[var(--accent)]" />
             <span className="font-mono text-xs font-bold text-[var(--text-primary)]">
@@ -500,26 +500,26 @@ export default function ServiceHeroShowcase({ slug, spotlightImage }: ServiceHer
     const currentMkt = mktModes[mktMode];
 
     return (
-      <div className="w-full max-w-[480px] mx-auto rounded-3xl bg-[var(--surface-elevated)] border border-[var(--border)] p-5 sm:p-6 shadow-2xl">
-        <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-[var(--border)]">
+      <div className="w-full max-w-[480px] mx-auto rounded-2xl sm:rounded-3xl bg-[var(--surface-elevated)] border border-[var(--border)] p-4 sm:p-6 shadow-2xl">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 sm:pb-3.5 mb-3 sm:mb-4 border-b border-[var(--border)]">
           <div className="flex items-center gap-2">
             <TrendingUp className="w-4 h-4 text-[var(--accent)]" />
-            <span className="font-mono text-xs font-bold text-[var(--text-primary)]">
+            <span className="font-mono text-[11px] sm:text-xs font-bold text-[var(--text-primary)]">
               seo-geo-growth-telemetry
             </span>
           </div>
-          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-500 border border-emerald-500/25">
+          <span className="px-2 sm:px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-500 border border-emerald-500/25">
             {currentMkt.badge}
           </span>
         </div>
 
-        <div className="grid grid-cols-3 gap-2 mb-4">
+        <div className="grid grid-cols-3 gap-1.5 sm:gap-2 mb-3 sm:mb-4">
           {mktModes.map((m, idx) => (
             <button
               key={m.label}
               type="button"
               onClick={() => setMktMode(idx)}
-              className={`px-2 py-2 rounded-xl text-[11px] font-mono font-bold transition-all cursor-pointer border ${
+              className={`px-1.5 sm:px-2 py-2 rounded-xl text-[10px] sm:text-[11px] font-mono font-bold transition-all cursor-pointer border truncate ${
                 mktMode === idx
                   ? 'bg-[var(--accent)] text-white border-[var(--accent)] shadow-md'
                   : 'bg-[var(--surface)] text-[var(--text-muted)] border-[var(--border)] hover:text-[var(--text-primary)]'
@@ -530,14 +530,14 @@ export default function ServiceHeroShowcase({ slug, spotlightImage }: ServiceHer
           ))}
         </div>
 
-        <div className="grid grid-cols-3 gap-2.5 mb-4">
+        <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5 mb-3 sm:mb-4">
           {currentMkt.metrics.map((m) => (
             <div
               key={m.k}
-              className="p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-center"
+              className="p-2 sm:p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-center"
             >
-              <div className="text-[10px] font-mono text-[var(--text-muted)]">{m.k}</div>
-              <div className="text-xs sm:text-sm font-extrabold font-mono text-[var(--text-primary)] mt-1">
+              <div className="text-[9px] sm:text-[10px] font-mono text-[var(--text-muted)] leading-tight">{m.k}</div>
+              <div className="text-[11px] sm:text-sm font-extrabold font-mono text-[var(--text-primary)] mt-1">
                 {m.v}
               </div>
             </div>
@@ -602,27 +602,27 @@ export default function ServiceHeroShowcase({ slug, spotlightImage }: ServiceHer
   const currentWeb3 = web3Modes[web3Mode];
 
   return (
-    <div className="w-full max-w-[480px] mx-auto rounded-3xl bg-[var(--surface-elevated)] border border-[var(--border)] p-5 sm:p-6 shadow-2xl">
-      <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-[var(--border)]">
+    <div className="w-full max-w-[480px] mx-auto rounded-2xl sm:rounded-3xl bg-[var(--surface-elevated)] border border-[var(--border)] p-4 sm:p-6 shadow-2xl">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 sm:pb-3.5 mb-3 sm:mb-4 border-b border-[var(--border)]">
         <div className="flex items-center gap-2">
           <Lock className="w-4 h-4 text-[var(--accent)]" />
-          <span className="font-mono text-xs font-bold text-[var(--text-primary)]">
+          <span className="font-mono text-[11px] sm:text-xs font-bold text-[var(--text-primary)]">
             evm-security-telemetry
           </span>
         </div>
-        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-500 border border-emerald-500/25">
+        <span className="px-2 sm:px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-500 border border-emerald-500/25">
           {currentWeb3.badge}
         </span>
       </div>
 
       {/* Mode Switcher */}
-      <div className="grid grid-cols-3 gap-2 mb-4">
+      <div className="grid grid-cols-3 gap-1.5 sm:gap-2 mb-3 sm:mb-4">
         {web3Modes.map((m, idx) => (
           <button
             key={m.label}
             type="button"
             onClick={() => setWeb3Mode(idx)}
-            className={`px-2 py-2 rounded-xl text-[11px] font-mono font-bold transition-all cursor-pointer border ${
+            className={`px-1.5 sm:px-2 py-2 rounded-xl text-[10px] sm:text-[11px] font-mono font-bold transition-all cursor-pointer border truncate ${
               web3Mode === idx
                 ? 'bg-[var(--accent)] text-white border-[var(--accent)] shadow-md'
                 : 'bg-[var(--surface)] text-[var(--text-muted)] border-[var(--border)] hover:text-[var(--text-primary)]'
@@ -633,14 +633,14 @@ export default function ServiceHeroShowcase({ slug, spotlightImage }: ServiceHer
         ))}
       </div>
 
-      <div className="grid grid-cols-3 gap-2.5 mb-4">
+      <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5 mb-3 sm:mb-4">
         {currentWeb3.metrics.map((m) => (
           <div
             key={m.k}
-            className="p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-center"
+            className="p-2 sm:p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-center"
           >
-            <div className="text-[10px] font-mono text-[var(--text-muted)]">{m.k}</div>
-            <div className="text-xs sm:text-sm font-extrabold font-mono text-[var(--text-primary)] mt-1">
+            <div className="text-[9px] sm:text-[10px] font-mono text-[var(--text-muted)] leading-tight">{m.k}</div>
+            <div className="text-[11px] sm:text-sm font-extrabold font-mono text-[var(--text-primary)] mt-1">
               {m.v}
             </div>
           </div>

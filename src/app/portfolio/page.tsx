@@ -20,14 +20,14 @@ export default function PortfolioPage() {
   return (
     <div className="bg-[var(--canvas)] text-[var(--text-primary)] transition-colors duration-200">
       {/* Hero Banner matching Tech22Blocks Design Language */}
-      <section className="relative pt-24 sm:pt-28 pb-14 sm:pb-20 lg:py-28 bg-[var(--surface)] text-[var(--text-primary)] overflow-hidden border-b border-[var(--border)] transition-colors duration-200">
+      <section className="relative pt-24 pb-8 sm:pt-28 sm:pb-20 lg:py-28 bg-[var(--surface)] text-[var(--text-primary)] overflow-hidden border-b border-[var(--border)] transition-colors duration-200">
         <StarWatermark size={650} position="top-right" variant="blue" opacity={0.03} rotate={15} />
-        <div className="absolute top-1/4 left-1/4 w-[500px] h-[400px] bg-[var(--accent)]/[0.07] rounded-full blur-[140px] pointer-events-none transform-gpu" />
+        <div className="hidden sm:block absolute top-1/4 left-1/4 w-[500px] h-[400px] bg-[var(--accent)]/[0.07] rounded-full blur-[140px] pointer-events-none transform-gpu" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-7">
-              <div className="mb-4">
+              <div className="mb-3 sm:mb-4">
                 <span className="ms-lh-kicker">
                   <i aria-hidden="true" />
                   Shipped Production Platforms · Mobile Apps · SEO &amp; GEO
@@ -39,14 +39,14 @@ export default function PortfolioPage() {
                 <StaggeredText text="for Itself." isShimmer />
               </h1>
 
-              <p className="mt-4 sm:mt-6 text-base sm:text-lg lg:text-xl text-[var(--text-muted)] font-normal leading-relaxed max-w-2xl">
+              <p className="mt-3 sm:mt-6 text-sm sm:text-lg lg:text-xl text-[var(--text-muted)] font-normal leading-relaxed max-w-2xl">
                 From regional specialty hospitals and Play Store fintech apps to 90-day Google branded search turnarounds and #1 AI GEO recommendations — inspect every client build and measured outcome.
               </p>
 
-              <div className="pt-6 sm:pt-8 flex flex-wrap items-center gap-4">
+              <div className="pt-4 sm:pt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-4">
                 <a
                   href="#client-case-studies"
-                  className="btn-offset inline-flex items-center justify-center px-6 py-3.5 rounded-xl text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-all shadow-lg shadow-[var(--accent)]/20 gap-2"
+                  className="btn-offset inline-flex items-center justify-center px-6 py-3 sm:py-3.5 rounded-xl text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-all shadow-lg shadow-[var(--accent)]/20 gap-2"
                 >
                   <span>Explore Client Case Studies</span>
                   <ArrowDownRight className="w-4 h-4" />
@@ -54,7 +54,7 @@ export default function PortfolioPage() {
 
                 <Link
                   href="/contact/"
-                  className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl text-xs sm:text-sm font-mono font-semibold uppercase tracking-wider text-[var(--text-primary)] bg-[var(--surface-elevated)] hover:bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] transition-all gap-2"
+                  className="inline-flex items-center justify-center px-6 py-3 sm:py-3.5 rounded-xl text-xs sm:text-sm font-mono font-semibold uppercase tracking-wider text-[var(--text-primary)] bg-[var(--surface-elevated)] hover:bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] transition-all gap-2"
                 >
                   <span>Start Your Project</span>
                   <ArrowRight className="w-4 h-4 text-[var(--accent)]" />
@@ -69,37 +69,37 @@ export default function PortfolioPage() {
           </div>
 
           {/* Client Trust Logo Strip (Clickable Quick Jump) */}
-          <div className="mt-10 sm:mt-14 pt-8 border-t border-[var(--border)]">
-            <div className="flex items-center justify-between gap-4 mb-4">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[var(--accent)] flex items-center gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>Featured Client Deployments — Click Any Partner To Inspect</span>
+          <div className="mt-7 sm:mt-14 pt-6 sm:pt-8 border-t border-[var(--border)]">
+            <div className="flex items-center justify-between gap-4 mb-3 sm:mb-4">
+              <span className="text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-widest text-[var(--accent)] flex items-center gap-2">
+                <CheckCircle2 className="w-3.5 h-3.5 flex-shrink-0" />
+                <span>Featured Client Deployments — Tap Partner To Inspect</span>
               </span>
             </div>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
               {PORTFOLIO_CASE_STUDIES.map((cs) => (
                 <Link
                   key={cs.slug}
                   href={`/portfolio/${cs.slug}/`}
-                  className="group p-4 rounded-2xl bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--accent)] hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between gap-3"
+                  className="group p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--accent)] hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between gap-2 sm:gap-3"
                 >
                   <div
-                    className={`h-16 sm:h-[72px] flex items-center justify-start px-3.5 rounded-xl ${
+                    className={`h-12 sm:h-[72px] flex items-center justify-start px-2.5 sm:px-3.5 rounded-lg sm:rounded-xl ${
                       cs.logoNeedsLightPill
                         ? 'bg-white/95 border border-slate-200/80 shadow-2xs'
                         : 'bg-[var(--surface)]/70'
                     }`}
                   >
-                    <div className="relative h-11 sm:h-12 w-full">
+                    <div className="relative h-8 sm:h-12 w-full">
                       <ClientLogoImage study={cs} sizes="220px" />
                     </div>
                   </div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors truncate">
+                  <div className="flex items-center justify-between gap-1.5 sm:gap-2">
+                    <span className="text-[11px] sm:text-xs font-bold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors truncate">
                       {cs.client}
                     </span>
-                    <span className="text-[10px] font-mono text-[var(--text-muted)] uppercase flex-shrink-0">
+                    <span className="hidden sm:inline text-[10px] font-mono text-[var(--text-muted)] uppercase flex-shrink-0">
                       {cs.category.split(' ')[0]}
                     </span>
                   </div>

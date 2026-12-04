@@ -77,17 +77,17 @@ export default function BlogsShowcase() {
   return (
     <>
       {/* 1. Hero Banner With Interactive Rollable Historical Chronicle */}
-      <section className="relative bg-[var(--surface)] text-[var(--text-primary)] pt-24 sm:pt-28 pb-14 sm:pb-20 lg:py-24 border-b border-[var(--border)] overflow-hidden transition-colors duration-200">
+      <section className="relative bg-[var(--surface)] text-[var(--text-primary)] pt-24 pb-8 sm:pt-28 sm:pb-20 lg:py-24 border-b border-[var(--border)] overflow-hidden transition-colors duration-200">
         <StarWatermark size={650} position="top-right" variant="blue" opacity={0.03} rotate={15} />
         <div
           aria-hidden="true"
-          className="absolute top-1/4 left-1/4 w-[500px] h-[400px] bg-[var(--accent)]/[0.07] rounded-full blur-[140px] pointer-events-none transform-gpu"
+          className="hidden sm:block absolute top-1/4 left-1/4 w-[500px] h-[400px] bg-[var(--accent)]/[0.07] rounded-full blur-[140px] pointer-events-none transform-gpu"
         />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-12 items-center">
             {/* Left Intro Column */}
-            <div className="lg:col-span-6 space-y-5">
+            <div className="lg:col-span-6 space-y-4 sm:space-y-5">
               <div>
                 <span className="ms-lh-kicker">
                   <i aria-hidden="true" />
@@ -100,19 +100,19 @@ export default function BlogsShowcase() {
                 <StaggeredText text="Perspectives" isShimmer />
               </h1>
 
-              <p className="text-base sm:text-lg lg:text-xl text-[var(--text-muted)] font-normal leading-relaxed max-w-2xl">
+              <p className="text-sm sm:text-lg lg:text-xl text-[var(--text-muted)] font-normal leading-relaxed max-w-2xl">
                 Candid essays written directly by Tech22Blocks Founder &amp; CEO Shivasai Adepu on building 22 practical products, human-led AI systems, and competing on long-term quality.
               </p>
 
               {/* Direct Founder Medium & LinkedIn Links */}
-              <div className="pt-2 flex flex-wrap items-center gap-3">
+              <div className="pt-1 sm:pt-2 flex flex-wrap items-center gap-2 sm:gap-3">
                 <a
                   href="https://shivasai8.medium.com/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-offset inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-mono font-bold uppercase tracking-wider text-white bg-[#007FA2] hover:bg-[#0A6E8F] dark:bg-[#0A85B1] dark:hover:bg-[#0EA5E9] shadow-md transition-all"
+                  className="btn-offset inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider text-white bg-[#007FA2] hover:bg-[#0A6E8F] dark:bg-[#0A85B1] dark:hover:bg-[#0EA5E9] shadow-md transition-all"
                 >
-                  <BookOpen className="w-4 h-4" />
+                  <BookOpen className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   <span>Founder on Medium</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
@@ -121,9 +121,9 @@ export default function BlogsShowcase() {
                   href={`${COMPANY.linkedinUrl}/posts/`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-mono font-semibold uppercase tracking-wider text-[var(--text-primary)] bg-[var(--surface-elevated)] hover:bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--accent)] transition-all"
+                  className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-[11px] sm:text-xs font-mono font-semibold uppercase tracking-wider text-[var(--text-primary)] bg-[var(--surface-elevated)] hover:bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--accent)] transition-all"
                 >
-                  <Linkedin className="w-4 h-4 text-[var(--accent)]" />
+                  <Linkedin className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[var(--accent)]" />
                   <span>Tech22Blocks LinkedIn</span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-[var(--accent)]" />
                 </a>
@@ -132,7 +132,7 @@ export default function BlogsShowcase() {
                   href="https://www.linkedin.com/in/shivasaiadepu/recent-activity/all/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-xs font-mono font-semibold uppercase tracking-wider text-[var(--text-primary)] bg-[var(--surface-elevated)] hover:bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--accent)] transition-all"
+                  className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl text-[11px] sm:text-xs font-mono font-semibold uppercase tracking-wider text-[var(--text-primary)] bg-[var(--surface-elevated)] hover:bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--accent)] transition-all"
                 >
                   <User className="w-3.5 h-3.5 text-[var(--accent)]" />
                   <span>Shivasai Adepu</span>
@@ -155,22 +155,22 @@ export default function BlogsShowcase() {
       </section>
 
       {/* 2. Topic Filter Bar + Main Highlight + Founder Blog Cards Grid */}
-      <section className="py-10 sm:py-12 lg:py-14 bg-[var(--canvas)] text-[var(--text-primary)] transition-colors duration-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
+      <section className="py-8 sm:py-12 lg:py-14 bg-[var(--canvas)] text-[var(--text-primary)] transition-colors duration-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-10">
           {/* Header & Filter Pills */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-5">
             <div>
               <span className="heading-focus-underline text-xs font-mono font-bold uppercase tracking-widest text-[var(--accent)]">
                 Founder Writings
               </span>
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-[var(--text-primary)] tracking-tight leading-[1.15] mt-2.5 font-display">
+              <h2 className="text-2xl sm:text-4xl font-extrabold text-[var(--text-primary)] tracking-tight leading-[1.15] mt-2 sm:mt-2.5 font-display">
                 <StaggeredText text="Latest" />{' '}
                 <StaggeredText text="Founder Articles" isShimmer />
               </h2>
             </div>
 
             <div
-              className="flex flex-wrap gap-2 p-1.5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] self-start lg:self-end"
+              className="flex flex-wrap gap-1.5 sm:gap-2 p-1 sm:p-1.5 rounded-xl sm:rounded-2xl bg-[var(--surface)] border border-[var(--border)] self-start lg:self-end"
               role="tablist"
               aria-label="Filter blog articles by topic"
             >
@@ -181,7 +181,7 @@ export default function BlogsShowcase() {
                   role="tab"
                   aria-selected={selectedCategory === cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer ${
+                  className={`px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-mono font-bold transition-all cursor-pointer ${
                     selectedCategory === cat
                       ? 'bg-[#007FA2] dark:bg-[#0A85B1] text-white shadow-md'
                       : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-elevated)]'
@@ -197,14 +197,14 @@ export default function BlogsShowcase() {
           {selectedCategory === 'All' && featuredBlog && (
             <article
               id={featuredBlog.slug}
-              className="scroll-mt-24 group relative rounded-3xl bg-[var(--surface)] border-2 border-[#007FA2]/45 dark:border-[#38BDF8]/40 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 transition-all duration-300 hover:border-[#007FA2] dark:hover:border-[#38BDF8]"
+              className="scroll-mt-24 group relative rounded-2xl sm:rounded-3xl bg-[var(--surface)] border-2 border-[#007FA2]/45 dark:border-[#38BDF8]/40 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 transition-all duration-300 hover:border-[#007FA2] dark:hover:border-[#38BDF8]"
             >
               {/* Left Portrait Frame (Unobstructed Face + Official Tech22Blocks Branding) */}
               <button
                 type="button"
                 onClick={() => setActiveArticle(featuredBlog)}
                 aria-label={`Read highlighted essay: ${featuredBlog.title}`}
-                className="lg:col-span-5 relative aspect-square sm:aspect-[16/11] lg:aspect-auto lg:min-h-[380px] w-full bg-white dark:bg-[#0F172A] overflow-hidden block border-b lg:border-b-0 lg:border-r border-[var(--border)] cursor-pointer text-left"
+                className="lg:col-span-5 relative aspect-[16/10] sm:aspect-[16/11] lg:aspect-auto lg:min-h-[380px] w-full bg-white dark:bg-[#0F172A] overflow-hidden block border-b lg:border-b-0 lg:border-r border-[var(--border)] cursor-pointer text-left"
               >
                 <Image
                   src={getAssetUrl(featuredBlog.image)}
@@ -217,8 +217,8 @@ export default function BlogsShowcase() {
               </button>
 
               {/* Right Editorial Narrative Column */}
-              <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
-                <div className="space-y-4">
+              <div className="lg:col-span-7 p-4 sm:p-8 lg:p-10 flex flex-col justify-between gap-4 sm:gap-6">
+                <div className="space-y-3 sm:space-y-4">
                   <div className="flex flex-wrap items-center gap-2.5">
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#007FA2] dark:bg-[#0A85B1] text-white text-[11px] font-mono font-bold uppercase tracking-wider shadow-sm">
                       <Sparkles className="w-3 h-3" />
@@ -310,12 +310,12 @@ export default function BlogsShowcase() {
           )}
 
           {/* Balanced Cards Grid (Zero Overlap Badges On Artwork) */}
-          <div className={`grid ${gridColsClass} gap-6 sm:gap-7`}>
+          <div className={`grid ${gridColsClass} gap-4 sm:gap-7`}>
             {filteredBlogs.map((blog) => (
               <article
                 key={blog.slug}
                 id={blog.slug}
-                className={`scroll-mt-24 group relative rounded-3xl bg-[var(--surface)] border shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col justify-between ${
+                className={`scroll-mt-24 group relative rounded-2xl sm:rounded-3xl bg-[var(--surface)] border shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col justify-between ${
                   blog.featured
                     ? 'border-2 border-[#007FA2]/60 dark:border-[#38BDF8]/50'
                     : 'border-[var(--border)] hover:border-[var(--accent)]/60'
@@ -341,7 +341,7 @@ export default function BlogsShowcase() {
                   </button>
 
                   {/* Category, Read Time & Excerpt Content Underneath Image */}
-                  <div className="p-5 sm:p-6 space-y-3">
+                  <div className="p-4 sm:p-6 space-y-2.5 sm:space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-1.5">
                         {blog.featured && (
@@ -395,7 +395,7 @@ export default function BlogsShowcase() {
                 </div>
 
                 {/* Card Footer: Read More + Medium Link */}
-                <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-3 border-t border-[var(--border)] flex items-center justify-between gap-3">
+                <div className="px-4 sm:px-6 pb-4 sm:pb-6 pt-3 border-t border-[var(--border)] flex items-center justify-between gap-3">
                   <button
                     type="button"
                     onClick={() => setActiveArticle(blog)}
@@ -426,18 +426,18 @@ export default function BlogsShowcase() {
       {/* 3. Distraction-Free Full Article Reader Modal */}
       {activeArticle && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-6 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-labelledby="reader-title"
           onClick={() => setActiveArticle(null)}
         >
           <div
-            className="relative w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-3xl bg-[var(--surface)] text-[var(--text-primary)] border border-[var(--border)] shadow-2xl overflow-hidden"
+            className="relative w-full max-w-3xl max-h-[90dvh] overflow-y-auto rounded-2xl sm:rounded-3xl bg-[var(--surface)] text-[var(--text-primary)] border border-[var(--border)] shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Cover Banner inside Reader */}
-            <div className="relative h-52 sm:h-64 w-full bg-slate-950 border-b border-[var(--border)]">
+            <div className="relative h-40 sm:h-64 w-full bg-slate-950 border-b border-[var(--border)]">
               <Image
                 src={getAssetUrl(activeArticle.image)}
                 alt={activeArticle.title}
@@ -452,13 +452,13 @@ export default function BlogsShowcase() {
                 type="button"
                 onClick={() => setActiveArticle(null)}
                 aria-label="Close article reader"
-                className="absolute top-4 right-4 p-2.5 rounded-xl bg-slate-950/80 hover:bg-[#007FA2] text-white border border-white/20 transition-colors cursor-pointer"
+                className="absolute top-3 right-3 sm:top-4 sm:right-4 p-2 sm:p-2.5 rounded-xl bg-slate-950/80 hover:bg-[#007FA2] text-white border border-white/20 transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="p-6 sm:p-9 space-y-6">
+            <div className="p-4 sm:p-9 space-y-4 sm:space-y-6">
               <div className="space-y-2 border-b border-[var(--border)] pb-5">
                 <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
                   {activeArticle.featured && (

@@ -58,11 +58,11 @@ export default function AboutWhatMakesDifferent() {
   ];
 
   return (
-    <section className="relative py-10 sm:py-14 lg:py-16 bg-[var(--surface)] text-[var(--text-primary)] border-b border-[var(--border)] overflow-hidden transition-colors duration-200">
+    <section className="relative py-8 sm:py-14 lg:py-16 bg-[var(--surface)] text-[var(--text-primary)] border-b border-[var(--border)] overflow-hidden transition-colors duration-200">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="max-w-3xl mb-7 sm:mb-9">
+        <div className="max-w-3xl mb-5 sm:mb-9">
           <div>
             <span className="heading-focus-underline text-xs font-mono font-semibold uppercase tracking-wider text-[var(--accent)]">
               Our Commitments
@@ -72,32 +72,32 @@ export default function AboutWhatMakesDifferent() {
             <StaggeredText text="What Makes Tech22Blocks" />{' '}
             <StaggeredText text="Different?" isShimmer />
           </h2>
-          <p className="mt-3 text-xs sm:text-sm lg:text-base text-[var(--text-muted)] font-normal">
+          <p className="mt-2 sm:mt-3 text-xs sm:text-sm lg:text-base text-[var(--text-muted)] font-normal">
             Six engineering commitments we make to every client, and keep, release after release.
           </p>
         </div>
 
         {/* 6 Grid Cards (SVSS sv-icards cols-3 style-icon) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-7">
           {commitments.map((item, idx) => {
             const Icon = item.icon;
             return (
               <div 
                 key={idx}
-                className="p-6 sm:p-7 rounded-2xl bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--accent)]/50 transition-all duration-300 hover:-translate-y-1 shadow-sm group relative overflow-hidden"
+                className="p-4 sm:p-7 rounded-xl sm:rounded-2xl bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--accent)]/50 transition-all duration-300 hover:-translate-y-1 shadow-sm group relative overflow-hidden"
               >
-                <div className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl ${item.tint} pointer-events-none rounded-bl-full`} />
+                <div className={`absolute top-0 right-0 w-24 sm:w-32 h-24 sm:h-32 bg-gradient-to-bl ${item.tint} pointer-events-none rounded-bl-full`} />
 
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-11 h-11 rounded-xl bg-[var(--accent)]/10 border border-[var(--accent)]/20 flex items-center justify-center text-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-white transition-colors duration-200">
-                    <Icon className="w-5 h-5" />
+                <div className="flex items-center justify-between mb-2.5 sm:mb-4">
+                  <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[var(--accent)]/10 border border-[var(--accent)]/20 flex items-center justify-center text-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-white transition-colors duration-200">
+                    <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
                   <span className="text-xs font-mono font-bold text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-colors">
                     {item.idx}
                   </span>
                 </div>
 
-                <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)] font-display tracking-tight mb-2">
+                <h3 className="text-sm sm:text-lg font-bold text-[var(--text-primary)] font-display tracking-tight mb-1 sm:mb-2">
                   {item.title}
                 </h3>
 
