@@ -22,25 +22,25 @@ export default function AboutPage() {
       {/* 1. Hero Wall with 3D Perspective Animation */}
       <AboutHeroWall />
 
-      {/* 2. Your Trusted Technology Partner & Metrics */}
-      <AboutPartnerIntro />
-
-      {/* 3. 3D Turning Prism: Mission, Vision & Values */}
-      <AboutMissionPrism />
-
-      {/* 4. What Makes Tech22Blocks Different */}
-      <AboutWhatMakesDifferent />
-
-      {/* 5. What We Do: Two Core Business Models */}
-      <AboutTwoPillars />
-
-      {/* 6. Leadership Section (Father & Son Vision + Leadership Team Cards) */}
+      {/* 2. Founders & Leadership Heritage (Father & Son: One Vision + Executive Team) */}
       <AboutLeadershipTeam />
 
-      {/* 7. Life @ Tech22Blocks */}
+      {/* 3. Your Trusted Technology Partner & Core Operating Metrics */}
+      <AboutPartnerIntro />
+
+      {/* 4. What We Do: Proprietary Products & Custom Engineering Pillars */}
+      <AboutTwoPillars />
+
+      {/* 5. Interactive Turning Prism: Mission, Vision & Values */}
+      <AboutMissionPrism />
+
+      {/* 6. What Makes Tech22Blocks Different */}
+      <AboutWhatMakesDifferent />
+
+      {/* 7. Life @ Tech22Blocks Culture & Builders Ethos */}
       <AboutCultureLife />
 
-      {/* 8. Certifications & Recognition (MSME, DPIIT) */}
+      {/* 8. Verified Standards: Official Recognition (MSME & DPIIT) */}
       <AboutCertifications />
 
       {/* 9. Final Call To Action */}

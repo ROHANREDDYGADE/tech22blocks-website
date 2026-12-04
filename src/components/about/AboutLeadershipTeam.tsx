@@ -74,7 +74,7 @@ export default function AboutLeadershipTeam() {
   };
 
   return (
-    <section id="leadership" className="relative py-10 sm:py-14 lg:py-16 bg-[var(--canvas)] text-[var(--text-primary)] border-b border-[var(--border)] overflow-hidden transition-colors duration-200">
+    <section id="leadership" className="relative py-10 sm:py-14 lg:py-16 bg-[var(--surface)] text-[var(--text-primary)] border-b border-[var(--border)] overflow-hidden transition-colors duration-200">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Main Leadership Section Header */}
@@ -105,7 +105,7 @@ export default function AboutLeadershipTeam() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             {/* Left Column: Father & Son Photograph */}
             <div className="lg:col-span-6">
-              <div className="relative rounded-2xl overflow-hidden shadow-xl border border-[var(--border)] bg-[var(--surface)]">
+              <div className="relative rounded-2xl overflow-hidden shadow-xl border border-[var(--border)] bg-[var(--canvas)]">
                 <div className="relative aspect-[3/2] w-full">
                   <Image
                     src={getAssetUrl('/images/founders-father-son.jpg')}
@@ -117,7 +117,7 @@ export default function AboutLeadershipTeam() {
                   />
                 </div>
 
-                <div className="bg-[var(--surface)] text-[var(--text-primary)] p-5 sm:p-6 border-t border-[var(--border)]">
+                <div className="bg-[var(--canvas)] text-[var(--text-primary)] p-5 sm:p-6 border-t border-[var(--border)]">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border)]">
                     <div className="pt-2 sm:pt-0 sm:pr-4">
                       <p className="text-xs uppercase tracking-wider font-mono text-[var(--accent)] font-semibold">Director &amp; CEO</p>
@@ -158,7 +158,7 @@ export default function AboutLeadershipTeam() {
               </div>
 
               <div className="pt-4 border-t border-[var(--border)] grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="p-4 sm:p-5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-sm">
+                <div className="p-4 sm:p-5 rounded-2xl bg-[var(--canvas)] border border-[var(--border)] shadow-sm">
                   <div className="flex items-center space-x-2 text-[var(--text-primary)] font-bold text-sm">
                     <CheckCircle2 className="w-4 h-4 text-[var(--accent)]" />
                     <span>Two Generations of Thinking</span>
@@ -168,7 +168,7 @@ export default function AboutLeadershipTeam() {
                   </p>
                 </div>
 
-                <div className="p-4 sm:p-5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-sm">
+                <div className="p-4 sm:p-5 rounded-2xl bg-[var(--canvas)] border border-[var(--border)] shadow-sm">
                   <div className="flex items-center space-x-2 text-[var(--text-primary)] font-bold text-sm">
                     <CheckCircle2 className="w-4 h-4 text-[var(--accent)]" />
                     <span>Enduring Trust</span>
@@ -226,7 +226,7 @@ export default function AboutLeadershipTeam() {
                 >
                   
                   {/* FRONT FACE (SVSS ab-person-front) */}
-                  <div className="ab-team-face-front bg-[var(--surface)] border border-[var(--border)] shadow-md p-6 flex flex-col items-center justify-between text-center hover:border-[var(--accent)]/60 transition-colors">
+                  <div className="ab-team-face-front bg-[var(--canvas)] border border-[var(--border)] shadow-md p-6 flex flex-col items-center justify-between text-center hover:border-[var(--accent)]/60 transition-colors">
                     
                     {/* Top Row: Department & Quick LinkedIn */}
                     <div className="w-full flex items-center justify-between">

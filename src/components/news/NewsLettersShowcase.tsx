@@ -539,21 +539,16 @@ export default function NewsLettersShowcase() {
                   </div>
                 </div>
                 <div className="h-10 w-px bg-[var(--border)]" />
-                <div className="relative h-12 w-32 sm:h-14 sm:w-36">
-                  <Image
-                    src={getAssetUrl('/images/msme-black-transparent.png')}
-                    alt="Ministry of MSME Registered"
-                    fill
-                    sizes="144px"
-                    className="light-theme-only object-contain object-center"
-                  />
-                  <Image
-                    src={getAssetUrl('/images/msme-white-transparent.png')}
-                    alt="Ministry of MSME Registered"
-                    fill
-                    sizes="144px"
-                    className="dark-theme-only object-contain object-center"
-                  />
+                <div className="dark:bg-white/95 dark:px-3 dark:py-1.5 dark:rounded-xl">
+                  <div className="relative h-12 w-32 sm:h-14 sm:w-36">
+                    <Image
+                      src={getAssetUrl('/images/msme-black-transparent.png')}
+                      alt="Ministry of MSME Registered"
+                      fill
+                      sizes="144px"
+                      className="object-contain object-center"
+                    />
+                  </div>
                 </div>
               </div>
             </div>

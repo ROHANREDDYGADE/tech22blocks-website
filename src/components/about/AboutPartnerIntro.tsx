@@ -15,7 +15,7 @@ export default function AboutPartnerIntro() {
   ];
 
   return (
-    <section className="relative py-10 sm:py-14 lg:py-16 bg-[var(--surface)] text-[var(--text-primary)] border-b border-[var(--border)] overflow-hidden transition-colors duration-200">
+    <section className="relative py-10 sm:py-14 lg:py-16 bg-[var(--canvas)] text-[var(--text-primary)] border-b border-[var(--border)] overflow-hidden transition-colors duration-200">
       <StarWatermark size={550} position="top-right" variant="blue" opacity={0.02} rotate={12} />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-8 sm:space-y-10">
@@ -48,7 +48,7 @@ export default function AboutPartnerIntro() {
             return (
               <div 
                 key={idx}
-                className="p-5 sm:p-6 rounded-2xl bg-[var(--surface-elevated)] border border-[var(--border)] hover:border-[var(--accent)]/50 transition-all duration-300 hover:-translate-y-1 shadow-sm group"
+                className="p-5 sm:p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)]/50 transition-all duration-300 hover:-translate-y-1 shadow-sm group"
               >
                 <div className="w-10 h-10 rounded-xl bg-[var(--accent)]/10 border border-[var(--accent)]/20 flex items-center justify-center text-[var(--accent)] mb-3 group-hover:bg-[var(--accent)] group-hover:text-white transition-colors duration-200">
                   <Icon className="w-5 h-5" />

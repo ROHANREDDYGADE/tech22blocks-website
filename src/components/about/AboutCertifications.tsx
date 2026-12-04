@@ -28,7 +28,7 @@ const CERTIFICATES: CertItem[] = [
   {
     id: 'msme',
     lightLogoSrc: '/images/msme-black-transparent.png',
-    darkLogoSrc: '/images/msme-white-transparent.png',
+    darkLogoSrc: '/images/msme-black-transparent.png',
     logoAlt: 'Ministry of MSME Govt. of India',
     logoWidth: 165,
     logoHeight: 54,
@@ -89,7 +89,7 @@ export default function AboutCertifications() {
   return (
     <section
       id="verified-standards"
-      className="relative py-10 sm:py-12 lg:py-14 bg-[var(--canvas)] text-[var(--text-primary)] border-b border-[var(--border)] transition-colors duration-200"
+      className="relative py-10 sm:py-12 lg:py-14 bg-[var(--surface)] text-[var(--text-primary)] border-b border-[var(--border)] transition-colors duration-200"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
@@ -115,31 +115,18 @@ export default function AboutCertifications() {
               return (
                 <div
                   key={cert.id}
-                  className="relative rounded-3xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)]/60 shadow-sm hover:shadow-xl z-10 transition-all duration-300 group"
+                  className="relative rounded-3xl bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--accent)]/60 shadow-sm hover:shadow-xl z-10 transition-all duration-300 group"
                 >
                   <div className="p-6 sm:p-8 flex flex-col justify-between h-full">
                     <div>
-                      {/* Pure Transparent Logo Directly on Card Background */}
-                      <div
-                        className={`h-14 sm:h-16 inline-flex items-center mb-5 ${
-                          cert.id === 'dpiit'
-                            ? 'dark:bg-white/95 dark:px-3.5 dark:py-1.5 dark:rounded-xl'
-                            : ''
-                        }`}
-                      >
+                      {/* Pure Authentic Logo Directly on Light Card, High-Contrast Backing in Dark Mode */}
+                      <div className="h-14 sm:h-16 inline-flex items-center mb-5 dark:bg-white/95 dark:px-3.5 dark:py-1.5 dark:rounded-xl">
                         <Image
                           src={getAssetUrl(cert.lightLogoSrc)}
                           alt={cert.logoAlt}
                           width={cert.logoWidth}
                           height={cert.logoHeight}
-                          className="light-theme-only object-contain object-left max-h-14 w-auto"
-                        />
-                        <Image
-                          src={getAssetUrl(cert.darkLogoSrc)}
-                          alt={cert.logoAlt}
-                          width={cert.logoWidth}
-                          height={cert.logoHeight}
-                          className="dark-theme-only object-contain object-left max-h-14 w-auto"
+                          className="object-contain object-left max-h-14 w-auto"
                         />
                       </div>
 
