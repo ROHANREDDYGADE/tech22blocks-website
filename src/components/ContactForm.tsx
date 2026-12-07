@@ -6,10 +6,10 @@ import { COMPANY } from '@/data/company';
 
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 const WEB3FORMS_ACCESS_KEY =
-  process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? '36a4fa12-3302-45a7-9575-ead3d8fce951';
+  process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? 'adfb0f11-231c-44c8-ba72-372e3ae6b221';
 const GOOGLE_SHEET_SCRIPT_URL =
   process.env.NEXT_PUBLIC_GOOGLE_SHEET_URL ??
-  'https://script.google.com/macros/s/AKfycbxZZTC4Wc2IUQojKJ8W_RipdBZr9MQWqgKCtzei6UTBbz9aaf_25xMJIXsSxjdG4KlOjA/exec';
+  'https://script.google.com/macros/s/AKfycbxx2tbewtZAR2wBYiIah-TTUF64_1nQUkuOufHAh4mITPsEGWHg9Jja2SLEGasc_czm-w/exec';
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
