@@ -67,24 +67,24 @@ export default function CompanyIntro() {
             </div>
           </div>
 
-          {/* Right Column: High-Craft Photo Staging + Glassmorphic Funfact Card */}
+          {/* Right Column: Bespoke Architectural Diorama Staging + Glassmorphic Funfact Card */}
           <div className="lg:col-span-6 relative flex flex-col items-center lg:items-end">
             
-            {/* Engineer Working Photo with Concentric Squircle Radius */}
-            <div className="relative w-full max-w-[440px] h-[220px] sm:h-auto rounded-[var(--radius-shell)] overflow-hidden shadow-2xl border border-[var(--border)] group">
+            {/* Bespoke 4:3 Tech22Blocks Architectural Hardware/Software Visual */}
+            <div className="relative w-full max-w-[520px] aspect-[4/3] rounded-2xl sm:rounded-[var(--radius-shell)] overflow-hidden shadow-2xl border border-[var(--border)] group bg-slate-900">
               <Image 
-                src={getAssetUrl('/images/about_image_6.webp')} 
-                alt="Tech22Blocks Engineering Team at work" 
-                width={396} 
-                height={480} 
-                className="w-full h-full sm:h-auto object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                src={getAssetUrl('/images/about-tech22blocks-diorama.jpg')} 
+                alt="Tech22Blocks modular software architecture and telemetry systems diorama" 
+                width={1200} 
+                height={900} 
+                className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[var(--canvas)] via-transparent to-transparent opacity-80" />
+              <div className="hidden sm:block absolute inset-0 bg-gradient-to-t from-[var(--canvas)]/70 via-transparent to-transparent" />
             </div>
 
-            {/* Overlapping Surface Funfact Card (Exact Techco Software Company Staging) */}
+            {/* Overlapping Surface Funfact Card (Clean Unclipped Spacing on Mobile, Tabletop Overlap on Desktop) */}
             <div 
-              className="relative -mt-6 sm:-mt-14 lg:-mt-22 w-full max-w-[490px] bg-[var(--surface)] text-[var(--text-primary)] p-4 sm:p-7 rounded-2xl sm:rounded-[26px] shadow-[0_20px_50px_-15px_rgba(0,0,0,0.3)] border border-[var(--border)] hover:border-[var(--accent)]/50 z-20 transition-all duration-300 group/card overflow-hidden"
+              className="relative mt-3 sm:-mt-10 lg:-mt-14 w-full max-w-[490px] bg-[var(--surface)] text-[var(--text-primary)] p-4 sm:p-7 rounded-2xl sm:rounded-[26px] shadow-[0_20px_50px_-15px_rgba(0,0,0,0.3)] border border-[var(--border)] hover:border-[var(--accent)]/50 z-20 transition-all duration-300 group/card overflow-hidden"
             >
               {/* Corner Ambient Glow Accent */}
               <div 
