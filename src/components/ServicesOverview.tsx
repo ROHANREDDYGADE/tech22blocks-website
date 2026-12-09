@@ -283,107 +283,76 @@ export default function ServicesOverview() {
             return (
             <div
               key={service.id}
-              className={`group card-surface p-4 sm:p-7 ${hideOnCompactMobile ? 'hidden sm:flex' : 'flex'} flex-col justify-between hover:border-[var(--accent)] hover:shadow-2xl transition-all duration-500 ease-out relative rounded-[20px] sm:rounded-tl-[26px] sm:rounded-bl-[26px] sm:rounded-br-[30px] sm:rounded-tr-[10px] overflow-hidden hover:-translate-y-2 cursor-pointer w-full ${
+              className={`card-surface p-5 sm:p-7 ${hideOnCompactMobile ? 'hidden sm:flex' : 'flex'} flex-col justify-between relative rounded-2xl sm:rounded-[22px] w-full ${
                 isSeventh
-                  ? 'md:w-full lg:w-[calc(50%-14px)] xl:w-[calc(25%-21px)]'
+                  ? 'md:w-[calc(50%-14px)] lg:w-[calc(50%-14px)] xl:w-[calc(25%-21px)]'
                   : 'md:w-[calc(50%-14px)] lg:w-[calc(33.333%-19px)] xl:w-[calc(25%-21px)]'
               }`}
-              style={{
-                ['--service-glow' as any]: service.glowColor,
-              }}
             >
-              {/* 1. Curved Quarter-Circle Semi-Circle Ambient Glow Accent (Expands & Radiates on Hover) */}
-              <div 
-                aria-hidden="true" 
-                className={`absolute -top-8 -right-8 w-40 h-40 rounded-bl-full bg-gradient-to-bl ${service.cornerGradient} transition-all duration-500 ease-out pointer-events-none group-hover:scale-125 opacity-40 group-hover:opacity-100 blur-[2px] group-hover:blur-0`}
-                style={{
-                  boxShadow: `0 0 50px ${service.glowColor}`,
-                }}
-              />
-
-              {/* 2. Soft Ambient Underglow Inside Card (Gives visual richness even when NOT on hover) */}
-              <div 
-                aria-hidden="true"
-                className="absolute inset-0 bg-radial from-[var(--accent)]/[0.04] via-transparent to-transparent opacity-50 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-              />
-
-              {/* 3. Techco-Style Architectural Corner Accent Notch */}
-              <div 
-                aria-hidden="true" 
-                className="absolute top-0 right-0 w-8 h-8 pointer-events-none z-10 overflow-hidden"
-              >
-                <div className="absolute top-0 right-0 w-12 h-12 bg-[var(--surface-elevated)] transform rotate-45 translate-x-6 -translate-y-6 border-b border-[var(--border)] group-hover:border-[var(--accent)] transition-colors duration-300" />
-              </div>
-
-              <div className="relative z-10 flex-1 flex flex-col">
-                {/* Top Row: Icon Container + Monospace Index Capsule */}
-                <div className="flex items-center justify-between mb-3.5 sm:mb-6">
-                  
-                  {/* Interactive Colored Icon Vessel (matching Why Tech22Blocks palette) */}
-                  <div className="w-12 h-12 sm:w-16 sm:h-16 p-2 sm:p-2.5 rounded-xl sm:rounded-2xl bg-[var(--accent)]/[0.08] dark:bg-slate-800/90 border border-[var(--accent)]/25 flex items-center justify-center transition-all duration-400 group-hover:scale-110 group-hover:border-[var(--accent)] group-hover:shadow-[0_0_24px_rgba(10,133,177,0.3)] shadow-sm relative overflow-hidden">
-                    <div className={`absolute inset-0 bg-gradient-to-br ${service.accentGradient} opacity-0 group-hover:opacity-15 transition-opacity duration-300`} />
-                    <div className="relative z-10 scale-75 sm:scale-100 transition-transform duration-300 group-hover:scale-105">
+              <div className="flex-1 flex flex-col">
+                {/* Top Row: Clean Static Icon Container + Monospace Code */}
+                <div className="flex items-center justify-between mb-4 sm:mb-5">
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 p-2 sm:p-2.5 rounded-xl bg-[var(--accent)]/[0.08] dark:bg-slate-800/80 border border-[var(--border)] flex items-center justify-center">
+                    <div className="scale-90 sm:scale-100">
                       {service.iconSvg}
                     </div>
                   </div>
                   
-                  {/* Status & Glowing Number Capsule */}
-                  <div className="flex items-center gap-2 pr-1 sm:pr-2">
+                  <div className="flex items-center gap-2">
                     {service.isComingSoon ? (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-[10px] font-mono tracking-wider text-amber-500 uppercase font-bold">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-400/10 border border-amber-400/25 text-[10px] font-mono tracking-wider text-amber-500 uppercase font-semibold">
                         <Sparkles className="w-3 h-3 text-amber-500" />
                         <span>Coming Soon</span>
                       </span>
                     ) : null}
 
-                    {/* Number Badge: Inverts to glowing gradient on hover */}
-                    <span className={`text-xs font-mono font-bold px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full border border-[var(--border)] text-[var(--text-muted)] transition-all duration-300 bg-[var(--surface-elevated)] group-hover:text-white group-hover:border-transparent group-hover:shadow-md group-hover:bg-gradient-to-r ${service.accentGradient}`}>
+                    <span className="text-xs font-mono font-bold text-[var(--text-muted)]">
                       {service.code}
                     </span>
                   </div>
                 </div>
 
                 {/* Service Category */}
-                <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-[var(--accent)] font-bold block mb-1 sm:mb-1.5 transition-colors group-hover:text-[var(--accent-light)]">
+                <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-[var(--accent)] font-bold block mb-1">
                   {service.category}
                 </span>
 
                 {/* Service Title */}
-                <h3 className="text-lg sm:text-2xl xl:text-[1.3rem] font-bold text-[var(--text-primary)] mb-1.5 sm:mb-3 leading-snug group-hover:text-[var(--accent)] transition-colors font-display">
-                  <Link href={service.href} className="hover:underline">
+                <h3 className="text-lg sm:text-xl font-bold text-[var(--text-primary)] mb-2 leading-snug font-display">
+                  <Link href={service.href} className="hover:text-[var(--accent)] transition-colors">
                     {service.title}
                   </Link>
                 </h3>
 
                 {/* Short Description */}
-                <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed mb-3.5 sm:mb-6 line-clamp-2">
+                <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed mb-4 sm:mb-5 line-clamp-2">
                   {service.shortDesc}
                 </p>
 
-                {/* Key Deliverables / Points (Full boxes on sm+, concise tags hidden on compact mobile cards to keep scroll light) */}
-                <ul className="hidden sm:block space-y-2.5 mb-8">
+                {/* Key Deliverables (Clean static list rows without button borders) */}
+                <ul className="hidden sm:block space-y-2.5 mb-6">
                   {service.features.map((feat, idx) => (
                     <li
                       key={idx}
-                      className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm text-[var(--text-primary)] font-medium bg-[var(--surface-elevated)] border border-[var(--border)] transition-all duration-200 group-hover:bg-[var(--surface)] group-hover:border-[var(--border-subtle)] hover:!border-[var(--accent)] hover:!translate-x-1 shadow-2xs"
+                      className="flex items-center gap-2.5 text-xs sm:text-sm text-[var(--text-muted)] font-normal"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-[var(--accent)] flex-shrink-0 transition-transform duration-200 group-hover:scale-110" />
+                      <CheckCircle2 className="w-4 h-4 text-[var(--accent)] flex-shrink-0" />
                       <span className="truncate">{feat}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              {/* Luminous Shimmer Explore Service Button with Left-to-Right Continuous Shimmer */}
-              <div className="pt-3 sm:pt-5 border-t border-[var(--border)] relative z-10 mt-auto">
+              {/* Refined Glowing Brand Action Button */}
+              <div className="pt-3 sm:pt-4 border-t border-[var(--border)] mt-auto">
                 <Link 
                   href={service.href}
-                  className={`relative w-full min-h-[46px] sm:min-h-[60px] inline-flex items-center justify-between gap-3 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-bold text-white text-left leading-snug transition-all duration-300 btn-shimmer-sweep shadow-sm hover:shadow-lg hover:-translate-y-0.5 group/btn overflow-hidden bg-gradient-to-r ${service.accentGradient}`}
+                  className="w-full min-h-[46px] sm:min-h-[50px] inline-flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-[#0A85B1] via-[#0284C7] to-[#0EA5E9] shadow-[0_6px_18px_-4px_rgba(14,165,233,0.48)] hover:shadow-[0_10px_24px_-4px_rgba(14,165,233,0.7)] hover:-translate-y-0.5 text-left leading-snug transition-all duration-200 group/btn"
                 >
-                  <span className="relative z-10 font-display">
+                  <span className="font-display">
                     {service.ctaLabel || `Explore ${service.title}`}
                   </span>
-                  <ArrowRight className="w-4 h-4 flex-shrink-0 relative z-10 transition-transform duration-200 group-hover/btn:translate-x-1.5" />
+                  <ArrowRight className="w-4 h-4 flex-shrink-0 transition-transform duration-200 group-hover/btn:translate-x-1" />
                 </Link>
               </div>
 

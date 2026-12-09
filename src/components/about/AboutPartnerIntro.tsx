@@ -48,9 +48,9 @@ export default function AboutPartnerIntro() {
             return (
               <div 
                 key={idx}
-                className="p-3.5 sm:p-6 rounded-xl sm:rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)]/50 transition-all duration-300 hover:-translate-y-1 shadow-sm group"
+                className="p-3.5 sm:p-6 rounded-xl sm:rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-sm"
               >
-                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-[var(--accent)]/10 border border-[var(--accent)]/20 flex items-center justify-center text-[var(--accent)] mb-2 sm:mb-3 group-hover:bg-[var(--accent)] group-hover:text-white transition-colors duration-200">
+                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-[var(--accent)]/10 border border-[var(--accent)]/20 flex items-center justify-center text-[var(--accent)] mb-2 sm:mb-3">
                   <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
                 <div className="text-xl sm:text-3xl lg:text-4xl font-extrabold text-[var(--text-primary)] font-display tracking-tight">

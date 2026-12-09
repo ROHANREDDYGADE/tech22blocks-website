@@ -694,8 +694,8 @@ export default function WebAppServicePage() {
 
           {/* Hero Copy */}
           <div className="text-center max-w-4xl mx-auto space-y-4 sm:space-y-5 mb-7 sm:mb-12">
-            <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[var(--accent)] px-3.5 py-1.5 rounded-full bg-[var(--accent)]/10 border border-[var(--accent)]/30 backdrop-blur-sm">
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] animate-pulse" />
+            <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[var(--accent)] px-3.5 py-1.5 rounded-full bg-[var(--accent)]/10 border border-[var(--accent)]/25">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
               <span>Website designing &amp; web apps</span>
             </div>
 
@@ -1598,7 +1598,7 @@ export default function WebAppServicePage() {
             {reasonsToInvest.map((reason, idx) => (
               <div
                 key={idx}
-                className="group relative pl-16 pr-6 py-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] transition-all duration-200 hover:-translate-y-0.5 flex items-center"
+                className="relative pl-16 pr-6 py-6 rounded-2xl bg-[var(--surface)] border border-[var(--border)] flex items-center"
               >
                 <span className="absolute left-5 top-1/2 -translate-y-1/2 text-3xl font-extrabold font-mono text-[var(--accent)]">
                   0{idx + 1}
@@ -1638,7 +1638,7 @@ export default function WebAppServicePage() {
             {destinationBenefits.map((item, idx) => (
               <div
                 key={idx}
-                className="p-6 sm:p-7 rounded-2xl bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--accent)] transition-all duration-300 hover:-translate-y-1 shadow-sm text-center flex flex-col items-center"
+                className="p-6 sm:p-7 rounded-2xl bg-[var(--canvas)] border border-[var(--border)] shadow-sm text-center flex flex-col items-center"
               >
                 <div className="w-16 h-16 rounded-2xl bg-[var(--accent)]/10 border border-[var(--accent)]/20 p-3 flex items-center justify-center mb-4">
                   <Image
@@ -1716,10 +1716,10 @@ export default function WebAppServicePage() {
             {techStackTabs[activeTechTab]?.items.map((tech) => (
               <li
                 key={tech.name}
-                className="flex flex-col items-center gap-2 group"
+                className="flex flex-col items-center gap-2"
                 title={tech.name}
               >
-                <span className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white border border-[var(--border)] shadow-sm group-hover:shadow-md group-hover:-translate-y-1 transition-all duration-200 flex items-center justify-center p-3">
+                <span className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white border border-[var(--border)] shadow-sm flex items-center justify-center p-3">
                   <Image
                     src={getAssetUrl(tech.icon)}
                     alt={tech.name}

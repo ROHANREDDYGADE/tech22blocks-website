@@ -30,7 +30,7 @@ export default function AboutTwoPillars() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-8">
           
           {/* Pillar 1: Proprietary Products */}
-          <div className="p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-[var(--surface-elevated)] border border-[var(--border)] hover:border-[var(--accent)]/50 transition-all duration-300 hover:-translate-y-1 shadow-md space-y-3.5 sm:space-y-5 flex flex-col justify-between group">
+          <div className="p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-[var(--surface-elevated)] border border-[var(--border)] shadow-md space-y-3.5 sm:space-y-5 flex flex-col justify-between">
             <div className="space-y-3 sm:space-y-4">
               <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[var(--accent)]/10 border border-[var(--accent)]/30 flex items-center justify-center text-[var(--accent)]">
                 <Box className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -77,7 +77,7 @@ export default function AboutTwoPillars() {
           </div>
 
           {/* Pillar 2: Custom Technology Solutions */}
-          <div className="p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-[var(--surface-elevated)] border border-[var(--border)] hover:border-[var(--accent)]/50 transition-all duration-300 hover:-translate-y-1 shadow-md space-y-3.5 sm:space-y-5 flex flex-col justify-between group">
+          <div className="p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-[var(--surface-elevated)] border border-[var(--border)] shadow-md space-y-3.5 sm:space-y-5 flex flex-col justify-between">
             <div className="space-y-3 sm:space-y-4">
               <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[var(--accent)]/10 border border-[var(--accent)]/30 flex items-center justify-center text-[var(--accent)]">
                 <Wrench className="w-5 h-5 sm:w-6 sm:h-6" />

@@ -519,7 +519,7 @@ export default function VoiSageProductPage() {
               />
 
               <div className="relative flex items-center justify-center">
-                {/* Metallic Smartphone Shell matching voisage.in .phone-device */}
+                {/* Metallic Smartphone Shell */}
                 <div className="relative w-[265px] sm:w-[304px] rounded-[36px] sm:rounded-[42px] p-[7px] bg-gradient-to-br from-[#16181c] via-[#3a3f47] to-[#111317] border border-slate-500/70 shadow-[0_0_0_3px_#0d0f13,0_28px_65px_rgba(2,6,23,0.65)] transform lg:rotate-[4deg] hover:rotate-0 transition-transform duration-500 text-white">
                   {/* Top Notch Bar */}
                   <div className="bg-[#090909] rounded-t-[30px] sm:rounded-t-[35px] px-5 h-10 sm:h-11 flex items-center justify-between text-[10px] font-semibold">
@@ -603,33 +603,12 @@ export default function VoiSageProductPage() {
 
                     {/* Screen Bottom Footer */}
                     <div className="pt-3 mt-3 border-t border-slate-800/80 flex items-center gap-2 text-[10px] text-slate-400 font-mono">
-                      <span className="w-2 h-2 rounded-full bg-[#087bff] animate-pulse" />
+                      <span className="w-2 h-2 rounded-full bg-[#087bff]" />
                       <span>Sample call</span>
                       <span className="ml-auto tabular-nums">00:28</span>
                     </div>
                   </div>
                 </div>
-
-                {/* Overlapping Floating Note Card (Matched to voisage.in .floating-note) */}
-                <a
-                  href={VOISAGE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hidden sm:flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-slate-950/95 hover:bg-slate-900 border border-slate-700 shadow-2xl text-white absolute -bottom-2 -right-4 sm:-right-8 transform -rotate-3 hover:rotate-0 transition-all duration-300 z-20"
-                >
-                  <span className="w-9 h-9 rounded-full bg-[#087bff] text-white flex items-center justify-center flex-shrink-0">
-                    <Phone className="w-4 h-4" />
-                  </span>
-                  <div className="text-left">
-                    <strong className="block text-xs font-bold leading-tight">
-                      Step in when it matters.
-                    </strong>
-                    <span className="block text-[10px] text-slate-300 mt-0.5">
-                      Join the call from your app.
-                    </span>
-                  </div>
-                  <ArrowRight className="w-4 h-4 text-sky-400 ml-1" />
-                </a>
               </div>
 
               <div className="mt-6 flex items-center gap-2 text-[11px] font-mono text-[var(--text-muted)]">
@@ -1063,26 +1042,21 @@ export default function VoiSageProductPage() {
               return (
                 <div
                   key={card.title}
-                  className="group relative p-4 sm:p-6 rounded-2xl bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--accent)] hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 overflow-hidden"
+                  className="p-4 sm:p-6 rounded-2xl bg-[var(--canvas)] border border-[var(--border)] shadow-sm"
                 >
-                  <div
-                    aria-hidden="true"
-                    className="absolute -top-8 -right-8 w-28 h-28 rounded-bl-full bg-gradient-to-bl from-[var(--accent)]/20 via-sky-500/10 to-transparent transition-transform duration-500 group-hover:scale-125 pointer-events-none"
-                  />
-
-                  <div className="flex items-center justify-between mb-4 relative z-10">
+                  <div className="flex items-center justify-between mb-4">
                     <div className="w-10 h-10 rounded-xl bg-[var(--accent)]/10 text-[var(--accent)] border border-[var(--accent)]/25 flex items-center justify-center">
                       <IconComp className="w-5 h-5" />
                     </div>
-                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[var(--accent)]/10 text-[var(--accent)] border border-[var(--accent)]/20">
+                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--accent)]">
                       0{idx + 1} • {card.badge}
                     </span>
                   </div>
 
-                  <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)] font-display tracking-tight mb-2 relative z-10 group-hover:text-[var(--accent)] transition-colors">
+                  <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)] font-display tracking-tight mb-2">
                     {card.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed relative z-10">
+                  <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
                     {card.description}
                   </p>
                 </div>
@@ -1137,8 +1111,8 @@ export default function VoiSageProductPage() {
 
           <ul className="flex flex-wrap justify-center gap-3 sm:gap-6 max-w-4xl mx-auto">
             {VOISAGE_TECH_TABS[activeTechTab]?.items.map((tech) => (
-              <li key={tech.name} className="flex flex-col items-center gap-1.5 sm:gap-2 group" title={tech.name}>
-                <span className="w-16 h-16 sm:w-24 sm:h-24 rounded-2xl bg-white border border-[var(--border)] shadow-sm group-hover:shadow-md group-hover:-translate-y-1 transition-all duration-200 flex items-center justify-center p-2.5 sm:p-3">
+              <li key={tech.name} className="flex flex-col items-center gap-1.5 sm:gap-2" title={tech.name}>
+                <span className="w-16 h-16 sm:w-24 sm:h-24 rounded-2xl bg-white border border-[var(--border)] shadow-sm flex items-center justify-center p-2.5 sm:p-3">
                   <Image
                     src={getAssetUrl(tech.icon)}
                     alt={tech.name}

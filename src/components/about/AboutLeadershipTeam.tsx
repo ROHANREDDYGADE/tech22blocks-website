@@ -63,7 +63,6 @@ const TEAM_MEMBERS: TeamMember[] = [
 
 export default function AboutLeadershipTeam() {
   const [flippedCards, setFlippedCards] = useState<Record<string, boolean>>({});
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [storyExpandedMobile, setStoryExpandedMobile] = useState(false);
   const { foundersVision } = COMPANY;
 
@@ -210,7 +209,7 @@ export default function AboutLeadershipTeam() {
             <StaggeredText text="Team" isShimmer />
           </h3>
           <p className="mt-2 sm:mt-3 text-xs sm:text-sm lg:text-base text-[var(--text-muted)] font-normal">
-            Founders, engineering architects, and department heads building production software and AI systems together. Tap any card to read more.
+            Founders, engineering architects, and department heads building production software and AI systems together. Click or tap any card to read more.
           </p>
         </div>
 
@@ -223,18 +222,12 @@ export default function AboutLeadershipTeam() {
         {/* 4 Interactive 3D Flip Cards (Swipeable Carousel on < sm, Grid on sm+/Desktop) */}
         <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 overflow-x-auto sm:overflow-visible snap-x snap-mandatory gap-4 sm:gap-6 pb-2 sm:pb-0 scrollbar-none">
           {TEAM_MEMBERS.map((member) => {
-            const isFlipped = hoveredId === member.id || !!flippedCards[member.id];
+            const isFlipped = !!flippedCards[member.id];
 
             return (
               <div 
                 key={member.id} 
                 className="ab-team-card w-[76vw] max-w-[290px] sm:w-full sm:max-w-none flex-shrink-0 snap-start"
-                onMouseEnter={() => {
-                  if (typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches) {
-                    setHoveredId(member.id);
-                  }
-                }}
-                onMouseLeave={() => setHoveredId((prev) => (prev === member.id ? null : prev))}
               >
                 <div 
                   className={`ab-team-flipper cursor-pointer ${isFlipped ? 'flipped' : ''}`}
@@ -248,7 +241,7 @@ export default function AboutLeadershipTeam() {
                     }
                   }}
                   aria-expanded={isFlipped}
-                  aria-label={`${member.name}, ${member.role}. Hover or tap to read more.`}
+                  aria-label={`${member.name}, ${member.role}. Click or tap to read more.`}
                 >
                   
                   {/* FRONT FACE (SVSS ab-person-front) */}
@@ -290,7 +283,7 @@ export default function AboutLeadershipTeam() {
                     <div className="w-full pt-3 border-t border-[var(--border)]/70 flex items-center justify-center gap-1.5 text-xs text-[var(--text-muted)] font-mono font-medium">
                       <RotateCw className="w-3.5 h-3.5 text-[var(--accent)]" />
                       <span className="sm:hidden">Tap card to read bio</span>
-                      <span className="hidden sm:inline">Hover card to read bio</span>
+                      <span className="hidden sm:inline">Click card to read bio</span>
                     </div>
 
                   </div>

@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { getAssetUrl } from '@/utils/assets';
 import { StaggeredText } from '@/components/design-system/KineticTypography';
 
@@ -12,8 +12,8 @@ export interface IndustryItem {
   num: string;
   title: string;
   description: string;
+  deliverables: string[];
   image: string;
-  href: string;
 }
 
 export const INDUSTRIES_DATA: IndustryItem[] = [
@@ -22,64 +22,64 @@ export const INDUSTRIES_DATA: IndustryItem[] = [
     num: '01',
     title: 'Education',
     description: 'Learning apps, online classes and school management systems that keep students engaged.',
+    deliverables: ['LMS Portals', 'Live Classrooms', 'Student Tracking'],
     image: '/images/industries/education.jpg',
-    href: '/contact/',
   },
   {
     id: 'logistics',
     num: '02',
     title: 'Logistics',
     description: 'Fleet, delivery and warehouse software for smooth, trackable operations.',
+    deliverables: ['Fleet GPS', 'Dispatch Routing', 'Warehouse Sync'],
     image: '/images/industries/logistics.jpg',
-    href: '/contact/',
   },
   {
     id: 'social-network',
     num: '03',
     title: 'Social Networking',
     description: 'Community and social apps with real-time chat, feeds, and creator monetization tools.',
+    deliverables: ['Real-Time Chat', 'Activity Feeds', 'Creator Tools'],
     image: '/images/industries/social-network.jpg',
-    href: '/contact/',
   },
   {
     id: 'fitness',
     num: '04',
     title: 'Fitness',
     description: 'Workout, membership and coaching apps that keep members coming back.',
+    deliverables: ['Workout Plans', 'Memberships', 'Coach Portals'],
     image: '/images/industries/fitness.jpg',
-    href: '/contact/',
   },
   {
     id: 'travel',
     num: '05',
     title: 'Travel',
     description: 'Booking apps for hotels, trips, and travel services with real-time availability.',
+    deliverables: ['Live Booking', 'Itinerary Sync', 'Hotel Inventory'],
     image: '/images/industries/travel.jpg',
-    href: '/contact/',
   },
   {
     id: 'ecommerce',
     num: '06',
     title: 'E-commerce',
     description: 'Online stores and shopping apps with secure payments and easy order management.',
+    deliverables: ['Storefront UI', 'Secure Checkout', 'Order Management'],
     image: '/images/industries/ecommerce.jpg',
-    href: '/contact/',
   },
   {
     id: 'ondemand',
     num: '07',
     title: 'On Demand Services',
     description: 'Apps that connect customers with local services and verified technicians in a few taps.',
+    deliverables: ['Provider Matching', 'Live Tracking', 'Instant Payouts'],
     image: '/images/industries/ondemand.jpg',
-    href: '/contact/',
   },
   {
     id: 'health',
     num: '08',
     title: 'Health Services',
     description: 'Appointment, telemedicine and clinic apps that make healthcare easier to reach.',
+    deliverables: ['Telemedicine', 'Appointments', 'Clinic Records'],
     image: '/images/industries/health.jpg',
-    href: '/contact/',
   },
 ];
 
@@ -170,25 +170,25 @@ export default function IndustriesSection() {
                   flexGrow: isOpen ? 3.6 : 1,
                   flexBasis: '0px',
                 }}
-                className={`group relative h-full rounded-[24px] overflow-hidden bg-slate-950 transition-all duration-700 ease-[cubic-bezier(0.2,0.8,0.2,1)] cursor-pointer shadow-lg border border-[var(--border)] hover:border-[var(--accent)] ${
-                  isOpen ? 'border-[var(--accent)] shadow-2xl' : ''
+                className={`relative h-full rounded-[24px] overflow-hidden bg-slate-950 transition-all duration-700 ease-[cubic-bezier(0.2,0.8,0.2,1)] cursor-default shadow-lg border ${
+                  isOpen ? 'border-[var(--accent)]/60 shadow-2xl' : 'border-white/10'
                 }`}
               >
-                {/* Background Image with Zoom on Expand */}
+                {/* Background Image with Subtle Focus Transition */}
                 <Image
                   src={getAssetUrl(ind.image)}
                   alt={ind.title}
                   fill
                   sizes="(max-width: 1200px) 25vw, 400px"
                   className={`object-cover object-center transition-all duration-700 ${
-                    isOpen ? 'scale-105 saturate-100' : 'scale-100 saturate-75 opacity-70 group-hover:opacity-90'
+                    isOpen ? 'scale-105 saturate-100' : 'scale-100 saturate-75 opacity-70'
                   }`}
                 />
 
                 {/* Multi-stage High-Contrast Dark Gradient Overlay */}
                 <div 
                   className={`absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent transition-opacity duration-500 ${
-                    isOpen ? 'opacity-90' : 'opacity-70 group-hover:opacity-60'
+                    isOpen ? 'opacity-90' : 'opacity-70'
                   }`} 
                 />
 
@@ -208,31 +208,32 @@ export default function IndustriesSection() {
                     <div className="flex justify-center pb-2">
                       <span 
                         style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
-                        className="font-bold text-sm text-white tracking-wider px-2 py-3 rounded-full bg-black/40 backdrop-blur-md border border-white/20 whitespace-nowrap transition-transform duration-300 group-hover:scale-105"
+                        className="font-bold text-sm text-white tracking-wider px-2 py-3 rounded-full bg-black/40 backdrop-blur-md border border-white/20 whitespace-nowrap"
                       >
                         {ind.title}
                       </span>
                     </div>
                   )}
 
-                  {/* When Card is Active / Open: Full Title, Paragraph, and Pill Link */}
+                  {/* When Card is Active / Open: Title, Workflow Scope & Deliverable Specs */}
                   {isOpen && (
-                    <div className="space-y-2 animate-fadeIn">
+                    <div className="space-y-2.5 animate-fadeIn">
                       <h3 className="text-xl sm:text-2xl font-extrabold text-white">
                         {ind.title}
                       </h3>
                       <p className="text-xs sm:text-sm text-slate-200 line-clamp-3 leading-relaxed max-w-sm">
                         {ind.description}
                       </p>
-                      
-                      <div className="pt-2">
-                        <Link
-                          href={ind.href}
-                          className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold text-slate-900 bg-white hover:bg-sky-50 shadow-md transition-all group/btn"
-                        >
-                          <span>Explore {ind.title}</span>
-                          <ArrowRight className="w-3.5 h-3.5 text-[var(--accent)] transition-transform duration-200 group-hover/btn:translate-x-1" />
-                        </Link>
+
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {ind.deliverables.map((item) => (
+                          <span
+                            key={item}
+                            className="px-2.5 py-1 rounded-md bg-white/10 backdrop-blur-sm border border-white/15 text-[11px] font-mono text-sky-100"
+                          >
+                            {item}
+                          </span>
+                        ))}
                       </div>
                     </div>
                   )}
@@ -277,9 +278,6 @@ export default function IndustriesSection() {
                 <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-md text-white border border-white/20">
                   {ind.num} <span className="text-slate-400 font-normal">/ 08</span>
                 </span>
-                <span className="w-8 h-8 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white">
-                  <ArrowUpRight className="w-4 h-4" />
-                </span>
               </div>
 
               <div className="relative z-10 space-y-2">
@@ -289,14 +287,15 @@ export default function IndustriesSection() {
                 <p className="text-xs text-slate-200 font-normal leading-relaxed line-clamp-2">
                   {ind.description}
                 </p>
-                <div className="pt-1.5 sm:pt-2">
-                  <Link
-                    href={ind.href}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold text-slate-900 bg-white"
-                  >
-                    <span>Explore {ind.title}</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[var(--accent)]" />
-                  </Link>
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {ind.deliverables.map((item) => (
+                    <span
+                      key={item}
+                      className="px-2 py-0.5 rounded bg-white/10 border border-white/15 text-[10px] font-mono text-sky-100"
+                    >
+                      {item}
+                    </span>
+                  ))}
                 </div>
               </div>
             </div>

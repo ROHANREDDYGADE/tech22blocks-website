@@ -197,14 +197,14 @@ export default function BlogsShowcase() {
           {selectedCategory === 'All' && featuredBlog && (
             <article
               id={featuredBlog.slug}
-              className="scroll-mt-24 group relative rounded-2xl sm:rounded-3xl bg-[var(--surface)] border-2 border-[#007FA2]/45 dark:border-[#38BDF8]/40 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 transition-all duration-300 hover:border-[#007FA2] dark:hover:border-[#38BDF8]"
+              className="scroll-mt-24 relative rounded-2xl sm:rounded-3xl bg-[var(--surface)] border-2 border-[#007FA2]/45 dark:border-[#38BDF8]/40 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12"
             >
-              {/* Left Portrait Frame (Unobstructed Face + Official Tech22Blocks Branding) */}
+              {/* Left Portrait Frame */}
               <button
                 type="button"
                 onClick={() => setActiveArticle(featuredBlog)}
                 aria-label={`Read highlighted essay: ${featuredBlog.title}`}
-                className="lg:col-span-5 relative aspect-[16/10] sm:aspect-[16/11] lg:aspect-auto lg:min-h-[380px] w-full bg-white dark:bg-[#0F172A] overflow-hidden block border-b lg:border-b-0 lg:border-r border-[var(--border)] cursor-pointer text-left"
+                className="group/thumb lg:col-span-5 relative aspect-[16/10] sm:aspect-[16/11] lg:aspect-auto lg:min-h-[380px] w-full bg-white dark:bg-[#0F172A] overflow-hidden block border-b lg:border-b-0 lg:border-r border-[var(--border)] cursor-pointer text-left"
               >
                 <Image
                   src={getAssetUrl(featuredBlog.image)}
@@ -212,7 +212,7 @@ export default function BlogsShowcase() {
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                  className="object-cover object-top transition-transform duration-500 group-hover/thumb:scale-[1.03]"
                 />
               </button>
 
@@ -251,11 +251,11 @@ export default function BlogsShowcase() {
                     )}
                   </div>
 
-                  <h3 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors font-display tracking-tight leading-snug">
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] font-display tracking-tight leading-snug">
                     <button
                       type="button"
                       onClick={() => setActiveArticle(featuredBlog)}
-                      className="text-left cursor-pointer"
+                      className="text-left hover:text-[var(--accent)] transition-colors cursor-pointer"
                     >
                       {featuredBlog.title}
                     </button>
@@ -315,10 +315,10 @@ export default function BlogsShowcase() {
               <article
                 key={blog.slug}
                 id={blog.slug}
-                className={`scroll-mt-24 group relative rounded-2xl sm:rounded-3xl bg-[var(--surface)] border shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col justify-between ${
+                className={`scroll-mt-24 relative rounded-2xl sm:rounded-3xl bg-[var(--surface)] border shadow-lg overflow-hidden flex flex-col justify-between ${
                   blog.featured
                     ? 'border-2 border-[#007FA2]/60 dark:border-[#38BDF8]/50'
-                    : 'border-[var(--border)] hover:border-[var(--accent)]/60'
+                    : 'border-[var(--border)]'
                 }`}
               >
                 <div>
@@ -327,7 +327,7 @@ export default function BlogsShowcase() {
                     type="button"
                     onClick={() => setActiveArticle(blog)}
                     aria-label={`Read ${blog.title}`}
-                    className="relative aspect-[16/10] w-full bg-slate-950 overflow-hidden block border-b border-[var(--border)] cursor-pointer text-left"
+                    className="group/thumb relative aspect-[16/10] w-full bg-slate-950 overflow-hidden block border-b border-[var(--border)] cursor-pointer text-left"
                   >
                     <Image
                       src={getAssetUrl(blog.image)}
@@ -336,7 +336,7 @@ export default function BlogsShowcase() {
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       className={`object-cover ${
                         blog.imageFocus === 'top' ? 'object-top' : 'object-center'
-                      } transition-transform duration-500 group-hover:scale-105`}
+                      } transition-transform duration-500 group-hover/thumb:scale-105`}
                     />
                   </button>
 
@@ -377,11 +377,11 @@ export default function BlogsShowcase() {
                       )}
                     </div>
 
-                    <h3 className="text-lg sm:text-xl font-extrabold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors font-display tracking-tight leading-snug">
+                    <h3 className="text-lg sm:text-xl font-extrabold text-[var(--text-primary)] font-display tracking-tight leading-snug">
                       <button
                         type="button"
                         onClick={() => setActiveArticle(blog)}
-                        className="text-left cursor-pointer"
+                        className="text-left hover:text-[var(--accent)] transition-colors cursor-pointer"
                       >
                         {blog.title}
                       </button>
@@ -399,10 +399,10 @@ export default function BlogsShowcase() {
                   <button
                     type="button"
                     onClick={() => setActiveArticle(blog)}
-                    className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[var(--accent)] hover:underline cursor-pointer"
+                    className="group/read inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[var(--accent)] hover:underline cursor-pointer"
                   >
                     <span>Read Full Essay</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/read:translate-x-0.5" />
                   </button>
 
                   {blog.mediumUrl && (

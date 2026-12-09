@@ -77,11 +77,11 @@ export default function AboutCultureLife() {
             return (
               <div 
                 key={idx}
-                className="w-[78vw] max-w-[295px] md:w-full md:max-w-none flex-shrink-0 snap-start p-4 sm:p-7 rounded-xl sm:rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)]/50 transition-all duration-300 hover:-translate-y-1 shadow-sm group relative overflow-hidden"
+                className="w-[78vw] max-w-[295px] md:w-full md:max-w-none flex-shrink-0 snap-start p-4 sm:p-7 rounded-xl sm:rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-sm relative overflow-hidden"
               >
                 <div className={`absolute top-0 right-0 w-24 sm:w-28 h-24 sm:h-28 bg-gradient-to-bl ${item.tint} pointer-events-none rounded-bl-full`} />
 
-                <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[var(--accent)]/10 border border-[var(--accent)]/20 flex items-center justify-center text-[var(--accent)] mb-3 sm:mb-4 group-hover:bg-[var(--accent)] group-hover:text-white transition-colors duration-200">
+                <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[var(--accent)]/10 border border-[var(--accent)]/20 flex items-center justify-center text-[var(--accent)] mb-3 sm:mb-4">
                   <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
 

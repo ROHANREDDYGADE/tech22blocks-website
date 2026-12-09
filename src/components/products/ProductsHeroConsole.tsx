@@ -1,17 +1,16 @@
 'use client';
 
 import React from 'react';
-import { Shield, Sparkles } from 'lucide-react';
 import { getAssetUrl } from '@/utils/assets';
 
 export default function ProductsHeroConsole() {
   return (
     <div className="relative w-full flex justify-center lg:justify-end">
       <div className="relative w-full max-w-[260px] sm:max-w-[480px] lg:max-w-[540px] aspect-square flex items-center justify-center">
-        {/* Soft Volumetric Glow Behind 3D Composition */}
+        {/* Soft Static Volumetric Glow Behind 3D Composition */}
         <div
           aria-hidden="true"
-          className="absolute inset-6 bg-[var(--accent)]/18 rounded-full blur-3xl pointer-events-none transform-gpu animate-pulse"
+          className="absolute inset-6 bg-[var(--accent)]/14 rounded-full blur-3xl pointer-events-none transform-gpu"
         />
 
         {/* Crisp Orbital Halo Rings */}
@@ -24,11 +23,11 @@ export default function ProductsHeroConsole() {
           className="absolute inset-14 sm:inset-24 rounded-full border border-[var(--accent)]/15 animate-[spin_26s_linear_infinite_reverse] pointer-events-none"
         />
 
-        {/* Centerpiece: Large Animated 3D Technologist Character at Laptop */}
-        <div className="relative z-10 w-[84%] h-[84%] flex items-center justify-center transform-gpu transition-transform duration-700 hover:scale-105 animate-[float_6s_ease-in-out_infinite]">
+        {/* Centerpiece: Clean 3D Technologist Character at Laptop */}
+        <div className="relative z-10 w-[84%] h-[84%] flex items-center justify-center">
           <img
             src={getAssetUrl('/images/products/animated/technologist-man.png')}
-            alt="Tech22Blocks Product Builder — Animated 3D Illustration"
+            alt="Tech22Blocks Product Builder — 3D Illustration"
             className="w-full h-full object-contain drop-shadow-[0_24px_48px_rgba(10,133,177,0.34)]"
           />
         </div>
@@ -86,27 +85,6 @@ export default function ProductsHeroConsole() {
           />
         </div>
 
-        {/* Compact Outer Frosted Metric Pill 1 (Extreme Top-Center/Left Edge, Never Obscuring Visuals) */}
-        <div className="hidden sm:flex absolute -top-1 right-6 z-30 px-3 py-1.5 rounded-xl bg-[var(--surface-elevated)]/88 backdrop-blur-md border border-[var(--border)] shadow-lg items-center gap-2 pointer-events-none">
-          <div className="w-6 h-6 rounded-lg bg-emerald-500/15 text-emerald-500 flex items-center justify-center">
-            <Sparkles className="w-3.5 h-3.5" />
-          </div>
-          <div className="leading-tight">
-            <div className="text-[11px] font-bold text-[var(--text-primary)]">In-House R&amp;D Lab</div>
-            <div className="text-[9px] font-mono text-[var(--text-muted)]">Built for Daily Friction</div>
-          </div>
-        </div>
-
-        {/* Compact Outer Frosted Metric Pill 2 (Extreme Bottom-Center/Right Edge) */}
-        <div className="hidden sm:flex absolute -bottom-1 left-6 z-30 px-3 py-1.5 rounded-xl bg-[var(--surface-elevated)]/88 backdrop-blur-md border border-[var(--border)] shadow-lg items-center gap-2 pointer-events-none">
-          <div className="w-6 h-6 rounded-lg bg-[var(--accent)]/15 text-[var(--accent)] flex items-center justify-center">
-            <Shield className="w-3.5 h-3.5" />
-          </div>
-          <div className="leading-tight">
-            <div className="text-[11px] font-bold text-[var(--text-primary)]">100% Proprietary IP</div>
-            <div className="text-[9px] font-mono text-[var(--text-muted)]">Tech22Blocks Originals</div>
-          </div>
-        </div>
       </div>
     </div>
   );

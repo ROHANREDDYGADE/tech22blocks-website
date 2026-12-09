@@ -5,7 +5,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowRight,
-  ArrowUpRight,
   Globe,
   MapPin,
   Smartphone,
@@ -38,25 +37,19 @@ function PortfolioProjectCard({ study }: { study: PortfolioCaseStudy }) {
   const detailHref = `/portfolio/${study.slug}/`;
 
   return (
-    <article className="group relative rounded-3xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)]/60 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col">
-      {/* Subtle Accent Quadrant Glow */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute -top-12 -right-12 w-48 h-48 rounded-bl-full bg-gradient-to-bl ${study.accentGradient} opacity-[0.10] group-hover:opacity-[0.22] transition-opacity duration-500 blur-md z-0`}
-      />
-
+    <article className="relative rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-lg overflow-hidden flex flex-col">
       {/* Company Visual Card Header */}
       <Link
         href={detailHref}
         aria-label={`View ${study.client} case study`}
-        className="relative aspect-[16/10] w-full bg-slate-950 overflow-hidden block border-b border-[var(--border)]"
+        className="group/cover relative aspect-[16/10] w-full bg-slate-950 overflow-hidden block border-b border-[var(--border)]"
       >
         <Image
           src={getAssetUrl(study.coverImage)}
           alt={`${study.client} — ${study.headline}`}
           fill
           sizes="(max-width: 768px) 100vw, 50vw"
-          className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+          className="object-cover object-center transition-transform duration-500 group-hover/cover:scale-105"
         />
         <div
           aria-hidden="true"
@@ -71,12 +64,6 @@ function PortfolioProjectCard({ study }: { study: PortfolioCaseStudy }) {
           <span className="px-2.5 py-1 rounded-full bg-slate-950/80 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold uppercase tracking-wider text-white">
             {study.category}
           </span>
-        </div>
-
-        {/* Bottom-Right Interactive Open Pill */}
-        <div className="absolute bottom-3.5 right-3.5 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-950/85 backdrop-blur-md border border-white/20 text-[11px] font-mono font-bold text-white group-hover:bg-[var(--accent)] group-hover:border-[var(--accent)] transition-all z-10">
-          <span>Explore Case Study</span>
-          <ArrowUpRight className="w-3.5 h-3.5" />
         </div>
       </Link>
 
@@ -94,7 +81,7 @@ function PortfolioProjectCard({ study }: { study: PortfolioCaseStudy }) {
 
           {/* Headline + Summary */}
           <div>
-            <h3 className="text-base sm:text-xl lg:text-[1.35rem] font-extrabold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors font-display tracking-tight leading-snug">
+            <h3 className="text-base sm:text-xl lg:text-[1.35rem] font-extrabold text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors font-display tracking-tight leading-snug">
               <Link href={detailHref}>{study.headline}</Link>
             </h3>
             <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed line-clamp-2 sm:line-clamp-3">

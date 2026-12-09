@@ -852,10 +852,10 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
             {data.technologies[activeTechCat]?.skills.map((skill) => (
               <li
                 key={skill}
-                className="flex flex-col items-center gap-2 group"
+                className="flex flex-col items-center gap-2"
                 title={skill}
               >
-                <span className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white border border-[var(--border)] shadow-sm group-hover:shadow-md group-hover:-translate-y-1 transition-all duration-200 flex items-center justify-center p-3">
+                <span className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white border border-[var(--border)] shadow-sm flex items-center justify-center p-3">
                   <Image
                     src={getAssetUrl(
                       TECH_SKILL_LOGO[skill] || '/images/tech22blocks-star.svg'
@@ -999,12 +999,8 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
             {data.waysToWork.map((model, idx) => (
               <div
                 key={model.title}
-                className="group relative p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--accent)] hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden"
+                className="relative p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-[var(--canvas)] border border-[var(--border)] flex flex-col justify-between shadow-sm"
               >
-                <div
-                  aria-hidden="true"
-                  className="absolute -top-8 -right-8 w-36 h-36 rounded-bl-full bg-gradient-to-bl from-[var(--accent)]/20 via-sky-500/10 to-transparent transition-transform duration-500 group-hover:scale-125 pointer-events-none"
-                />
 
                 <div className="relative z-10">
                   <div className="flex items-center justify-between mb-2">
@@ -1214,20 +1210,16 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
               <Link
                 key={item.id}
                 href={`/services/${item.id}/`}
-                className="group relative p-5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] hover:shadow-lg transition-all overflow-hidden"
+                className="group relative p-5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] hover:shadow-lg transition-all"
               >
-                <div
-                  aria-hidden="true"
-                  className="absolute -top-6 -right-6 w-24 h-24 rounded-bl-full bg-gradient-to-bl from-[var(--accent)]/15 to-transparent group-hover:scale-125 transition-transform duration-300 pointer-events-none"
-                />
-                <div className="flex items-center justify-between mb-2 relative z-10">
+                <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-mono text-[var(--accent)]">{item.category}</span>
                   <ArrowUpRight className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--accent)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                 </div>
-                <h4 className="text-base font-bold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors font-display relative z-10">
+                <h4 className="text-base font-bold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors font-display">
                   {item.title}
                 </h4>
-                <p className="text-xs text-[var(--text-muted)] line-clamp-2 mt-1.5 leading-relaxed relative z-10">
+                <p className="text-xs text-[var(--text-muted)] line-clamp-2 mt-1.5 leading-relaxed">
                   {item.shortDesc}
                 </p>
               </Link>

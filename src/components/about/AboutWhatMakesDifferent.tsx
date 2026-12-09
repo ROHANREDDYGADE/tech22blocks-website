@@ -84,15 +84,15 @@ export default function AboutWhatMakesDifferent() {
             return (
               <div 
                 key={idx}
-                className="p-4 sm:p-7 rounded-xl sm:rounded-2xl bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--accent)]/50 transition-all duration-300 hover:-translate-y-1 shadow-sm group relative overflow-hidden"
+                className="p-4 sm:p-7 rounded-xl sm:rounded-2xl bg-[var(--canvas)] border border-[var(--border)] shadow-sm relative overflow-hidden"
               >
                 <div className={`absolute top-0 right-0 w-24 sm:w-32 h-24 sm:h-32 bg-gradient-to-bl ${item.tint} pointer-events-none rounded-bl-full`} />
 
                 <div className="flex items-center justify-between mb-2.5 sm:mb-4">
-                  <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[var(--accent)]/10 border border-[var(--accent)]/20 flex items-center justify-center text-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-white transition-colors duration-200">
+                  <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[var(--accent)]/10 border border-[var(--accent)]/20 flex items-center justify-center text-[var(--accent)]">
                     <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
-                  <span className="text-xs font-mono font-bold text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-colors">
+                  <span className="text-xs font-mono font-bold text-[var(--text-muted)]">
                     {item.idx}
                   </span>
                 </div>

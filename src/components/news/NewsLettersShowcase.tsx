@@ -423,7 +423,7 @@ export default function NewsLettersShowcase() {
                 <article
                   key={item.id}
                   id={item.id}
-                  className="scroll-mt-24 group rounded-2xl sm:rounded-3xl bg-[var(--surface)] border border-[var(--border)] hover:border-[#007FA2]/60 dark:hover:border-[#38BDF8]/50 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 p-4 sm:p-7 flex flex-col justify-between gap-4 sm:gap-5"
+                  className="scroll-mt-24 rounded-2xl sm:rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-lg p-4 sm:p-7 flex flex-col justify-between gap-4 sm:gap-5"
                 >
                   <div className="space-y-4">
                     {/* Header Row: Category & Reference Number */}
@@ -446,11 +446,11 @@ export default function NewsLettersShowcase() {
                     </div>
 
                     {/* Headline */}
-                    <h3 className="text-lg sm:text-xl font-extrabold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors font-display tracking-tight leading-snug">
+                    <h3 className="text-lg sm:text-xl font-extrabold text-[var(--text-primary)] font-display tracking-tight leading-snug">
                       <button
                         type="button"
                         onClick={() => setActiveRelease(item)}
-                        className="text-left cursor-pointer"
+                        className="text-left hover:text-[var(--accent)] transition-colors cursor-pointer"
                       >
                         {item.title}
                       </button>
@@ -481,10 +481,10 @@ export default function NewsLettersShowcase() {
                     <button
                       type="button"
                       onClick={() => setActiveRelease(item)}
-                      className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[var(--accent)] hover:underline cursor-pointer"
+                      className="group/read inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[var(--accent)] hover:underline cursor-pointer"
                     >
                       <span>Read Release</span>
-                      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/read:translate-x-0.5" />
                     </button>
 
                     {item.actionLink && (

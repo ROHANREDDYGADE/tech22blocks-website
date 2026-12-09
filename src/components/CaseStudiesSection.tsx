@@ -45,7 +45,7 @@ export default function CaseStudiesSection() {
           {PORTFOLIO_CASE_STUDIES.map((study, idx) => (
             <article
               key={study.slug}
-              className="cs-stack-card group sticky bg-[var(--surface)] rounded-2xl sm:rounded-[var(--radius-shell)] overflow-hidden border border-[var(--border)] shadow-[0_-10px_28px_rgba(0,0,0,0.22),0_18px_36px_rgba(0,0,0,0.18)] hover:border-[var(--accent)]/60 transition-all duration-300"
+              className="cs-stack-card sticky bg-[var(--surface)] rounded-2xl sm:rounded-[var(--radius-shell)] overflow-hidden border border-[var(--border)] shadow-[0_-10px_28px_rgba(0,0,0,0.22),0_18px_36px_rgba(0,0,0,0.18)]"
               style={
                 {
                   zIndex: 10 + idx * 5,
@@ -54,10 +54,10 @@ export default function CaseStudiesSection() {
               }
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-                {/* Visual Preview Panel: Compact Top Banner on Mobile, Full Side Stage on Desktop */}
+                {/* Visual Preview Panel */}
                 <Link
                   href={`/portfolio/${study.slug}/`}
-                  className="lg:col-span-5 lg:order-2 relative h-36 sm:h-56 lg:h-auto lg:min-h-[390px] bg-slate-950 overflow-hidden block"
+                  className="group/img lg:col-span-5 lg:order-2 relative h-36 sm:h-56 lg:h-auto lg:min-h-[390px] bg-slate-950 overflow-hidden block"
                   aria-label={`Inspect ${study.client} case study`}
                 >
                   <Image
@@ -65,21 +65,15 @@ export default function CaseStudiesSection() {
                     alt={`${study.client} Showcase`}
                     fill
                     sizes="(max-width: 1024px) 100vw, 42vw"
-                    className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                    className="object-cover object-center transition-transform duration-500 group-hover/img:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent lg:bg-gradient-to-r lg:from-[var(--surface)]/80 lg:via-slate-950/15 lg:to-transparent" />
 
-                  {/* Mobile Category Tag Overlay on Image */}
+                  {/* Category Tag Overlay */}
                   <div className="absolute top-3 left-3 lg:top-4 lg:right-4 lg:left-auto flex items-center gap-2 z-10">
                     <span className="px-2.5 py-1 rounded-full bg-slate-950/80 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold uppercase tracking-wider text-sky-300">
                       Case {study.id}
                     </span>
-                  </div>
-
-                  {/* Quick Hover Action Badge on Desktop Image */}
-                  <div className="hidden lg:flex absolute bottom-4 right-4 items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-950/85 backdrop-blur-md border border-white/20 text-[11px] font-mono font-bold text-white opacity-90 group-hover:bg-[var(--accent)] group-hover:border-[var(--accent)] transition-all">
-                    <span>Open Case Study</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
                   </div>
                 </Link>
 
@@ -157,10 +151,10 @@ export default function CaseStudiesSection() {
 
                     <Link
                       href={`/portfolio/${study.slug}/`}
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider font-mono text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] shadow-sm btn-offset flex-shrink-0"
+                      className="group/btn w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider font-mono text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] shadow-sm btn-offset flex-shrink-0"
                     >
                       <span>View Full Case Study</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
                     </Link>
                   </div>
                 </div>

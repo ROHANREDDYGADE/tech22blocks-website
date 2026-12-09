@@ -188,27 +188,7 @@ h1, h2, h3, h4, h5, h6, .font-display, .font-heading {
   will-change: transform;
 }
 
-/* SVSS Navbar Dropdown Flipping Icon & Affordance */
-@keyframes miFlip {
-  from {
-    transform: rotateY(0deg);
-  }
-  to {
-    transform: rotateY(360deg);
-  }
-}
-
-@keyframes miGlow {
-  0% {
-    transform: scale(0.9);
-    opacity: 0.9;
-  }
-  100% {
-    transform: scale(1.5);
-    opacity: 0;
-  }
-}
-
+/* Clean Navbar Dropdown Item & Icon Highlight */
 .svss-dropdown-item {
   display: flex;
   align-items: center;
@@ -220,7 +200,7 @@ h1, h2, h3, h4, h5, h6, .font-display, .font-heading {
   font-weight: 500;
   color: var(--text-primary);
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
 
 .svss-dropdown-item:hover {
@@ -235,11 +215,10 @@ h1, h2, h3, h4, h5, h6, .font-display, .font-heading {
   place-items: center;
   width: 34px;
   height: 34px;
-  border-radius: 50%;
+  border-radius: 10px;
   background: #eef5fc;
   color: var(--accent);
-  transition: background 0.3s, color 0.3s, box-shadow 0.3s;
-  perspective: 200px;
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
 
 [data-theme="dark"] .svss-dropdown-icon {
@@ -250,30 +229,6 @@ h1, h2, h3, h4, h5, h6, .font-display, .font-heading {
 .svss-dropdown-item:hover .svss-dropdown-icon {
   background: var(--accent);
   color: #ffffff;
-  box-shadow: 0 0 0 4px rgba(55, 154, 255, 0.18), 0 0 16px 2px rgba(55, 154, 255, 0.45);
-  animation: miFlip 0.6s cubic-bezier(0.34, 1.4, 0.64, 1);
-}
-
-.svss-dropdown-icon::after {
-  content: "";
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  border: 2px solid rgba(55, 154, 255, 0.6);
-  opacity: 0;
-  pointer-events: none;
-}
-
-.svss-dropdown-item:hover .svss-dropdown-icon::after {
-  animation: miGlow 1.4s ease-out infinite;
-}
-
-.svss-dropdown-label {
-  transition: transform 0.25s ease;
-}
-
-.svss-dropdown-item:hover .svss-dropdown-label {
-  transform: translateX(3px);
 }
 
 /* Progress Fill Animation for Working Process Live Stage */
@@ -290,53 +245,9 @@ h1, h2, h3, h4, h5, h6, .font-display, .font-heading {
   animation: progress-fill linear forwards;
 }
 
-/* Constant Radiant Explore Glow (Always Glowing as requested) */
-/* Sleek continuous left-to-right luminous shimmer glow */
-@keyframes shimmer-glow-sweep {
-  0% {
-    transform: translateX(-120%) skewX(-20deg);
-  }
-  60%, 100% {
-    transform: translateX(180%) skewX(-20deg);
-  }
-}
-
 .btn-shimmer-sweep {
   position: relative;
   overflow: hidden;
-}
-
-.btn-shimmer-sweep::after {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: 0;
-  width: 100%;
-  height: 200%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.05) 25%,
-    rgba(255, 255, 255, 0.38) 50%,
-    rgba(255, 255, 255, 0.05) 75%,
-    transparent 100%
-  );
-  transform: translateX(-120%) skewX(-20deg);
-  animation: shimmer-glow-sweep 3s ease-in-out infinite;
-  pointer-events: none;
-  z-index: 5;
-}
-
-.btn-shimmer-sweep:hover::after {
-  animation-duration: 1.6s;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.1) 25%,
-    rgba(255, 255, 255, 0.55) 50%,
-    rgba(255, 255, 255, 0.1) 75%,
-    transparent 100%
-  );
 }
 
 /* SVSS Industry Auto-Fill Keyframe */
@@ -361,11 +272,6 @@ h1, h2, h3, h4, h5, h6, .font-display, .font-heading {
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
-  transition: transform 180ms ease-out, border-color 180ms ease-out, box-shadow 180ms ease-out;
-}
-.card-surface:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent);
 }
 
 /* Shimmer Accent Gradient */
@@ -630,12 +536,6 @@ h1, h2, h3, h4, h5, h6, .font-display, .font-heading {
   transform-style: preserve-3d;
   transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
   border-radius: 24px;
-}
-
-@media (hover: hover) {
-  .ab-team-card:hover .ab-team-flipper {
-    transform: rotateY(180deg);
-  }
 }
 
 .ab-team-flipper.flipped {
@@ -1017,7 +917,7 @@ html:not(.dark) .ms-jr-themed .ms-jr-stage {
   background: transparent;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1023px) {
   html:not(.dark) .ms-jr-themed .ms-jr-stage {
     background: var(--surface);
   }
@@ -1203,7 +1103,7 @@ html:not(.dark) .ms-jr-themed .ms-jr-stage {
   color: #b8c2e0;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1023px) {
   .ms-jr {
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;
@@ -1218,7 +1118,7 @@ html:not(.dark) .ms-jr-themed .ms-jr-stage {
   }
   .ms-jr-screen {
     aspect-ratio: 16 / 9;
-    max-height: 180px;
+    max-height: 250px;
     border-width: 4px;
     border-radius: 16px;
   }
@@ -1247,6 +1147,12 @@ html:not(.dark) .ms-jr-themed .ms-jr-stage {
     font-size: 13.5px;
     line-height: 1.6;
     margin-top: 6px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ms-jr-screen {
+    max-height: 180px;
   }
 }
 
@@ -1552,12 +1458,6 @@ html:not(.dark) .ms-jr-themed .ms-jr-stage {
   display: flex;
   align-items: center;
   gap: 10px;
-  transition: transform 0.2s, border-color 0.2s;
-}
-
-.hp-sc-tiles li:hover {
-  transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--ac) 50%, var(--border));
 }
 
 .hp-sc-ic {
@@ -1570,7 +1470,7 @@ html:not(.dark) .ms-jr-themed .ms-jr-stage {
   flex-shrink: 0;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1023px) {
   .hp-scwrap {
     grid-template-columns: 1fr;
     gap: 16px;
@@ -1666,12 +1566,6 @@ html:not(.dark) .ms-jr-themed .ms-jr-stage {
   border-radius: 18px;
   border-top: 3.5px solid var(--accent);
   box-shadow: 0 15px 35px -15px rgba(0, 0, 0, 0.2);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.sv-why-card-item:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.3);
 }
 
 /* Browser Window Frame (.wd-browser & .ws-frame) */

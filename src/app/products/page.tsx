@@ -158,14 +158,14 @@ export default function ProductsPage() {
                 className="absolute inset-0 z-10"
               />
 
-              {/* Visual Image Container with Scale Effect */}
-              <div className="service_image relative h-[270px] sm:h-[440px] lg:h-[480px] w-full overflow-hidden transition-transform duration-500 ease-out group-hover:scale-[0.98] rounded-[20px] sm:rounded-[24px]">
+              {/* Visual Image Container */}
+              <div className="service_image relative h-[270px] sm:h-[440px] lg:h-[480px] w-full overflow-hidden rounded-[20px] sm:rounded-[24px]">
                 <Image
                   src={getAssetUrl('/images/products/voisage-ai-card.jpg')}
                   alt="VoiSage AI — Autonomous Voice Intelligence for Unknown Incoming Calls"
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   priority
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 to-black/15 z-0 pointer-events-none" />
@@ -178,7 +178,7 @@ export default function ProductsPage() {
                     Product 01
                   </span>
                   <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[11px] sm:text-xs font-mono font-semibold backdrop-blur-md bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                     Flagship AI
                   </span>
                 </div>
@@ -188,7 +188,7 @@ export default function ProductsPage() {
                   href="https://voisage.in/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="pointer-events-auto inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[11px] sm:text-xs font-mono font-semibold backdrop-blur-md bg-sky-500/25 hover:bg-sky-500 text-sky-200 hover:text-slate-950 border border-sky-400/40 transition-all"
+                  className="pointer-events-auto inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[11px] sm:text-xs font-mono font-semibold backdrop-blur-md bg-sky-500/25 hover:bg-sky-500 text-sky-200 hover:text-slate-950 border border-sky-400/40 transition-colors"
                 >
                   <Globe className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                   <span>voisage.in</span>
@@ -198,11 +198,10 @@ export default function ProductsPage() {
 
               {/* Bottom Content Area */}
               <div className="service_content absolute bottom-0 left-0 right-0 p-4 sm:p-8 lg:p-10 z-20 flex flex-col justify-end pointer-events-none">
-                <div className="group/title inline-block mb-1.5 sm:mb-3">
-                  <h3 className="service_title text-xl sm:text-3xl font-extrabold text-white font-display tracking-tight transition-colors duration-300 group-hover:text-sky-300">
+                <div className="mb-1.5 sm:mb-3">
+                  <h3 className="service_title text-xl sm:text-3xl font-extrabold text-white font-display tracking-tight transition-colors duration-200 group-hover:text-sky-300">
                     VoiSage AI
                   </h3>
-                  <span className="block h-[2px] w-0 bg-[var(--accent)] group-hover:w-full transition-all duration-500 rounded-full" />
                 </div>
 
                 <p className="service_description text-xs sm:text-sm text-slate-200/90 leading-relaxed line-clamp-2 mb-3 sm:mb-6">
@@ -214,34 +213,34 @@ export default function ProductsPage() {
                     {['Voice AI', 'Call Screening', 'WhatsApp Briefs'].map((tag) => (
                       <span
                         key={tag}
-                        className="backdrop-blur-md bg-white/10 group-hover:bg-white/15 border border-white/20 text-white text-[11px] sm:text-xs font-medium px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-lg transition-all duration-200"
+                        className="backdrop-blur-md bg-white/10 border border-white/20 text-white text-[11px] sm:text-xs font-medium px-2.5 sm:px-3 py-1 rounded-lg"
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
 
-                  {/* Circular Action Button */}
+                  {/* Clean Action Indicator */}
                   <span
                     aria-hidden="true"
-                    className="icon_block w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-white text-slate-950 group-hover:bg-[var(--accent)] group-hover:text-white flex items-center justify-center transition-all duration-300 shadow-xl flex-shrink-0 group-hover:rotate-45 group-hover:scale-105"
+                    className="icon_block w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white text-slate-950 group-hover:bg-[var(--accent)] group-hover:text-white flex items-center justify-center transition-colors duration-200 shadow-lg flex-shrink-0"
                   >
-                    <ArrowUpRight className="w-4 h-4 sm:w-6 sm:h-6 transition-transform" />
+                    <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5" />
                   </span>
                 </div>
               </div>
             </div>
 
-            {/* BIG PRODUCT CARD 02: DUMMY UPCOMING R&D INITIATIVE */}
-            <div className="service_block group relative rounded-[22px] sm:rounded-[28px] overflow-hidden bg-slate-950 border border-[var(--border)] shadow-xl hover:shadow-2xl transition-all duration-500">
+            {/* BIG PRODUCT CARD 02: UPCOMING R&D INITIATIVE */}
+            <div className="service_block relative rounded-[22px] sm:rounded-[28px] overflow-hidden bg-slate-950 border border-[var(--border)] shadow-xl">
               {/* Visual Image Container */}
-              <div className="service_image relative h-[270px] sm:h-[440px] lg:h-[480px] w-full overflow-hidden transition-transform duration-500 ease-out group-hover:scale-[0.98] rounded-[20px] sm:rounded-[24px]">
+              <div className="service_image relative h-[270px] sm:h-[440px] lg:h-[480px] w-full overflow-hidden rounded-[20px] sm:rounded-[24px]">
                 <Image
                   src={getAssetUrl('/images/products/rd-incubation-card.jpg')}
                   alt="Upcoming Tech22Blocks Labs R&D Product Initiative"
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                  className="object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 to-black/20 z-0 pointer-events-none" />
               </div>
@@ -265,7 +264,6 @@ export default function ProductsPage() {
                   <h3 className="service_title text-xl sm:text-3xl font-extrabold text-white font-display tracking-tight">
                     Next R&amp;D Platform
                   </h3>
-                  <span className="block h-[2px] w-0 bg-amber-400 group-hover:w-28 transition-all duration-500 rounded-full" />
                 </div>
 
                 <p className="service_description text-xs sm:text-sm text-slate-200/90 leading-relaxed line-clamp-2 mb-3 sm:mb-6">
@@ -277,21 +275,21 @@ export default function ProductsPage() {
                     {['In Incubation', 'Internal R&D', 'Future Release'].map((tag) => (
                       <span
                         key={tag}
-                        className="backdrop-blur-md bg-white/10 border border-white/20 text-slate-200 text-[11px] sm:text-xs font-medium px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-lg"
+                        className="backdrop-blur-md bg-white/10 border border-white/20 text-slate-200 text-[11px] sm:text-xs font-medium px-2.5 sm:px-3 py-1 rounded-lg"
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
 
-                  {/* Contact / Preview Badge Circle */}
+                  {/* Clean Early Inquiry Link */}
                   <Link
                     href="/contact/"
                     aria-label="Inquire about upcoming Tech22Blocks R&D initiatives"
-                    className="icon_block w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-white/15 hover:bg-amber-400 text-white hover:text-slate-950 border border-white/25 flex items-center justify-center transition-all duration-300 shadow-xl flex-shrink-0"
-                    title="Inquire About Early R&D Access"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-[var(--accent)] text-white border border-white/25 hover:border-[var(--accent)] text-xs font-mono font-semibold transition-colors flex-shrink-0"
                   >
-                    <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" />
+                    <span>Inquire</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
               </div>
@@ -327,26 +325,21 @@ export default function ProductsPage() {
               return (
                 <div
                   key={pillar.num}
-                  className="group relative p-4 sm:p-8 rounded-2xl bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--accent)] hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 overflow-hidden"
+                  className="p-4 sm:p-8 rounded-2xl bg-[var(--canvas)] border border-[var(--border)] shadow-sm"
                 >
-                  <div
-                    aria-hidden="true"
-                    className="absolute -top-8 -right-8 w-28 h-28 rounded-bl-full bg-gradient-to-bl from-[var(--accent)]/20 via-sky-500/10 to-transparent transition-transform duration-500 group-hover:scale-125 pointer-events-none"
-                  />
-
-                  <div className="flex items-center justify-between mb-5 relative z-10">
+                  <div className="flex items-center justify-between mb-5">
                     <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[var(--accent)]/10 border border-[var(--accent)]/30 flex items-center justify-center text-[var(--accent)]">
                       <IconComp className="w-5 h-5 sm:w-6 sm:h-6" />
                     </div>
-                    <span className="text-xs font-mono font-extrabold text-[var(--accent)]/80 bg-[var(--accent)]/10 px-2.5 py-1 rounded-full border border-[var(--accent)]/20">
+                    <span className="text-xs font-mono font-bold text-[var(--accent)]">
                       {pillar.num} • {pillar.category}
                     </span>
                   </div>
 
-                  <h3 className="text-lg sm:text-xl font-bold text-[var(--text-primary)] font-display mb-2 relative z-10 group-hover:text-[var(--accent)] transition-colors">
+                  <h3 className="text-lg sm:text-xl font-bold text-[var(--text-primary)] font-display mb-2">
                     {pillar.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed font-normal relative z-10">
+                  <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed font-normal">
                     {pillar.description}
                   </p>
                 </div>

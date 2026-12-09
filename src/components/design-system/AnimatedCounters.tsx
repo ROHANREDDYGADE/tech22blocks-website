@@ -130,7 +130,7 @@ export default function AnimatedStatsStrip() {
         {COMPANY_STATS.map((stat) => (
           <div 
             key={stat.id}
-            className="flex flex-col p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-sm hover:border-[var(--accent)] transition-all duration-300 group"
+            className="flex flex-col p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-sm"
           >
             <div className="text-2xl sm:text-4xl lg:text-5xl text-[var(--accent)] font-extrabold mb-0.5 sm:mb-1">
               <SingleCounter

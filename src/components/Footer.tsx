@@ -12,10 +12,10 @@ export default function Footer() {
     <footer className="relative bg-[#0A85B1] text-sky-100 overflow-hidden transition-colors duration-200">
       {/* Main Footer Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 lg:py-9 relative z-10">
-        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-5 gap-x-4 gap-y-6 md:gap-7 lg:gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-4 gap-y-6 md:gap-7 lg:gap-6">
 
           {/* Company Column */}
-          <div className="col-span-2 md:col-span-1 lg:col-span-2 space-y-2.5 sm:space-y-3">
+          <div className="col-span-2 md:col-span-3 lg:col-span-2 space-y-2.5 sm:space-y-3">
             <div className="bg-white px-3.5 py-2 rounded-xl shadow-md inline-block">
               <div className="relative h-7 w-36 sm:h-8 sm:w-44">
                 <Image
@@ -33,26 +33,15 @@ export default function Footer() {
               An engineering-first technology company delivering proprietary software products and custom digital solutions for ambitious organizations.
             </p>
 
-            <div className="pt-1 flex items-center gap-2.5">
+            <div className="pt-1 flex items-center gap-3">
               <a
                 href={COMPANY.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 flex items-center justify-center transition-all duration-200 shadow-sm"
+                className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 flex items-center justify-center transition-colors duration-200 shadow-sm"
                 aria-label="LinkedIn — Tech22Blocks"
               >
                 <Linkedin className="w-4 h-4" />
-              </a>
-              <a
-                href="#"
-                onClick={(e) => e.preventDefault()}
-                className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 flex items-center justify-center transition-all duration-200 shadow-sm cursor-pointer"
-                aria-label="X (formerly Twitter) — Tech22Blocks"
-                title="Tech22Blocks on X (formerly Twitter)"
-              >
-                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                </svg>
               </a>
               <span className="text-xs font-mono text-sky-200/90">Operating as Tech22Blocks &bull; Est. 2025</span>
             </div>

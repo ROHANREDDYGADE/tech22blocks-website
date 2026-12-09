@@ -11,7 +11,7 @@ import { getAssetUrl } from '@/utils/assets';
 export default function HeroSection() {
   return (
     <section 
-      className="relative md:min-h-[100dvh] lg:h-[100dvh] w-full flex items-center justify-center bg-[var(--canvas)] text-[var(--text-primary)] overflow-hidden pt-[88px] pb-8 md:pt-[72px] md:pb-8 transition-colors duration-200"
+      className="relative md:min-h-[100dvh] lg:min-h-[100dvh] w-full flex items-center justify-center bg-[var(--canvas)] text-[var(--text-primary)] overflow-hidden pt-[88px] pb-8 md:pt-[76px] md:pb-8 transition-colors duration-200"
       aria-label="Tech22Blocks Corporate Hero"
     >
       {/* Background Volumetric Vignette & Precision Grid */}
@@ -42,15 +42,15 @@ export default function HeroSection() {
           <div className="md:col-span-7 space-y-5 md:space-y-8 lg:space-y-9">
 
             {/* Core Typography with Stagger and Clean Leading */}
-            <div className="space-y-3 md:space-y-5 group/heading">
+            <div className="space-y-3 md:space-y-5">
               <h1 
-                className="font-extrabold text-[var(--text-primary)] tracking-[-0.035em] leading-[1.1] sm:leading-[1.12] cursor-default text-[2.15rem] sm:text-6xl lg:text-7xl xl:text-[4.75rem]"
+                className="font-extrabold text-[var(--text-primary)] tracking-[-0.035em] leading-[1.1] sm:leading-[1.12] text-[2.15rem] sm:text-5xl md:text-[2.65rem] lg:text-[3.35rem] xl:text-[4.65rem]"
               >
-                <span className="block lg:whitespace-nowrap">
-                  <StaggeredText text="Engineering software" interactiveHover />
+                <span className="block xl:whitespace-nowrap">
+                  <StaggeredText text="Engineering software" />
                 </span>
                 <span className="block">
-                  <StaggeredText text="that ships." isShimmer interactiveHover />
+                  <StaggeredText text="that ships." isShimmer />
                 </span>
               </h1>
 

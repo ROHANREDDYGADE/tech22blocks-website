@@ -923,7 +923,7 @@ self.addEventListener('fetch', (event) => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8">
             
             {/* App 1: VoiSage AI (Proprietary Product) */}
-            <div className="p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)]/50 transition-all shadow-md group flex flex-col justify-between">
+            <div className="p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-md flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-4">
                   <span className="px-3 py-1 rounded-full text-xs font-bold bg-sky-500/10 text-sky-500 border border-sky-500/20">
@@ -931,7 +931,7 @@ self.addEventListener('fetch', (event) => {
                   </span>
                   <span className="text-xs font-mono text-[var(--text-muted)]">In-House Product</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors mb-2">
+                <h3 className="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] mb-2">
                   VoiSage AI Mobile Companion
                 </h3>
                 <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed mb-6">
@@ -957,10 +957,10 @@ self.addEventListener('fetch', (event) => {
               <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--border)]">
                 <Link
                   href="/products/voisage-ai/"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] hover:underline"
+                  className="group/link inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] hover:underline"
                 >
                   <span>Explore VoiSage AI Product</span>
-                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  <ChevronRight className="w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
                 </Link>
                 <a
                   href="https://voisage.in/"
@@ -974,7 +974,7 @@ self.addEventListener('fetch', (event) => {
             </div>
 
             {/* App 2: Saveiy App (Real Client App) */}
-            <div className="p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)]/50 transition-all shadow-md group flex flex-col justify-between">
+            <div className="p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-md flex flex-col justify-between">
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
                   <div className="flex items-center gap-3">
@@ -1011,7 +1011,7 @@ self.addEventListener('fetch', (event) => {
                   </div>
                   <span className="text-xs font-mono text-emerald-500 font-semibold">Google Play Live</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors mb-2">
+                <h3 className="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] mb-2">
                   Saveiy — Subscription &amp; Bill Tracker
                 </h3>
                 <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed mb-6">
@@ -1037,10 +1037,10 @@ self.addEventListener('fetch', (event) => {
               <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--border)]">
                 <Link
                   href="/portfolio/saveiy-app/"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] hover:underline"
+                  className="group/link inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] hover:underline"
                 >
                   <span>View Saveiy Case Study</span>
-                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  <ChevronRight className="w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
                 </Link>
                 <div className="flex items-center gap-3 text-xs font-mono font-semibold">
                   <a

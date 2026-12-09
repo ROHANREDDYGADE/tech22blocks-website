@@ -403,17 +403,17 @@ export default function TechnologiesSection() {
           </div>
         </div>
 
-        {/* Tech Grid with Elevated Bento Tiles */}
+        {/* Tech Grid with Clean Surface Tiles */}
         <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-4 lg:gap-6 justify-items-center">
           {currentItems.map((item, idx) => (
             <div
               key={idx}
-              className="w-full max-w-[170px] card-surface p-3.5 sm:p-7 flex flex-col items-center justify-center text-center transition-all duration-200 hover:-translate-y-1 hover:border-[var(--accent)] group"
+              className="w-full max-w-[170px] card-surface p-3.5 sm:p-7 flex flex-col items-center justify-center text-center"
             >
-              <div className="mb-2 sm:mb-4 scale-75 sm:scale-100 transition-transform duration-200 group-hover:scale-105">
+              <div className="mb-2 sm:mb-4 scale-75 sm:scale-100">
                 {item.svg}
               </div>
-              <span className="text-[11px] sm:text-xs font-mono font-medium text-[var(--text-primary)] tracking-wide group-hover:text-[var(--accent)] transition-colors">
+              <span className="text-[11px] sm:text-xs font-mono font-medium text-[var(--text-primary)] tracking-wide">
                 {item.name}
               </span>
             </div>

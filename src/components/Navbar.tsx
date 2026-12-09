@@ -125,7 +125,7 @@ export default function Navbar() {
         >
           {/* Dark theme: white rounded rectangular badge so teal logo stands out cleanly */}
           <div className="dark-theme-only bg-white px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl border border-white/40 shadow-sm">
-            <div className="relative h-6 w-32 sm:h-8 sm:w-44">
+            <div className="relative h-6 w-32 sm:h-7 sm:w-36 xl:h-8 xl:w-44">
               <Image
                 src={getAssetUrl('/images/tech22blocks-logo-transparent.png')}
                 alt="Tech22Blocks — RRK Software Technologies Private Limited"
@@ -138,7 +138,7 @@ export default function Navbar() {
           </div>
 
           {/* Light theme: direct transparent logo on light glass header */}
-          <div className="light-theme-only relative h-8 w-40 sm:h-9 sm:w-48">
+          <div className="light-theme-only relative h-8 w-40 sm:h-9 sm:w-40 xl:w-48">
             <Image
               src={getAssetUrl('/images/tech22blocks-logo-transparent.png')}
               alt="Tech22Blocks — RRK Software Technologies Private Limited"
@@ -152,7 +152,7 @@ export default function Navbar() {
 
         {/* 2. Center: Desktop Navigation Links */}
         <nav 
-          className="hidden lg:flex items-center gap-6 xl:gap-8" 
+          className="hidden lg:flex items-center gap-3.5 xl:gap-7" 
           aria-label="Main Navigation"
         >
           {NAV_LINKS.map((link) => {
@@ -167,10 +167,10 @@ export default function Navbar() {
                   onMouseEnter={() => setServicesDropdownOpen(true)}
                   onMouseLeave={() => setServicesDropdownOpen(false)}
                 >
-                  <div className="flex items-center gap-1 cursor-pointer py-2">
+                  <div className="flex items-center gap-1 cursor-pointer py-2 whitespace-nowrap">
                     <Link
                       href={link.href}
-                      className={`relative text-[14.5px] xl:text-[15.5px] font-bold tracking-normal transition-colors duration-180 ${
+                      className={`relative text-[13px] xl:text-[15.5px] font-bold tracking-normal transition-colors duration-180 ${
                         active 
                           ? 'text-[var(--accent)] font-extrabold' 
                           : 'text-slate-900 dark:text-slate-100 hover:text-[var(--accent)] dark:hover:text-[var(--accent-light)]'
@@ -231,7 +231,7 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`relative py-1.5 text-[14.5px] xl:text-[15.5px] font-bold tracking-normal transition-colors duration-180 group ${
+                className={`relative py-1.5 text-[13px] xl:text-[15.5px] font-bold tracking-normal whitespace-nowrap transition-colors duration-180 group ${
                   active 
                     ? 'text-[var(--accent)] font-extrabold' 
                     : 'text-slate-900 dark:text-slate-100 hover:text-[var(--accent)] dark:hover:text-[var(--accent-light)]'
@@ -251,7 +251,7 @@ export default function Navbar() {
         </nav>
 
         {/* 3. Right: Theme Toggle & Primary CTA Button */}
-        <div className="hidden lg:flex items-center gap-4 flex-shrink-0">
+        <div className="hidden lg:flex items-center gap-2.5 xl:gap-4 flex-shrink-0">
           
           {/* Sun/Moon Theme Toggle Button */}
           <button
@@ -271,7 +271,7 @@ export default function Navbar() {
           {/* Primary CTA with Hard Offset Hover Effect */}
           <Link
             href="/contact/"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-[13px] font-semibold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] shadow-[0_4px_14px_rgba(10,133,177,0.35)] btn-offset transition-all"
+            className="inline-flex items-center gap-2 px-3.5 xl:px-5 py-2.5 rounded-xl text-[12.5px] xl:text-[13px] font-semibold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] shadow-[0_4px_14px_rgba(10,133,177,0.35)] btn-offset transition-all whitespace-nowrap"
           >
             <span>Contact Us</span>
             <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
