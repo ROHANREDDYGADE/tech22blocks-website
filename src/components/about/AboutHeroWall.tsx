@@ -76,7 +76,7 @@ export default function AboutHeroWall() {
               return (
                 <div 
                   key={i}
-                  className="w-[240px] sm:w-[280px] p-4 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-md flex items-center gap-3.5 flex-shrink-0"
+                  className="w-[260px] sm:w-[295px] p-4 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-md flex items-center gap-3.5 flex-shrink-0"
                 >
                   <div className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br ${tile.color} flex items-center justify-center text-[var(--accent)] flex-shrink-0 border border-[var(--border)]`}>
                     <Icon className="w-5 h-5 text-[var(--accent)]" />
@@ -85,7 +85,7 @@ export default function AboutHeroWall() {
                     <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--accent)] font-semibold block">
                       {tile.tag}
                     </span>
-                    <h3 className="text-xs sm:text-sm font-bold text-[var(--text-primary)] truncate font-display">
+                    <h3 className="text-xs sm:text-sm font-bold text-[var(--text-primary)] leading-snug font-display">
                       {tile.title}
                     </h3>
                   </div>
@@ -101,7 +101,7 @@ export default function AboutHeroWall() {
               return (
                 <div 
                   key={i}
-                  className="w-[240px] sm:w-[280px] p-4 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-md flex items-center gap-3.5 flex-shrink-0"
+                  className="w-[260px] sm:w-[295px] p-4 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-md flex items-center gap-3.5 flex-shrink-0"
                 >
                   <div className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br ${tile.color} flex items-center justify-center text-[var(--accent)] flex-shrink-0 border border-[var(--border)]`}>
                     <Icon className="w-5 h-5 text-[var(--accent)]" />
@@ -110,7 +110,7 @@ export default function AboutHeroWall() {
                     <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--accent)] font-semibold block">
                       {tile.tag}
                     </span>
-                    <h3 className="text-xs sm:text-sm font-bold text-[var(--text-primary)] truncate font-display">
+                    <h3 className="text-xs sm:text-sm font-bold text-[var(--text-primary)] leading-snug font-display">
                       {tile.title}
                     </h3>
                   </div>

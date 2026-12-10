@@ -69,7 +69,7 @@ export default function FinalCTA({
               className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 sm:px-7 sm:py-4 text-xs font-semibold uppercase tracking-wider font-mono text-[var(--text-primary)] bg-[var(--surface)] hover:bg-[var(--surface-elevated)] border border-[var(--border)] hover:border-[var(--accent)] rounded-xl transition-all duration-200 shadow-sm"
             >
               <Mail className="w-4 h-4 mr-2 text-[var(--accent)] flex-shrink-0" />
-              <span className="truncate">{COMPANY.email}</span>
+              <span className="break-all">{COMPANY.email}</span>
             </a>
           </div>
 

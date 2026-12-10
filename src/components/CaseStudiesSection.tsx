@@ -106,8 +106,8 @@ export default function CaseStudiesSection() {
                       </Link>
                     </h3>
 
-                    {/* Description (2 concise lines on mobile, full clarity on desktop) */}
-                    <p className="text-xs sm:text-sm lg:text-base text-[var(--text-muted)] leading-relaxed line-clamp-2 sm:line-clamp-3 font-normal">
+                    {/* Description (complete summary without truncation across all screen sizes) */}
+                    <p className="text-xs sm:text-sm lg:text-base text-[var(--text-muted)] leading-relaxed font-normal">
                       {study.shortDesc}
                     </p>
 
@@ -118,10 +118,10 @@ export default function CaseStudiesSection() {
                           key={metric.label}
                           className="p-2 sm:p-3 rounded-lg sm:rounded-xl bg-[var(--canvas)] border border-[var(--border)]"
                         >
-                          <div className="text-[11px] sm:text-sm font-extrabold font-mono text-[var(--accent)] truncate">
+                          <div className="text-[11px] sm:text-sm font-extrabold font-mono text-[var(--accent)] leading-tight break-words">
                             {metric.value}
                           </div>
-                          <div className="text-[9.5px] sm:text-[11px] text-[var(--text-muted)] truncate mt-0.5">
+                          <div className="text-[9.5px] sm:text-[11px] text-[var(--text-muted)] leading-snug break-words mt-0.5">
                             {metric.label}
                           </div>
                         </div>

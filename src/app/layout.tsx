@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://tech22blocks.in'),
   title: {
     default: 'Tech22Blocks | Engineering Software That Ships — AI Products & Custom Solutions',
-    template: '%s | Tech22Blocks (RRK Software Technologies)',
+    template: '%s | Tech22Blocks (RRK Software Technologies Private Limited)',
   },
   description: 'Tech22Blocks (RRK Software Technologies Private Limited) builds proprietary software products including VoiSage AI and delivers custom enterprise solutions across web, mobile, cloud, and AI for organizations of all stages.',
   keywords: [

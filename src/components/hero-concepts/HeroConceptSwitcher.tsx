@@ -89,7 +89,7 @@ export default function HeroConceptSwitcher({ initialConcept = 'concept-a' }: { 
                         </span>
                         <p className="text-xs font-bold leading-tight">{c.title.split(':')[1]?.trim() || c.title}</p>
                       </div>
-                      <p className="text-[10px] opacity-75 truncate max-w-[170px] mt-0.5">{c.badge}</p>
+                      <p className="text-[10px] opacity-75 leading-snug mt-0.5">{c.badge}</p>
                     </div>
                     {isActive ? (
                       <CheckCircle2 className="w-4 h-4 text-white flex-shrink-0" />

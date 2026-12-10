@@ -271,7 +271,7 @@ function ThemeExecutiveLuxury() {
               </div>
             </div>
             <span className="text-[11px] font-mono uppercase text-indigo-300 hidden xl:inline-block border-l border-white/10 pl-3">
-              RRK Software Technologies
+              RRK Software Technologies Private Limited
             </span>
           </div>
 

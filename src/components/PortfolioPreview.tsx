@@ -84,7 +84,7 @@ function PortfolioProjectCard({ study }: { study: PortfolioCaseStudy }) {
             <h3 className="text-base sm:text-xl lg:text-[1.35rem] font-extrabold text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors font-display tracking-tight leading-snug">
               <Link href={detailHref}>{study.headline}</Link>
             </h3>
-            <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed line-clamp-2 sm:line-clamp-3">
+            <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
               {study.shortDesc}
             </p>
           </div>
@@ -96,10 +96,10 @@ function PortfolioProjectCard({ study }: { study: PortfolioCaseStudy }) {
                 key={metric.label}
                 className="p-2 sm:p-3 rounded-lg sm:rounded-xl bg-[var(--canvas)] border border-[var(--border)]"
               >
-                <div className="text-[11px] sm:text-xs font-extrabold font-mono text-[var(--accent)] truncate">
+                <div className="text-[11px] sm:text-xs font-extrabold font-mono text-[var(--accent)] leading-tight break-words">
                   {metric.value}
                 </div>
-                <div className="text-[10px] text-[var(--text-muted)] truncate mt-0.5">
+                <div className="text-[10px] text-[var(--text-muted)] leading-snug break-words mt-0.5">
                   {metric.label}
                 </div>
               </div>

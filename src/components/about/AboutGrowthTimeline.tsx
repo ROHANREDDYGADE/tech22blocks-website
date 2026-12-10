@@ -38,7 +38,8 @@ const MILESTONES: Milestone[] = [
     quarter: 'Q1',
     title: 'DPIIT & MSME Enterprise Recognition',
     badge: 'Compliance',
-    description: 'Recognized by the Ministry of MSME, Govt. of India, and registered under DPIIT Startup India, establishing verified enterprise credibility and compliance.',
+    description:
+      'Recognized by the Ministry of Micro, Small and Medium Enterprises (MSME), Government of India, and registered under the Department for Promotion of Industry and Internal Trade (DPIIT #StartupIndia), establishing verified enterprise credibility and compliance.',
   },
   {
     year: '2026',

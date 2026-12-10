@@ -215,7 +215,7 @@ export default function Navbar() {
                             <span className="svss-dropdown-icon">
                               {getServiceIcon(svc.id)}
                             </span>
-                            <span className="svss-dropdown-label truncate font-medium text-[14px]">
+                            <span className="svss-dropdown-label font-medium text-[14px] leading-snug">
                               {svc.title}
                             </span>
                           </Link>
@@ -360,7 +360,7 @@ export default function Navbar() {
                             <span className="svss-dropdown-icon !w-7 !h-7">
                               {getServiceIcon(svc.id)}
                             </span>
-                            <span className="svss-dropdown-label truncate font-medium text-[13px]">{svc.title}</span>
+                            <span className="svss-dropdown-label font-medium text-[13px] leading-snug">{svc.title}</span>
                           </Link>
                         ))}
                       </div>
@@ -402,7 +402,7 @@ export default function Navbar() {
             </Link>
 
             <div className="text-center font-mono text-[11px] text-[var(--text-muted)]">
-              RRK Software Technologies &bull; Warangal, India
+              RRK Software Technologies Private Limited &bull; Warangal, India
             </div>
           </div>
         </div>

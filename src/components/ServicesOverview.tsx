@@ -29,7 +29,7 @@ const SERVICES_DATA: ServiceItem[] = [
     code: '01',
     category: 'Digital Experience',
     title: 'Web Application Design & Development',
-    shortDesc: 'High-performance, search-optimized web platforms built with modern component architectures for speed, reliability, and conversions.',
+    shortDesc: 'High-performance Next.js web platforms engineered for speed, search visibility, SEO authority, and conversions.',
     href: '/services/website-development/',
     accentGradient: 'from-sky-500 to-cyan-400',
     glowColor: 'rgba(6, 182, 212, 0.35)',
@@ -52,9 +52,9 @@ const SERVICES_DATA: ServiceItem[] = [
       </svg>
     ),
     features: [
-      'High-performance Next.js web applications',
-      'Enterprise client portals & platforms',
-      'Core Web Vitals & sub-second LCP speed',
+      'Next.js web applications',
+      'Enterprise client portals',
+      'Sub-second Core Web Vitals',
     ],
   },
   {
@@ -62,7 +62,7 @@ const SERVICES_DATA: ServiceItem[] = [
     code: '02',
     category: 'Digital Experience',
     title: 'Mobile App Design & Development',
-    shortDesc: 'Native and cross-platform iOS & Android applications engineered for fluid 60 FPS performance, offline sync, and security.',
+    shortDesc: 'Native and cross-platform iOS & Android applications built for fluid 60 FPS UX, offline sync, and security.',
     href: '/services/mobile-applications/',
     accentGradient: 'from-teal-500 to-emerald-400',
     glowColor: 'rgba(20, 184, 166, 0.35)',
@@ -82,9 +82,9 @@ const SERVICES_DATA: ServiceItem[] = [
       </svg>
     ),
     features: [
-      'Cross-platform iOS & Android mobile apps',
-      'Fluid 60 FPS native UI architectures',
-      'Offline data caching & biometric security',
+      'iOS & Android mobile apps',
+      'Fluid 60 FPS native UI',
+      'Offline sync & biometrics',
     ],
   },
   {
@@ -92,7 +92,7 @@ const SERVICES_DATA: ServiceItem[] = [
     code: '03',
     category: 'Digital Experience',
     title: 'UI/UX Design Services',
-    shortDesc: 'Purposeful digital interfaces engineered through empathetic user research, interactive wireframing, and design systems.',
+    shortDesc: 'Purposeful digital interfaces shaped through user research, interactive wireframing, and scalable design systems.',
     href: '/services/uiux-design/',
     accentGradient: 'from-violet-600 to-purple-500',
     glowColor: 'rgba(168, 85, 247, 0.35)',
@@ -111,9 +111,9 @@ const SERVICES_DATA: ServiceItem[] = [
       </svg>
     ),
     features: [
-      'Pixel-perfect UI design systems in Figma',
-      'User journey mapping & UX wireframing',
-      'Interactive clickable prototype validation',
+      'Figma UI design systems',
+      'User flow & UX wireframes',
+      'Interactive prototypes',
     ],
   },
   {
@@ -121,7 +121,7 @@ const SERVICES_DATA: ServiceItem[] = [
     code: '04',
     category: 'Enterprise Systems',
     title: 'Custom Software Development',
-    shortDesc: 'Bespoke core systems, enterprise application architectures, and robust business workflows tailored to your operating model.',
+    shortDesc: 'Bespoke core systems, enterprise application architectures, and internal tools tailored to your operating model.',
     href: '/services/custom-software/',
     accentGradient: 'from-blue-600 to-sky-500',
     glowColor: 'rgba(14, 165, 233, 0.35)',
@@ -139,9 +139,9 @@ const SERVICES_DATA: ServiceItem[] = [
       </svg>
     ),
     features: [
-      'Software architecture & microservices design',
-      'System integration & high-throughput APIs',
-      'Legacy app modernization & refactoring',
+      'Microservices architecture',
+      'APIs & system integration',
+      'Legacy app modernization',
     ],
   },
   {
@@ -171,9 +171,9 @@ const SERVICES_DATA: ServiceItem[] = [
       </svg>
     ),
     features: [
-      'TechGuard Architectural Audit',
-      'CyberSafe & Cloud IT Consulting',
-      'AssuranceEdge Governance & Strategy',
+      'TechGuard architecture audit',
+      'CyberSafe cloud consulting',
+      'Governance & tech strategy',
     ],
   },
   {
@@ -182,7 +182,7 @@ const SERVICES_DATA: ServiceItem[] = [
     category: 'Enterprise Systems',
     title: 'Web 3.0',
     ctaLabel: 'Explore Web 3.0',
-    shortDesc: 'Decentralized architecture research, cryptographic verification, and next-generation distributed systems.',
+    shortDesc: 'Decentralized architecture research, smart contract security verification, and distributed node systems.',
     href: '/services/web3/',
     isComingSoon: true,
     accentGradient: 'from-amber-500 to-orange-500',
@@ -205,9 +205,9 @@ const SERVICES_DATA: ServiceItem[] = [
       </svg>
     ),
     features: [
-      'Smart contract architecture & audits',
-      'Decentralized cryptographic infrastructure',
-      'Zero-downtime node SLA & operations',
+      'Smart contracts & audits',
+      'Decentralized web systems',
+      'High-uptime node operations',
     ],
   },
   {
@@ -215,7 +215,7 @@ const SERVICES_DATA: ServiceItem[] = [
     code: '07',
     category: 'Digital Experience',
     title: 'Digital Marketing & SEO / GEO',
-    shortDesc: 'Technical SEO, branded SERP sitelink authority, TrustOps optimization, and Generative Engine Optimization (GEO) for AI search.',
+    shortDesc: 'Technical SEO, Google sitelink authority, TrustOps optimization, and Generative Engine Optimization (GEO).',
     href: '/services/digital-marketing/',
     accentGradient: 'from-rose-500 to-amber-500',
     glowColor: 'rgba(244, 63, 94, 0.35)',
@@ -230,12 +230,28 @@ const SERVICES_DATA: ServiceItem[] = [
       </svg>
     ),
     features: [
-      'Technical SEO & Google branded sitelinks',
-      'Generative Engine Optimization (ChatGPT/AI)',
-      'ScamAdviser trust signal & CRO growth',
+      'Technical SEO & sitelinks',
+      'AI Search (GEO) visibility',
+      'Trust signals & CRO growth',
     ],
   },
 ];
+
+function DeliverableList({ features, className = '' }: { features: string[]; className?: string }) {
+  return (
+    <ul className={`space-y-2 ${className}`.trim()}>
+      {features.map((feat, featIdx) => (
+        <li
+          key={featIdx}
+          className="flex items-start gap-2 text-xs sm:text-[13px] text-[var(--text-muted)] font-normal leading-snug"
+        >
+          <CheckCircle2 className="w-4 h-4 text-[var(--accent)] flex-shrink-0 mt-0.5" />
+          <span>{feat}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function ServicesOverview() {
   const [showAllMobile, setShowAllMobile] = useState(false);
@@ -250,7 +266,7 @@ export default function ServicesOverview() {
       <div className="hidden sm:block absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[450px] bg-[var(--accent)]/[0.05] rounded-full blur-[140px] pointer-events-none" />
 
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header (SVSS Style Eyebrow + Crisp Typography) */}
         <div className="text-center max-w-3xl mx-auto mb-5 sm:mb-8">
@@ -272,22 +288,17 @@ export default function ServicesOverview() {
         </div>
 
         {/* Balanced Responsive 7-Service Flex Grid:
-            - Mobile (< md): 1 card per column
-            - Tablet (md): 2 columns (2+2+2) + full-width 7th featured card
-            - Medium Desktop (lg): 3 cols (3+3) + centered wide 7th card
-            - Large Desktop (xl+): 4 cards in Row 1 + 3 cards centered in Row 2 */}
+            - Mobile (< sm): 1 card per column (first 3 visible + expandable toggle)
+            - Small Tablet / Tablet (sm/md): 2 columns (2+2+2) + 1 centered uniform card
+            - Medium Desktop (lg): 3 columns (3+3) + 1 centered uniform card
+            - Large Desktop (xl+): 4 cards in Row 1 + 3 centered uniform cards in Row 2 */}
         <div className="flex flex-wrap justify-center gap-4 sm:gap-7">
           {SERVICES_DATA.map((service, idx) => {
-            const isSeventh = idx === SERVICES_DATA.length - 1;
             const hideOnCompactMobile = !showAllMobile && idx >= 3;
             return (
             <div
               key={service.id}
-              className={`card-surface p-5 sm:p-7 ${hideOnCompactMobile ? 'hidden sm:flex' : 'flex'} flex-col justify-between relative rounded-2xl sm:rounded-[22px] w-full ${
-                isSeventh
-                  ? 'md:w-[calc(50%-14px)] lg:w-[calc(50%-14px)] xl:w-[calc(25%-21px)]'
-                  : 'md:w-[calc(50%-14px)] lg:w-[calc(33.333%-19px)] xl:w-[calc(25%-21px)]'
-              }`}
+              className={`card-surface p-5 xl:p-6 ${hideOnCompactMobile ? 'hidden sm:flex' : 'flex'} flex-col justify-between relative rounded-2xl sm:rounded-[22px] w-full sm:w-[calc(50%-14px)] lg:w-[calc(33.333%-19px)] xl:w-[calc(25%-21px)]`}
             >
               <div className="flex-1 flex flex-col">
                 {/* Top Row: Clean Static Icon Container + Monospace Code */}
@@ -324,23 +335,13 @@ export default function ServicesOverview() {
                   </Link>
                 </h3>
 
-                {/* Short Description */}
-                <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed mb-4 sm:mb-5 line-clamp-2">
+                {/* Complete Short Description (no truncation) */}
+                <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed mb-4 sm:mb-5">
                   {service.shortDesc}
                 </p>
 
-                {/* Key Deliverables (Clean static list rows without button borders) */}
-                <ul className="hidden sm:block space-y-2.5 mb-6">
-                  {service.features.map((feat, idx) => (
-                    <li
-                      key={idx}
-                      className="flex items-center gap-2.5 text-xs sm:text-sm text-[var(--text-muted)] font-normal"
-                    >
-                      <CheckCircle2 className="w-4 h-4 text-[var(--accent)] flex-shrink-0" />
-                      <span className="truncate">{feat}</span>
-                    </li>
-                  ))}
-                </ul>
+                {/* Key Deliverables (fully visible across all viewports without truncation) */}
+                <DeliverableList features={service.features} className="mb-5 sm:mb-6" />
               </div>
 
               {/* Refined Glowing Brand Action Button */}

@@ -314,7 +314,7 @@ export default function ServiceHeroShowcase({ slug, spotlightImage }: ServiceHer
               key={n.name}
               type="button"
               onClick={() => setCsNode(idx)}
-              className={`px-1.5 sm:px-2.5 py-2 rounded-xl text-[10px] sm:text-[11px] font-mono font-bold transition-all cursor-pointer border truncate ${
+              className={`px-1.5 sm:px-2.5 py-2 rounded-xl text-[10px] sm:text-[11px] font-mono font-bold transition-all cursor-pointer border flex items-center justify-center text-center leading-tight min-h-[38px] ${
                 csNode === idx
                   ? 'bg-[var(--accent)] text-white border-[var(--accent)] shadow-md'
                   : 'bg-[var(--surface)] text-[var(--text-muted)] border-[var(--border)] hover:text-[var(--text-primary)]'
@@ -519,7 +519,7 @@ export default function ServiceHeroShowcase({ slug, spotlightImage }: ServiceHer
               key={m.label}
               type="button"
               onClick={() => setMktMode(idx)}
-              className={`px-1.5 sm:px-2 py-2 rounded-xl text-[10px] sm:text-[11px] font-mono font-bold transition-all cursor-pointer border truncate ${
+              className={`px-1.5 sm:px-2 py-2 rounded-xl text-[10px] sm:text-[11px] font-mono font-bold transition-all cursor-pointer border flex items-center justify-center text-center leading-tight min-h-[38px] ${
                 mktMode === idx
                   ? 'bg-[var(--accent)] text-white border-[var(--accent)] shadow-md'
                   : 'bg-[var(--surface)] text-[var(--text-muted)] border-[var(--border)] hover:text-[var(--text-primary)]'
@@ -622,7 +622,7 @@ export default function ServiceHeroShowcase({ slug, spotlightImage }: ServiceHer
             key={m.label}
             type="button"
             onClick={() => setWeb3Mode(idx)}
-            className={`px-1.5 sm:px-2 py-2 rounded-xl text-[10px] sm:text-[11px] font-mono font-bold transition-all cursor-pointer border truncate ${
+            className={`px-1.5 sm:px-2 py-2 rounded-xl text-[10px] sm:text-[11px] font-mono font-bold transition-all cursor-pointer border flex items-center justify-center text-center leading-tight min-h-[38px] ${
               web3Mode === idx
                 ? 'bg-[var(--accent)] text-white border-[var(--accent)] shadow-md'
                 : 'bg-[var(--surface)] text-[var(--text-muted)] border-[var(--border)] hover:text-[var(--text-primary)]'

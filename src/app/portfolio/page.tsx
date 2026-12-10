@@ -96,7 +96,7 @@ export default function PortfolioPage() {
                     </div>
                   </div>
                   <div className="flex items-center justify-between gap-1.5 sm:gap-2">
-                    <span className="text-[11px] sm:text-xs font-bold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors truncate">
+                    <span className="text-[11px] sm:text-xs font-bold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors leading-snug">
                       {cs.client}
                     </span>
                     <span className="hidden sm:inline text-[10px] font-mono text-[var(--text-muted)] uppercase flex-shrink-0">

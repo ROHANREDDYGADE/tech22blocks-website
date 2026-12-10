@@ -27,7 +27,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     monogram: 'SA',
     colorScheme: 'from-sky-500 to-blue-700',
     linkedin: COMPANY.leadership[0]?.linkedin || 'https://www.linkedin.com/in/shivasaiadepu/',
-    bio: 'Co-founded Tech22Blocks under RRK Software Technologies. Leads engineering architecture, modern TypeScript full-stack systems, proprietary AI R&D including VoiSage AI, and technical strategy for enterprise client platforms.',
+    bio: 'Co-founded Tech22Blocks under RRK Software Technologies Private Limited. Leads engineering architecture, modern TypeScript full-stack systems, proprietary AI R&D including VoiSage AI, and technical strategy for enterprise client platforms.',
   },
   {
     id: 'rajkumar',
@@ -139,7 +139,7 @@ export default function AboutLeadershipTeam() {
                       <h4 className="text-sm sm:text-lg font-bold text-[var(--text-primary)] mt-0.5 sm:mt-1 font-display">Rajkumar Adepu</h4>
                       <p className="text-[11px] sm:text-xs text-[var(--text-muted)] mt-0.5 sm:mt-1 leading-snug">Corporate Governance &amp; Strategy</p>
                       <span className="mt-2 sm:mt-2.5 inline-flex items-center text-[10px] sm:text-xs font-mono text-[var(--text-muted)] leading-snug">
-                        RRK Software Technologies
+                        RRK Software Technologies Private Limited
                       </span>
                     </div>
                   </div>

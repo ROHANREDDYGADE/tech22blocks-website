@@ -152,7 +152,7 @@ export default function PortfolioCaseDetailPage({ params }: PageProps) {
                     className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/10 to-transparent"
                   />
                   <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 text-white">
-                    <span className="text-[11px] font-mono font-semibold truncate px-2.5 py-1 rounded-lg bg-slate-950/75 backdrop-blur-md border border-white/15">
+                    <span className="text-[11px] font-mono font-semibold leading-snug px-2.5 py-1 rounded-lg bg-slate-950/75 backdrop-blur-md border border-white/15">
                       {study.industry}
                     </span>
                     {study.secondaryImage && (
@@ -191,12 +191,12 @@ export default function PortfolioCaseDetailPage({ params }: PageProps) {
                     {meta.href ? (
                       <Link
                         href={meta.href}
-                        className="text-xs sm:text-sm font-bold text-[var(--accent)] hover:underline block truncate mt-0.5"
+                        className="text-xs sm:text-sm font-bold text-[var(--accent)] hover:underline block leading-snug break-words mt-0.5"
                       >
                         {meta.value}
                       </Link>
                     ) : (
-                      <div className="text-xs sm:text-sm font-bold text-[var(--text-primary)] truncate mt-0.5">
+                      <div className="text-xs sm:text-sm font-bold text-[var(--text-primary)] leading-snug break-words mt-0.5">
                         {meta.value}
                       </div>
                     )}

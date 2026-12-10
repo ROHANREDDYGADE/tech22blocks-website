@@ -81,27 +81,27 @@ export default function CompanyIntro() {
 
             {/* Clean Company Identity & Key Metrics Card */}
             <div 
-              className="relative mt-3 sm:-mt-10 lg:-mt-14 w-full max-w-[490px] bg-[var(--surface)] text-[var(--text-primary)] p-4 sm:p-6 rounded-2xl sm:rounded-[24px] shadow-[0_20px_50px_-15px_rgba(0,0,0,0.28)] border border-[var(--border)] z-20"
+              className="relative mt-3 sm:-mt-10 lg:-mt-14 w-full max-w-[540px] bg-[var(--surface)] text-[var(--text-primary)] p-4 sm:p-6 rounded-2xl sm:rounded-[24px] shadow-[0_20px_50px_-15px_rgba(0,0,0,0.28)] border border-[var(--border)] z-20"
             >
               {/* Top Row: Verified Legal Entity & Learn More */}
-              <div className="flex items-center justify-between gap-3 pb-3.5 sm:pb-4 border-b border-[var(--border)]">
-                <div className="flex items-center gap-3 min-w-0">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 sm:pb-4 border-b border-[var(--border)]">
+                <div className="flex items-start sm:items-center gap-3 min-w-0">
                   <div className="w-10 h-10 rounded-xl bg-[var(--accent)]/10 border border-[var(--border)] flex items-center justify-center text-[var(--accent)] flex-shrink-0">
                     <Building2 className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs sm:text-sm font-bold text-[var(--text-primary)] font-display truncate">
+                    <p className="text-xs sm:text-sm font-bold text-[var(--text-primary)] font-display leading-snug">
                       {COMPANY.legalName}
                     </p>
-                    <p className="text-[11px] font-mono text-[var(--text-muted)] truncate">
-                      DPIIT &amp; MSME Recognized Studio
+                    <p className="text-[11px] font-mono text-[var(--text-muted)] leading-snug mt-0.5">
+                      DPIIT (#StartupIndia) &amp; Ministry of MSME Recognized
                     </p>
                   </div>
                 </div>
 
                 <Link 
                   href="/about/"
-                  className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors shadow-sm group/btn flex-shrink-0"
+                  className="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors shadow-sm group/btn flex-shrink-0 self-start sm:self-center"
                 >
                   <span>About Us</span>
                   <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />

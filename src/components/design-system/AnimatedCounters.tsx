@@ -144,7 +144,7 @@ export default function AnimatedStatsStrip() {
               {stat.label}
             </div>
             {stat.description && (
-              <div className="text-[11px] sm:text-xs text-[var(--text-muted)] mt-0.5 line-clamp-1">
+              <div className="text-[11px] sm:text-xs text-[var(--text-muted)] mt-0.5 leading-snug">
                 {stat.description}
               </div>
             )}

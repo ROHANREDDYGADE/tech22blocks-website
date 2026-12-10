@@ -265,10 +265,6 @@ export default function BlogsShowcase() {
                     {featuredBlog.summary}
                   </p>
 
-                  <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed line-clamp-2">
-                    {featuredBlog.content[0]}
-                  </p>
-
                   <div className="flex flex-wrap gap-2 pt-1">
                     {['22 Technology Products', 'VoiSage AI Initiative', 'Quality Over Low-Cost'].map(
                       (tag) => (
@@ -370,7 +366,7 @@ export default function BlogsShowcase() {
                       {blog.author && (
                         <>
                           <span>&bull;</span>
-                          <span className="truncate font-semibold text-[var(--text-primary)]">
+                          <span className="font-semibold text-[var(--text-primary)] leading-snug">
                             {blog.author}
                           </span>
                         </>
@@ -387,8 +383,8 @@ export default function BlogsShowcase() {
                       </button>
                     </h3>
 
-                    {/* Summary Excerpt underneath Title */}
-                    <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed line-clamp-3">
+                    {/* Complete Summary Excerpt underneath Title */}
+                    <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
                       {blog.summary}
                     </p>
                   </div>

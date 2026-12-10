@@ -72,7 +72,7 @@ const WHY_POINTS: WhyPillar[] = [
     category: 'Enduring Stewardship',
     title: 'Long-Term Partnerships',
     description:
-      'Every engagement concludes with complete source ownership, infrastructure credentials, CI/CD pipelines, and statutory handover backed by RRK Software Technologies Pvt. Ltd.',
+      'Every engagement concludes with complete source ownership, infrastructure credentials, CI/CD pipelines, and statutory handover backed by RRK Software Technologies Private Limited.',
     proofBadge: 'Full IP Handover',
     proofIcon: FileCode2,
     metricValue: '100% IP',

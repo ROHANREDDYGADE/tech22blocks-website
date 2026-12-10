@@ -256,8 +256,8 @@ export function HeroVariantC() {
                 <span className="text-xs font-mono font-bold text-slate-500 uppercase">
                   Institutional Architecture
                 </span>
-                <span className="text-xs font-mono text-[#0043ce] font-semibold">
-                  RRK Software Technologies
+                <span className="text-xs font-mono text-[#0043ce] font-semibold text-right">
+                  RRK Software Technologies Private Limited
                 </span>
               </div>
 

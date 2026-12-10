@@ -589,8 +589,8 @@ self.addEventListener('fetch', (event) => {
                       
                       {/* App Header */}
                       <div className="space-y-0.5">
-                        <div className="flex items-center justify-between text-[9px] text-slate-400 font-mono">
-                          <span>Tech22 Core</span>
+                        <div className="flex items-center justify-between text-[8.5px] text-slate-400 font-mono">
+                          <span>Tech22Blocks</span>
                           <span>9:41 AM</span>
                         </div>
                         <div className="flex items-center justify-between pt-0.5">
@@ -1179,7 +1179,7 @@ self.addEventListener('fetch', (event) => {
                   <h3 className="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] font-display">
                     {appsWeBuildIndustries[activeFlowIndex]?.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-2 leading-relaxed line-clamp-2">
+                  <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-2 leading-relaxed">
                     {appsWeBuildIndustries[activeFlowIndex]?.desc}
                   </p>
                   <Link
@@ -1336,8 +1336,8 @@ self.addEventListener('fetch', (event) => {
                 />
               </div>
               <div className="text-center mt-4">
-                <span className="text-xs font-mono font-bold text-[var(--accent)] tracking-wider uppercase">
-                  DPIIT Recognised · ISO Standards
+                <span className="text-xs font-mono font-bold text-[var(--accent)] tracking-wider uppercase leading-relaxed block">
+                  Department for Promotion of Industry &amp; Internal Trade (DPIIT) Recognised &middot; Ministry of Micro, Small &amp; Medium Enterprises (MSME) &amp; ISO Standards
                 </span>
                 <p className="text-xs text-[var(--text-muted)] mt-1">
                   100% Intellectual Property ownership delivered on milestone completion.

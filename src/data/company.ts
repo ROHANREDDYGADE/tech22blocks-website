@@ -51,6 +51,7 @@ export interface NewsItem {
   pullQuote?: string;
   keyTakeaways?: string[];
   actionLink?: { href: string; label: string };
+  externalLink?: { href: string; label: string };
   content: string[];
   featured?: boolean;
   pdfAvailable?: boolean;
@@ -318,6 +319,32 @@ export const COMPANY = {
       pdfAvailable: true
     },
     {
+      id: "voisage-ai-launch-announcement",
+      date: "December 2026",
+      referenceNo: "T22B-PRD-2026-03",
+      category: "Product Update",
+      audiences: ["Clients & Partners", "Public & Media", "Stakeholders & Investors", "Employees & Team"],
+      issuedBy: "VoiSage AI Product Division — RRK Software Technologies Private Limited (Tech22Blocks)",
+      title: "Launching VoiSage AI: Your AI Call Assistant — Let AI Handle Your Unknown Calls",
+      summary: "Tech22Blocks launches VoiSage AI, our intelligent AI call assistant that answers unknown calls in real time, holds natural conversations, captures live transcripts and recordings, and builds call summaries with caller memory — releasing on Google Play with Early Access at Voisage.in.",
+      keyTakeaways: [
+        "AI Answers Unknown Calls",
+        "Real-Time Conversation",
+        "Live Transcription & Recording",
+        "Call Summary & Caller Memory",
+        "Google Play & Voisage.in Early Access"
+      ],
+      actionLink: { href: "/products/voisage-ai/", label: "Explore VoiSage AI" },
+      externalLink: { href: "https://voisage.in/", label: "Join Early Access at Voisage.in" },
+      content: [
+        "Tech22Blocks (RRK Software Technologies Private Limited) formally announces the official product launch of VoiSage AI — Your AI Call Assistant built to let AI handle your unknown incoming calls seamlessly.",
+        "When an unfamiliar number rings, VoiSage AI answers automatically in real time (\"Hello, this is the caller's AI assistant. May I know the purpose of your call?\"), verifying caller intent while giving users live controls to View Live Transcript or Take Over Call whenever needed.",
+        "Core launch capabilities include AI Answers Unknown Calls, Real-Time Conversation, Live Transcription & Recording, and structured Call Summary & Caller Memory.",
+        "VoiSage AI is releasing for Android on Google Play, with early access registration open now at https://voisage.in/."
+      ],
+      pdfAvailable: false
+    },
+    {
       id: "ai-call-assistant-preview",
       date: "August 2026",
       referenceNo: "T22B-PRD-2026-02",
@@ -367,11 +394,11 @@ export const COMPANY = {
       referenceNo: "T22B-CORP-2025-01",
       category: "Company Milestone",
       audiences: ["Stakeholders & Investors", "Employees & Team", "Clients & Partners"],
-      issuedBy: "Board of Directors — RRK Software Technologies Pvt. Ltd.",
+      issuedBy: "Board of Directors — RRK Software Technologies Private Limited",
       title: "Official Incorporation of RRK Software Technologies Private Limited (Operating as Tech22Blocks)",
       summary: "Formal incorporation and launch of headquarters operations in Hanamkonda / Warangal, Telangana, uniting family governance with next-generation software engineering.",
       keyTakeaways: [
-        "Registered Pvt. Ltd. Entity",
+        "Registered Private Limited Entity",
         "Warangal / Hanamkonda HQ",
         "Dual Products + Services Model"
       ],
@@ -578,7 +605,7 @@ export const COMPANY = {
       author: "Shivasai Adepu",
       authorRole: "Director & CEO, Tech22Blocks",
       sourceNote: "Founder Journal · Startup Execution",
-      summary: "Lessons on treating unexpected setbacks as operational pivots rather than dead ends while building RRK Software Technologies (Tech22Blocks) from scratch.",
+      summary: "Lessons on treating unexpected setbacks as operational pivots rather than dead ends while building RRK Software Technologies Private Limited (Tech22Blocks) from scratch.",
       content: [
         "Building an independent software company without institutional safety nets teaches clarity fast. Tight constraints, shifting client timelines, and imperfect initial plans quickly separate surface enthusiasm from durable execution.",
         "Early in an engineering company's journey, resilience means treating stalled assumptions as signals to adapt rapidly. When a go-to-market channel or initial scope hits friction, disciplined teams pivot immediately to Plan B without compromising code standards or client honesty.",
@@ -610,7 +637,7 @@ export const COMPANY = {
     },
     {
       question: "Where is Tech22Blocks located and what is your legal entity?",
-      answer: "Tech22Blocks operates under RRK Software Technologies Private Limited, officially incorporated in 2025 with registered headquarters in Hanamkonda / Warangal, Telangana, India. We are officially recognized by the Government of India under DPIIT #StartupIndia and MSME."
+      answer: "Tech22Blocks operates under RRK Software Technologies Private Limited, officially incorporated in 2025 with registered headquarters in Hanamkonda / Warangal, Telangana, India. We are officially recognized by the Government of India under the Department for Promotion of Industry and Internal Trade (DPIIT #StartupIndia) and the Ministry of Micro, Small and Medium Enterprises (MSME)."
     },
     {
       question: "How do we begin a project engagement with Tech22Blocks?",

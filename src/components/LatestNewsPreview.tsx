@@ -22,7 +22,7 @@ export default function LatestNewsPreview() {
               News, Releases &amp; Perspectives
             </h2>
             <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-              Official updates from RRK Software Technologies, architectural perspectives, and product release updates.
+              Official updates from RRK Software Technologies Private Limited, architectural perspectives, and product release updates.
             </p>
           </div>
 
@@ -101,7 +101,7 @@ export default function LatestNewsPreview() {
                     {item.title}
                   </h4>
 
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-2">
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                     {item.summary}
                   </p>
                 </div>

@@ -292,7 +292,7 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
               <li>
                 <ChevronRight className="w-3 h-3 text-[var(--border)]" />
               </li>
-              <li className="text-[var(--accent)] font-semibold truncate max-w-[210px] sm:max-w-none">
+              <li className="text-[var(--accent)] font-semibold leading-snug">
                 {data.hero.title}
               </li>
             </ol>
@@ -1066,8 +1066,8 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
                 />
               </div>
               <div className="text-center mt-4">
-                <span className="text-xs font-mono font-bold text-[var(--accent)] tracking-wider uppercase">
-                  DPIIT Recognised · MSME Registered
+                <span className="text-xs font-mono font-bold text-[var(--accent)] tracking-wider uppercase leading-relaxed block">
+                  Department for Promotion of Industry &amp; Internal Trade (DPIIT) Recognised &middot; Ministry of Micro, Small &amp; Medium Enterprises (MSME) Registered
                 </span>
                 <p className="text-xs text-[var(--text-muted)] mt-1">
                   100% Intellectual Property ownership transferred from Day 1.
@@ -1219,7 +1219,7 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
                 <h4 className="text-base font-bold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors font-display">
                   {item.title}
                 </h4>
-                <p className="text-xs text-[var(--text-muted)] line-clamp-2 mt-1.5 leading-relaxed">
+                <p className="text-xs text-[var(--text-muted)] mt-1.5 leading-relaxed">
                   {item.shortDesc}
                 </p>
               </Link>

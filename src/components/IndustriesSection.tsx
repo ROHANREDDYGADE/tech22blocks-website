@@ -221,7 +221,7 @@ export default function IndustriesSection() {
                       <h3 className="text-xl sm:text-2xl font-extrabold text-white">
                         {ind.title}
                       </h3>
-                      <p className="text-xs sm:text-sm text-slate-200 line-clamp-3 leading-relaxed max-w-sm">
+                      <p className="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-sm">
                         {ind.description}
                       </p>
 
@@ -263,7 +263,7 @@ export default function IndustriesSection() {
           {INDUSTRIES_DATA.map((ind) => (
             <div
               key={ind.id}
-              className="relative w-[78vw] max-w-[310px] sm:max-w-[340px] flex-shrink-0 h-[300px] sm:h-[380px] snap-start rounded-[20px] sm:rounded-[24px] overflow-hidden border border-[var(--border)] shadow-md flex flex-col justify-between p-5 sm:p-6 bg-slate-900"
+              className="relative w-[78vw] max-w-[310px] sm:max-w-[340px] flex-shrink-0 h-[330px] sm:h-[380px] snap-start rounded-[20px] sm:rounded-[24px] overflow-hidden border border-[var(--border)] shadow-md flex flex-col justify-between p-5 sm:p-6 bg-slate-900"
             >
               <Image
                 src={getAssetUrl(ind.image)}
@@ -284,7 +284,7 @@ export default function IndustriesSection() {
                 <h3 className="text-lg sm:text-xl font-extrabold text-white">
                   {ind.title}
                 </h3>
-                <p className="text-xs text-slate-200 font-normal leading-relaxed line-clamp-2">
+                <p className="text-xs text-slate-200 font-normal leading-relaxed">
                   {ind.description}
                 </p>
                 <div className="flex flex-wrap gap-1.5 pt-1">

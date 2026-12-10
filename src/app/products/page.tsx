@@ -159,7 +159,7 @@ export default function ProductsPage() {
               />
 
               {/* Visual Image Container */}
-              <div className="service_image relative h-[270px] sm:h-[440px] lg:h-[480px] w-full overflow-hidden rounded-[20px] sm:rounded-[24px]">
+              <div className="service_image relative h-[320px] sm:h-[440px] lg:h-[480px] w-full overflow-hidden rounded-[20px] sm:rounded-[24px]">
                 <Image
                   src={getAssetUrl('/images/products/voisage-ai-card.jpg')}
                   alt="VoiSage AI — Autonomous Voice Intelligence for Unknown Incoming Calls"
@@ -204,7 +204,7 @@ export default function ProductsPage() {
                   </h3>
                 </div>
 
-                <p className="service_description text-xs sm:text-sm text-slate-200/90 leading-relaxed line-clamp-2 mb-3 sm:mb-6">
+                <p className="service_description text-xs sm:text-sm text-slate-200/90 leading-relaxed mb-3 sm:mb-6">
                   Autonomous voice intelligence that screens unknown incoming calls in real time, filters spam, and dispatches instant executive summaries to WhatsApp.
                 </p>
 
@@ -234,7 +234,7 @@ export default function ProductsPage() {
             {/* BIG PRODUCT CARD 02: UPCOMING R&D INITIATIVE */}
             <div className="service_block relative rounded-[22px] sm:rounded-[28px] overflow-hidden bg-slate-950 border border-[var(--border)] shadow-xl">
               {/* Visual Image Container */}
-              <div className="service_image relative h-[270px] sm:h-[440px] lg:h-[480px] w-full overflow-hidden rounded-[20px] sm:rounded-[24px]">
+              <div className="service_image relative h-[320px] sm:h-[440px] lg:h-[480px] w-full overflow-hidden rounded-[20px] sm:rounded-[24px]">
                 <Image
                   src={getAssetUrl('/images/products/rd-incubation-card.jpg')}
                   alt="Upcoming Tech22Blocks Labs R&D Product Initiative"
@@ -266,7 +266,7 @@ export default function ProductsPage() {
                   </h3>
                 </div>
 
-                <p className="service_description text-xs sm:text-sm text-slate-200/90 leading-relaxed line-clamp-2 mb-3 sm:mb-6">
+                <p className="service_description text-xs sm:text-sm text-slate-200/90 leading-relaxed mb-3 sm:mb-6">
                   An upcoming proprietary software product currently in internal incubation and architectural prototyping at Tech22Blocks Labs. Full preview coming soon.
                 </p>
 

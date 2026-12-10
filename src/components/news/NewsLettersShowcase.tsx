@@ -456,8 +456,8 @@ export default function NewsLettersShowcase() {
                       </button>
                     </h3>
 
-                    {/* Summary */}
-                    <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed line-clamp-3">
+                    {/* Complete Summary */}
+                    <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
                       {item.summary}
                     </p>
 
@@ -487,15 +487,28 @@ export default function NewsLettersShowcase() {
                       <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/read:translate-x-0.5" />
                     </button>
 
-                    {item.actionLink && (
-                      <Link
-                        href={item.actionLink.href}
-                        className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors"
-                      >
-                        <span>{item.actionLink.label}</span>
-                        <ArrowUpRight className="w-3 h-3" />
-                      </Link>
-                    )}
+                    <div className="flex flex-wrap items-center gap-3">
+                      {item.externalLink && (
+                        <a
+                          href={item.externalLink.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-[#007FA2] dark:text-[#38BDF8] hover:underline"
+                        >
+                          <span>{item.externalLink.label}</span>
+                          <ArrowUpRight className="w-3 h-3" />
+                        </a>
+                      )}
+                      {item.actionLink && (
+                        <Link
+                          href={item.actionLink.href}
+                          className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors"
+                        >
+                          <span>{item.actionLink.label}</span>
+                          <ArrowUpRight className="w-3 h-3" />
+                        </Link>
+                      )}
+                    </div>
                   </div>
                 </article>
               ))}
@@ -685,6 +698,18 @@ export default function NewsLettersShowcase() {
                     <Printer className="w-3.5 h-3.5 text-[var(--accent)]" />
                     <span>Print Letter</span>
                   </button>
+
+                  {activeRelease.externalLink && (
+                    <a
+                      href={activeRelease.externalLink.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[var(--surface-elevated)] hover:border-[var(--accent)] border border-[var(--border)] text-xs font-mono font-bold text-[#007FA2] dark:text-[#38BDF8]"
+                    >
+                      <span>{activeRelease.externalLink.label}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  )}
 
                   {activeRelease.actionLink && (
                     <Link

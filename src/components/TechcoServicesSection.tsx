@@ -263,7 +263,7 @@ export default function TechcoServicesSection() {
                 }`}
               >
                 {/* Visual Image Container */}
-                <div className="service_image relative h-[250px] sm:h-[440px] lg:h-[480px] w-full overflow-hidden">
+                <div className="service_image relative h-[310px] sm:h-[440px] lg:h-[480px] w-full overflow-hidden">
                   <Image 
                     src={getAssetUrl(service.image)} 
                     alt={service.title}
@@ -291,8 +291,8 @@ export default function TechcoServicesSection() {
                     {service.title}
                   </h3>
 
-                  {/* Concise description */}
-                  <p className="service_description text-xs sm:text-sm text-slate-200/90 leading-relaxed line-clamp-2 mb-3 sm:mb-6">
+                  {/* Complete concise description */}
+                  <p className="service_description text-xs sm:text-sm text-slate-200/90 leading-relaxed mb-3 sm:mb-6">
                     {service.description}
                   </p>
 

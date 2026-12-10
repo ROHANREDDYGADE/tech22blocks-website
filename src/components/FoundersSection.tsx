@@ -66,7 +66,7 @@ export default function FoundersSection() {
                     <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)] mt-1 font-display">Rajkumar Adepu</h3>
                     <p className="text-xs text-[var(--text-muted)] mt-1">Corporate Governance &amp; Strategy</p>
                     <span className="mt-3 inline-flex items-center text-xs font-mono text-[var(--text-muted)]">
-                      RRK Software Technologies Pvt. Ltd.
+                      RRK Software Technologies Private Limited
                     </span>
                   </div>
                 </div>
