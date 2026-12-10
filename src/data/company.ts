@@ -335,12 +335,12 @@ export const COMPANY = {
         "Google Play & Voisage.in Early Access"
       ],
       actionLink: { href: "/products/voisage-ai/", label: "Explore VoiSage AI" },
-      externalLink: { href: "https://voisage.in/", label: "Join Early Access at Voisage.in" },
+      externalLink: { href: "https://voisage.in/contact/", label: "Join Early Access at Voisage.in" },
       content: [
         "Tech22Blocks (RRK Software Technologies Private Limited) formally announces the official product launch of VoiSage AI — Your AI Call Assistant built to let AI handle your unknown incoming calls seamlessly.",
         "When an unfamiliar number rings, VoiSage AI answers automatically in real time (\"Hello, this is the caller's AI assistant. May I know the purpose of your call?\"), verifying caller intent while giving users live controls to View Live Transcript or Take Over Call whenever needed.",
         "Core launch capabilities include AI Answers Unknown Calls, Real-Time Conversation, Live Transcription & Recording, and structured Call Summary & Caller Memory.",
-        "VoiSage AI is releasing for Android on Google Play, with early access registration open now at https://voisage.in/."
+        "VoiSage AI is releasing for Android on Google Play, with early access registration open now at https://voisage.in/contact/."
       ],
       pdfAvailable: false
     },
