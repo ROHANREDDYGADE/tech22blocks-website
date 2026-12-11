@@ -1,13 +1,16 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import VoiSageProductPage from '@/components/products/VoiSageProductPage';
+import VoiSageRedirect from '@/components/products/VoiSageRedirect';
 
 export const metadata: Metadata = {
-  title: 'VoiSage AI — Autonomous Voice Intelligence for Unknown Calls | Tech22Blocks',
-  description:
-    'VoiSage AI answers unknown incoming calls in real time, screens out spam, extracts caller intent, and dispatches instant WhatsApp executive briefs. Official site: https://voisage.in/.',
+  title: 'VoiSage AI — Official Site | Tech22Blocks',
+  description: 'Visit VoiSage AI at https://voisage.in/.',
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function VoiSageRoutePage() {
-  return <VoiSageProductPage />;
+  return <VoiSageRedirect />;
 }

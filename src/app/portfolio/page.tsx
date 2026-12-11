@@ -13,7 +13,7 @@ import { PORTFOLIO_CASE_STUDIES } from '@/data/portfolioCases';
 export const metadata: Metadata = {
   title: 'Portfolio & Client Case Studies — Tech22Blocks',
   description:
-    'Explore shipped client websites, mobile applications, technical SEO transformations, TrustOps, and AI GEO case studies by Tech22Blocks (Aparna Nursing Home, Saveiy App, DogIndeed, Bare Boho Living).',
+    'Explore shipped client websites, mobile applications, technical SEO transformations, website trust improvements, and AI search case studies by Tech22Blocks (Aparna Nursing Home, Saveiy App, DogIndeed, Bare Boho Living).',
 };
 
 export default function PortfolioPage() {

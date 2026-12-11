@@ -499,7 +499,7 @@ type Settlement @entity(immutable: true) {
 
   'digital-marketing': {
     slug: 'digital-marketing',
-    heroKickerTag: 'Technical SEO · Branded SERP · GEO AI Search · TrustOps · GA4',
+    heroKickerTag: 'Technical SEO · Branded Search · AI Search (GEO) · Brand Trust · GA4',
     heroTitlePrimary: 'Digital Marketing,',
     heroTitleAccent: 'Technical SEO & GEO',
     spotlightImage: '/images/services/photos/mkt-analytics-team.jpg',
@@ -537,7 +537,7 @@ const intentCluster = {
   commercialComparison: "Best eco-friendly home decor India",
   transactionalCapture: "Buy authentic handcrafted products online"
 };`,
-      `// First-Party GA4 Revenue Attribution Event
+      `// Client-Owned GA4 Revenue Attribution Event
 gtag("event", "purchase", {
   currency: "INR",
   value: 12199,
@@ -567,7 +567,7 @@ gtag("event", "purchase", {
     hotspotHeadingPrimary: 'Inside Our',
     hotspotHeadingAccent: 'SEO, Trust & GEO Blueprint',
     hotspotSubtitle:
-      'Inspect every technical and growth layer — from clean Search Console sitemaps to TrustOps and ChatGPT entity citations.',
+      'Inspect every technical and growth layer — from clean Search Console sitemaps to website trust signals and ChatGPT visibility.',
     hotspots: [
       {
         id: 0,

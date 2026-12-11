@@ -144,11 +144,11 @@ export const COMPANY = {
       title: "Website Development",
       category: "Digital Experience",
       shortDesc: "High-performance, search-optimized web platforms built with modern component architectures for speed, reliability, and conversions.",
-      fullDesc: "We build modern, resilient websites and complex web applications engineered for speed, clean indexing, and seamless customer interactions. Every platform is tailored with modern SSR/SSG architectures, high Core Web Vitals scores, and responsive fidelity across all screen dimensions.",
+      fullDesc: "We build modern, fast websites and custom web applications engineered for speed, clean Google indexing, and smooth user journeys. Every site uses modern cloud delivery, strong Google speed performance, and crisp responsive layouts across every device.",
       deliverables: [
         "Full-Stack Web Applications & Client Portals",
         "Modern Headless CMS & Marketing Platforms",
-        "Core Web Vitals & Sub-Second LCP Performance",
+        "Fast Google Speed & Under-1-Second Loads",
         "Enterprise Technical SEO & Schema Markup"
       ],
       technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Edge Functions"],
@@ -158,11 +158,11 @@ export const COMPANY = {
       id: "mobile-applications",
       title: "Mobile Application Development (iOS & Android)",
       category: "Digital Experience",
-      shortDesc: "Native and cross-platform iOS & Android applications engineered for fluid 60 FPS performance, offline sync, and security.",
+      shortDesc: "Native and cross-platform iOS & Android applications engineered for smooth responsiveness, offline sync, and security.",
       fullDesc: "Transforming mobile interactions with intuitive iOS and Android applications. From native hardware integrations and biometric authentication to offline-first data caching and clean App Store/Play Store publication, we engineer apps that users rely on daily.",
       deliverables: [
         "Cross-Platform Mobile Apps (iOS & Android)",
-        "Fluid 60 FPS Native UI Performance",
+        "Smooth, Responsive Native UI Performance",
         "Offline Data Synchronization & Encrypted Storage",
         "Full Lifecycle Store Submission & Maintenance"
       ],
@@ -334,7 +334,7 @@ export const COMPANY = {
         "Call Summary & Caller Memory",
         "Google Play & Voisage.in Early Access"
       ],
-      actionLink: { href: "/products/voisage-ai/", label: "Explore VoiSage AI" },
+      actionLink: { href: "https://voisage.in/", label: "Explore VoiSage AI" },
       externalLink: { href: "https://voisage.in/contact/", label: "Join Early Access at Voisage.in" },
       content: [
         "Tech22Blocks (RRK Software Technologies Private Limited) formally announces the official product launch of VoiSage AI — Your AI Call Assistant built to let AI handle your unknown incoming calls seamlessly.",
@@ -358,7 +358,7 @@ export const COMPANY = {
         "Real-Time Intent Classification",
         "Instant Executive Briefings"
       ],
-      actionLink: { href: "/products/voisage-ai/", label: "Explore VoiSage AI" },
+      actionLink: { href: "https://voisage.in/", label: "Explore VoiSage AI" },
       content: [
         "Tech22Blocks announces active development of its flagship proprietary product initiative: VoiSage AI — an intelligent AI Call Assistant designed specifically for unknown incoming phone calls.",
         "Founders, executives, and business owners regularly lose deep work hours deciding whether unsolicited incoming rings are spam interruptions or genuine high-value commercial leads.",

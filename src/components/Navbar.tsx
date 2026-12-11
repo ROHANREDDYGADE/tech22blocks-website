@@ -138,7 +138,7 @@ export default function Navbar() {
           </div>
 
           {/* Light theme: direct transparent logo on light glass header */}
-          <div className="light-theme-only relative h-8 w-40 sm:h-9 sm:w-40 xl:w-48">
+          <div className="light-theme-only relative h-8 w-36 sm:h-9 sm:w-36 xl:w-48">
             <Image
               src={getAssetUrl('/images/tech22blocks-logo-transparent.png')}
               alt="Tech22Blocks — RRK Software Technologies Private Limited"
@@ -150,9 +150,9 @@ export default function Navbar() {
           </div>
         </Link>
 
-        {/* 2. Center: Desktop Navigation Links */}
+        {/* 2. Center: Desktop Navigation Links (940px+ covers 980px Mobile Desktop Mode as well as Desktop) */}
         <nav 
-          className="hidden lg:flex items-center gap-3.5 xl:gap-7" 
+          className="hidden min-[940px]:flex items-center gap-2.5 lg:gap-4 xl:gap-7" 
           aria-label="Main Navigation"
         >
           {NAV_LINKS.map((link) => {
@@ -170,7 +170,7 @@ export default function Navbar() {
                   <div className="flex items-center gap-1 cursor-pointer py-2 whitespace-nowrap">
                     <Link
                       href={link.href}
-                      className={`relative text-[13px] xl:text-[15.5px] font-bold tracking-normal transition-colors duration-180 ${
+                      className={`relative text-[12px] lg:text-[13.5px] xl:text-[15.5px] font-bold tracking-normal transition-colors duration-180 ${
                         active 
                           ? 'text-[var(--accent)] font-extrabold' 
                           : 'text-slate-900 dark:text-slate-100 hover:text-[var(--accent)] dark:hover:text-[var(--accent-light)]'
@@ -231,7 +231,7 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`relative py-1.5 text-[13px] xl:text-[15.5px] font-bold tracking-normal whitespace-nowrap transition-colors duration-180 group ${
+                className={`relative py-1.5 text-[12px] lg:text-[13.5px] xl:text-[15.5px] font-bold tracking-normal whitespace-nowrap transition-colors duration-180 group ${
                   active 
                     ? 'text-[var(--accent)] font-extrabold' 
                     : 'text-slate-900 dark:text-slate-100 hover:text-[var(--accent)] dark:hover:text-[var(--accent-light)]'
@@ -251,7 +251,7 @@ export default function Navbar() {
         </nav>
 
         {/* 3. Right: Theme Toggle & Primary CTA Button */}
-        <div className="hidden lg:flex items-center gap-2.5 xl:gap-4 flex-shrink-0">
+        <div className="hidden min-[940px]:flex items-center gap-2 lg:gap-2.5 xl:gap-4 flex-shrink-0">
           
           {/* Sun/Moon Theme Toggle Button */}
           <button
@@ -259,7 +259,7 @@ export default function Navbar() {
             onClick={toggleTheme}
             aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
             title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-            className="w-10 h-10 rounded-xl flex items-center justify-center bg-[var(--surface-elevated)] border border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:border-[var(--accent)] transition-all duration-180 cursor-pointer shadow-sm"
+            className="w-9 h-9 lg:w-10 lg:h-10 rounded-xl flex items-center justify-center bg-[var(--surface-elevated)] border border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:border-[var(--accent)] transition-all duration-180 cursor-pointer shadow-sm"
           >
             {mounted && theme === 'light' ? (
               <Moon className="w-4 h-4 text-slate-700 transition-transform duration-200 rotate-0" />
@@ -271,7 +271,7 @@ export default function Navbar() {
           {/* Primary CTA with Hard Offset Hover Effect */}
           <Link
             href="/contact/"
-            className="inline-flex items-center gap-2 px-3.5 xl:px-5 py-2.5 rounded-xl text-[12.5px] xl:text-[13px] font-semibold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] shadow-[0_4px_14px_rgba(10,133,177,0.35)] btn-offset transition-all whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 lg:gap-2 px-3 lg:px-4 xl:px-5 py-2 lg:py-2.5 rounded-xl text-[11.5px] lg:text-[12.5px] xl:text-[13px] font-semibold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] shadow-[0_4px_14px_rgba(10,133,177,0.35)] btn-offset transition-all whitespace-nowrap"
           >
             <span>Contact Us</span>
             <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -279,7 +279,7 @@ export default function Navbar() {
         </div>
 
         {/* 4. Mobile: Theme Toggle & Hamburger Button */}
-        <div className="flex lg:hidden items-center gap-1.5 sm:gap-2 flex-shrink-0">
+        <div className="flex min-[940px]:hidden items-center gap-1.5 sm:gap-2 flex-shrink-0">
           
           <button
             type="button"
@@ -311,7 +311,7 @@ export default function Navbar() {
       {/* 5. Mobile Slide-In / Dropdown Drawer (100% Solid Opaque Background) */}
       {mobileMenuOpen && (
         <div 
-          className="lg:hidden fixed inset-x-0 top-[72px] bottom-0 w-full p-4 sm:p-6 flex flex-col justify-between overflow-y-auto overscroll-contain z-[9999] shadow-2xl border-t border-[var(--border)]"
+          className="min-[940px]:hidden fixed inset-x-0 top-[72px] bottom-0 w-full p-4 sm:p-6 flex flex-col justify-between overflow-y-auto overscroll-contain z-[9999] shadow-2xl border-t border-[var(--border)]"
           style={{ 
             backgroundColor: 'var(--canvas)', 
             height: 'calc(100dvh - 72px)',

@@ -14,7 +14,7 @@ interface TeamMember {
   department: string;
   monogram: string;
   colorScheme: string;
-  linkedin: string;
+  linkedin?: string;
   bio: string;
 }
 
@@ -36,7 +36,6 @@ const TEAM_MEMBERS: TeamMember[] = [
     department: 'Governance & Strategy',
     monogram: 'RA',
     colorScheme: 'from-blue-600 to-slate-800',
-    linkedin: 'https://www.linkedin.com/company/tech22blocks',
     bio: 'Brings decades of seasoned business perspective, operational wisdom, and disciplined corporate governance to ensure enduring partner relationships and organizational stability.',
   },
   {
@@ -46,8 +45,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     department: 'Cloud & Intelligence',
     monogram: 'AI',
     colorScheme: 'from-teal-500 to-emerald-700',
-    linkedin: 'https://www.linkedin.com/company/tech22blocks',
-    bio: 'Oversees distributed backend microservices, autonomous LLM pipelines, and automated cloud CI/CD infrastructures, maintaining a sub-100ms latency standard across all systems.',
+    bio: 'Oversees distributed cloud systems, automated AI workflows, and fast deployment pipelines, keeping platform response times under 100ms across all systems.',
   },
   {
     id: 'design-lead',
@@ -56,8 +54,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     department: 'Experience & Systems',
     monogram: 'UX',
     colorScheme: 'from-violet-500 to-purple-800',
-    linkedin: 'https://www.linkedin.com/company/tech22blocks',
-    bio: 'Champions atomic design systems, human-centered product interfaces, and accessible fluid micro-interactions across both iOS/Android mobile and modern web ecosystems.',
+    bio: 'Leads clean design systems, intuitive user interfaces, and smooth interactive workflows across iOS/Android mobile apps and modern web platforms.',
   },
 ];
 
@@ -247,21 +244,23 @@ export default function AboutLeadershipTeam() {
                   {/* FRONT FACE (SVSS ab-person-front) */}
                   <div className="ab-team-face-front bg-[var(--canvas)] border border-[var(--border)] shadow-md p-6 flex flex-col items-center justify-between text-center hover:border-[var(--accent)]/60 transition-colors">
                     
-                    {/* Top Row: Department & Quick LinkedIn */}
-                    <div className="w-full flex items-center justify-between">
+                    {/* Top Row: Department & Optional LinkedIn */}
+                    <div className="w-full flex items-center justify-between min-h-[32px]">
                       <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--accent)] font-semibold">
                         {member.department}
                       </span>
-                      <a
-                        href={member.linkedin}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="w-8 h-8 rounded-full bg-[var(--surface-elevated)] border border-[var(--border)] hover:bg-[#0A66C2] hover:text-white hover:border-[#0A66C2] text-[var(--text-muted)] flex items-center justify-center transition-all duration-200"
-                        aria-label={`${member.name} LinkedIn Profile`}
-                      >
-                        <Linkedin className="w-4 h-4" />
-                      </a>
+                      {member.linkedin && (
+                        <a
+                          href={member.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="w-8 h-8 rounded-full bg-[var(--surface-elevated)] border border-[var(--border)] hover:bg-[#0A66C2] hover:text-white hover:border-[#0A66C2] text-[var(--text-muted)] flex items-center justify-center transition-all duration-200"
+                          aria-label={`${member.name} LinkedIn Profile`}
+                        >
+                          <Linkedin className="w-4 h-4" />
+                        </a>
+                      )}
                     </div>
 
                     {/* Centered Monogram Circle & Details */}
@@ -313,18 +312,20 @@ export default function AboutLeadershipTeam() {
                       </p>
                     </div>
 
-                    {/* Prominent LinkedIn CTA on Back */}
-                    <div className="pt-3 border-t border-[var(--border)] flex items-center justify-between gap-2">
-                      <a
-                        href={member.linkedin}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0A66C2] hover:bg-[#004182] text-white text-xs font-semibold shadow-sm transition-colors"
-                      >
-                        <Linkedin className="w-3.5 h-3.5" />
-                        <span>Connect on LinkedIn</span>
-                      </a>
+                    {/* Optional LinkedIn CTA & Flip Back Footer */}
+                    <div className={`pt-3 border-t border-[var(--border)] flex items-center ${member.linkedin ? 'justify-between' : 'justify-end'} gap-2`}>
+                      {member.linkedin && (
+                        <a
+                          href={member.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0A66C2] hover:bg-[#004182] text-white text-xs font-semibold shadow-sm transition-colors"
+                        >
+                          <Linkedin className="w-3.5 h-3.5" />
+                          <span>Connect on LinkedIn</span>
+                        </a>
+                      )}
 
                       <button
                         type="button"

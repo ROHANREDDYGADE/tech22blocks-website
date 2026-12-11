@@ -29,25 +29,25 @@ const PHILOSOPHY_PILLARS = [
     num: '01',
     category: 'Live Validation',
     icon: Cpu,
-    title: 'First-Party Dogfooding',
+    title: 'Built & Tested Daily In-House',
     description:
-      'We use VoiSage AI in our own executive daily routines, refining latency, voice fidelity, and intent accuracy against genuine caller scenarios.',
+      'We use VoiSage AI in our own daily work routines, refining call response speed, voice clarity, and caller intent accuracy against real calls.',
   },
   {
     num: '02',
-    category: 'Data Sovereignty',
+    category: 'Data Protection',
     icon: Shield,
     title: 'Privacy & Data Control',
     description:
-      'Our voice and data pipelines are engineered with encrypted streaming and strict transcript isolation so sensitive conversations stay confidential.',
+      'Our voice and data systems use encrypted streaming and strict transcript isolation so private conversations remain secure.',
   },
   {
     num: '03',
-    category: 'Shared Rigor',
+    category: 'Shared Quality',
     icon: Layers,
     title: 'Production-Ready Architecture',
     description:
-      'Every resilient component built inside our product labs — from real-time streaming to webhook orchestration — strengthens our client systems too.',
+      'Every reliable component built inside our product labs — from real-time streaming to automated notifications — strengthens our client systems too.',
   },
 ];
 
@@ -134,7 +134,7 @@ export default function ProductsPage() {
               <StaggeredText text="Tech22Blocks Labs" isShimmer />
             </h2>
             <p className="text-xs sm:text-sm lg:text-base text-[var(--text-muted)] font-normal leading-relaxed">
-              Click into VoiSage AI to explore its live call screening simulator, voice pipeline, and technical architecture — or visit{' '}
+              Click VoiSage AI below to open{' '}
               <a
                 href="https://voisage.in/"
                 target="_blank"
@@ -143,18 +143,19 @@ export default function ProductsPage() {
               >
                 voisage.in
               </a>{' '}
-              directly.
+              directly and explore its live call assistant, features, and early access.
             </p>
           </div>
 
           {/* 2-Column Big Product Cards Grid (Matching Techco Services Big Card Behavior) */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8 lg:gap-10">
-            {/* BIG PRODUCT CARD 01: VOISAGE AI */}
+            {/* BIG PRODUCT CARD 01: VOISAGE AI -> Direct external redirect to https://voisage.in/ */}
             <div className="service_block group relative rounded-[22px] sm:rounded-[28px] overflow-hidden bg-slate-950 border border-[var(--border)] shadow-xl hover:shadow-2xl hover:border-[var(--accent)]/60 transition-all duration-500">
-              {/* Full-Card Stretched Navigation Link to /products/voisage-ai/ */}
-              <Link
-                href="/products/voisage-ai/"
-                aria-label="Open VoiSage AI dedicated product page"
+              <a
+                href="https://voisage.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit official VoiSage AI website at voisage.in"
                 className="absolute inset-0 z-10"
               />
 
@@ -183,17 +184,12 @@ export default function ProductsPage() {
                   </span>
                 </div>
 
-                {/* Clickable Official Site Pill */}
-                <a
-                  href="https://voisage.in/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="pointer-events-auto inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[11px] sm:text-xs font-mono font-semibold backdrop-blur-md bg-sky-500/25 hover:bg-sky-500 text-sky-200 hover:text-slate-950 border border-sky-400/40 transition-colors"
-                >
+                {/* Official Site Visual Pill */}
+                <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[11px] sm:text-xs font-mono font-semibold backdrop-blur-md bg-sky-500/25 group-hover:bg-sky-500 text-sky-200 group-hover:text-slate-950 border border-sky-400/40 transition-colors">
                   <Globe className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                   <span>voisage.in</span>
                   <ExternalLink className="w-3 h-3" />
-                </a>
+                </span>
               </div>
 
               {/* Bottom Content Area */}

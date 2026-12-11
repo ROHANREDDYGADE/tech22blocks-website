@@ -118,8 +118,8 @@ export default function WhyTech22Blocks() {
           </p>
         </div>
 
-        {/* DESKTOP: 4 Uniform Clean Cards in 1 Row (lg+) */}
-        <div className="hidden lg:grid lg:grid-cols-4 gap-5 items-stretch">
+        {/* DESKTOP & MOBILE DESKTOP-MODE: 2x2 Cards on md, 4 Uniform Cards in 1 Row on lg+ */}
+        <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
           {WHY_POINTS.map((point) => {
             const Icon = point.icon;
             const ProofIcon = point.proofIcon;
@@ -181,8 +181,8 @@ export default function WhyTech22Blocks() {
           })}
         </div>
 
-        {/* MOBILE & TABLET: Clean Tap Accordion Aligned with Desktop Design (< lg) */}
-        <div className="lg:hidden space-y-3">
+        {/* MOBILE: Clean Tap Accordion (< md) */}
+        <div className="md:hidden space-y-3">
           {WHY_POINTS.map((point, idx) => {
             const Icon = point.icon;
             const ProofIcon = point.proofIcon;

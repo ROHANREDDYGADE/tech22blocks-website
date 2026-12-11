@@ -54,7 +54,7 @@ const SERVICES_DATA: ServiceItem[] = [
     features: [
       'Next.js web applications',
       'Enterprise client portals',
-      'Sub-second Core Web Vitals',
+      'Fast-loading Google speed standards',
     ],
   },
   {
@@ -62,7 +62,7 @@ const SERVICES_DATA: ServiceItem[] = [
     code: '02',
     category: 'Digital Experience',
     title: 'Mobile App Design & Development',
-    shortDesc: 'Native and cross-platform iOS & Android applications built for fluid 60 FPS UX, offline sync, and security.',
+    shortDesc: 'Native and cross-platform iOS & Android applications built for smooth UX, offline sync, and security.',
     href: '/services/mobile-applications/',
     accentGradient: 'from-teal-500 to-emerald-400',
     glowColor: 'rgba(20, 184, 166, 0.35)',
@@ -83,7 +83,7 @@ const SERVICES_DATA: ServiceItem[] = [
     ),
     features: [
       'iOS & Android mobile apps',
-      'Fluid 60 FPS native UI',
+      'Smooth, responsive native UI',
       'Offline sync & biometrics',
     ],
   },
@@ -215,7 +215,7 @@ const SERVICES_DATA: ServiceItem[] = [
     code: '07',
     category: 'Digital Experience',
     title: 'Digital Marketing & SEO / GEO',
-    shortDesc: 'Technical SEO, Google sitelink authority, TrustOps optimization, and Generative Engine Optimization (GEO).',
+    shortDesc: 'Technical SEO, Google sitelink authority, website trust signals, and AI search optimization.',
     href: '/services/digital-marketing/',
     accentGradient: 'from-rose-500 to-amber-500',
     glowColor: 'rgba(244, 63, 94, 0.35)',

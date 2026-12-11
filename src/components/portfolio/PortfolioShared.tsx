@@ -249,7 +249,7 @@ function GeoTrustProof({ study }: { study: PortfolioCaseStudy }) {
         <div className="flex items-center gap-1.5">
           <Sparkles className="w-3.5 h-3.5 text-[var(--accent)]" />
           <span className="text-[11px] font-mono font-bold text-[var(--text-primary)]">
-            TrustOps &amp; GEO Verification
+            Brand Trust &amp; AI Search Verification
           </span>
         </div>
         <div className="flex items-center gap-1 p-0.5 rounded-lg bg-[var(--surface)] border border-[var(--border)]">

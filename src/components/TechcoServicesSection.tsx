@@ -48,7 +48,7 @@ const TECHCO_SERVICES: TechcoServiceItem[] = [
     href: '/services/mobile-applications/',
     image: '/images/service_image_5.webp',
     categories: ['React Native', 'iOS & Android'],
-    description: 'Fluid 60 FPS native and cross-platform mobile apps with offline synchronization, encrypted storage, and seamless app store releases.',
+    description: 'Smooth, responsive native and cross-platform mobile apps with offline synchronization, encrypted storage, and seamless app store releases.',
     deliverablesSummary: 'Cross-platform mobile apps, biometric security, and app store deployment.'
   },
   {
@@ -98,7 +98,7 @@ const TECHCO_SERVICES: TechcoServiceItem[] = [
     href: '/services/digital-marketing/',
     image: '/images/services/photos/mkt-analytics-team.jpg',
     categories: ['Technical SEO', 'GEO & AI Search'],
-    description: 'Search engine architecture, branded SERP sitelink dominance, TrustOps verification, and Generative Engine Optimization (GEO) for modern AI discovery.',
+    description: 'Search engine architecture, branded Google sitelinks, website trust verification, and AI search optimization for modern discovery.',
     deliverablesSummary: 'Branded search control, domain trust score uplift, and AI engine visibility.'
   },
 ];
@@ -149,7 +149,7 @@ export default function TechcoServicesSection() {
       {/* ========================================================================= */}
       {/* 1. TECHCO-STYLE FULL-VIEWPORT HERO BANNER WITH 3D ANIMATED ILLUSTRATION   */}
       {/* ========================================================================= */}
-      <section className="relative lg:min-h-[100dvh] flex items-center pt-24 pb-8 sm:pt-32 sm:pb-16 lg:pt-28 bg-[var(--surface)] border-b border-[var(--border)] overflow-hidden transition-colors duration-200">
+      <section className="relative hero-viewport-fit flex items-center pt-24 pb-10 sm:pt-32 sm:pb-16 lg:pt-28 bg-[var(--surface)] border-b border-[var(--border)] overflow-hidden transition-colors duration-200">
         <StarWatermark size={650} position="top-right" variant="blue" opacity={0.03} rotate={15} />
         <div className="hidden sm:block absolute top-1/4 left-1/4 w-[500px] h-[400px] bg-[var(--accent)]/[0.06] rounded-full blur-[140px] pointer-events-none transform-gpu" />
 

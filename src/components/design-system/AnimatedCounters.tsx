@@ -126,7 +126,7 @@ export function SingleCounter({
 export default function AnimatedStatsStrip() {
   return (
     <div className="w-full mt-6 sm:mt-10 pt-5 sm:pt-8 border-t border-[var(--border)]">
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-8">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 lg:gap-8">
         {COMPANY_STATS.map((stat) => (
           <div 
             key={stat.id}

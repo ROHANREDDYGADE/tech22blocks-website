@@ -503,13 +503,11 @@ h1, h2, h3, h4, h5, h6, .font-display, .font-heading {
   }
 }
 
-.cs-stack-card {
-  top: calc(74px + var(--cs-idx, 0) * 10px);
-}
-
-@media (min-width: 768px) {
-  .cs-stack-card {
-    top: calc(86px + var(--cs-idx, 0) * 18px);
+/* Desktop-height hero framing ONLY on landscape screens >= 1024px wide.
+   Avoids empty top/bottom gaps on portrait phones in "Desktop site" mode (~980x2000) or portrait tablets. */
+@media (min-width: 1024px) and (orientation: landscape) and (min-height: 540px) {
+  .hero-viewport-fit {
+    min-height: min(100dvh, 880px);
   }
 }
 

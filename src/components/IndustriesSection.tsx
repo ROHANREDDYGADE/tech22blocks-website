@@ -153,9 +153,9 @@ export default function IndustriesSection() {
           </p>
         </div>
 
-        {/* 1. Desktop Accordion Expanding Deck (Exact SVSS hp-ind behavior) */}
+        {/* 1. Desktop Accordion Expanding Deck (Active at 940px+ including Mobile Desktop Mode) */}
         <div 
-          className="hidden lg:flex w-full h-[480px] gap-3.5 select-none"
+          className="hidden min-[940px]:flex w-full h-[430px] lg:h-[480px] gap-2.5 lg:gap-3.5 select-none"
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
         >
@@ -254,12 +254,12 @@ export default function IndustriesSection() {
           })}
         </div>
 
-        {/* 2. Mobile Responsive Swipeable Cards Carousel (< lg) */}
-        <div className="flex lg:hidden items-center justify-between text-[11px] font-mono text-[var(--text-muted)] mb-2.5 px-0.5">
+        {/* 2. Mobile Responsive Swipeable Cards Carousel (< 940px) */}
+        <div className="flex min-[940px]:hidden items-center justify-between text-[11px] font-mono text-[var(--text-muted)] mb-2.5 px-0.5">
           <span>Swipe to explore sectors</span>
           <span>08 Industries &rarr;</span>
         </div>
-        <div className="flex lg:hidden overflow-x-auto gap-3.5 sm:gap-4 pb-3 sm:pb-4 snap-x snap-mandatory scrollbar-none">
+        <div className="flex min-[940px]:hidden overflow-x-auto gap-3.5 sm:gap-4 pb-3 sm:pb-4 snap-x snap-mandatory scrollbar-none">
           {INDUSTRIES_DATA.map((ind) => (
             <div
               key={ind.id}

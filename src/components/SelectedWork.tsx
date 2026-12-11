@@ -14,14 +14,14 @@ const CAPABILITY_PROJECTS = [
   {
     title: "High-Performance Modern Web Platforms",
     domain: "Full-Stack Web Engineering",
-    description: "Component-driven architectures, sub-second LCP scores, and enterprise structured metadata designed for high discoverability.",
+    description: "Component-driven websites with under-1-second loads and clean Google metadata built for high visibility.",
     icon: <Globe className="w-5 h-5 text-[#0a85b1]" />,
     link: COMPANY.portfolioUrl
   },
   {
     title: "Cross-Platform Mobile Ecosystems (iOS & Android)",
     domain: "Mobile Application Engineering",
-    description: "Responsive 60 FPS mobile client applications with offline synchronization, encrypted device storage, and real-time event sockets.",
+    description: "Smooth, responsive mobile apps for iOS & Android with offline syncing, encrypted storage, and real-time updates.",
     icon: <Smartphone className="w-5 h-5 text-[#0a85b1]" />,
     link: COMPANY.portfolioUrl
   },

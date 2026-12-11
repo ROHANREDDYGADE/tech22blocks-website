@@ -185,7 +185,7 @@ export default function HeroConcept3() {
                       <span>01. Client Experience Layer</span>
                     </div>
                     <span className="text-[10px] px-2 py-0.5 rounded bg-sky-950 text-sky-400 border border-sky-800">
-                      Edge SSR &bull; Native 60 FPS
+                      Fast Cloud Delivery &bull; Smooth UI
                     </span>
                   </div>
                   <p className="text-[11px] text-slate-300 leading-relaxed font-sans mb-2">

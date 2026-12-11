@@ -18,10 +18,10 @@ export default function CompanyIntro() {
     >
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-7 sm:gap-10 lg:gap-16 items-center">
           
           {/* Left Column: Heading, Focus Underline, and Mission Statement */}
-          <div className="lg:col-span-6 space-y-4 sm:space-y-6">
+          <div className="md:col-span-6 space-y-4 sm:space-y-6">
             <div>
               <span className="heading-focus-underline text-xs sm:text-base font-bold uppercase tracking-wider font-mono text-[var(--accent)]">
                 About Us
@@ -65,7 +65,7 @@ export default function CompanyIntro() {
           </div>
 
           {/* Right Column: Bespoke Architectural Diorama Staging + Clean Company Fact Card */}
-          <div className="lg:col-span-6 relative flex flex-col items-center lg:items-end">
+          <div className="md:col-span-6 relative flex flex-col items-center md:items-end">
             
             {/* Bespoke 4:3 Tech22Blocks Architectural Hardware/Software Visual */}
             <div className="relative w-full max-w-[520px] aspect-[4/3] rounded-2xl sm:rounded-[var(--radius-shell)] overflow-hidden shadow-2xl border border-[var(--border)] bg-slate-900">

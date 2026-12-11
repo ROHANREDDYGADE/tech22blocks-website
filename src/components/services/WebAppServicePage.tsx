@@ -1513,7 +1513,7 @@ export default function WebAppServicePage() {
                   02
                 </span>
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--accent)] block">
-                  D2C E-Commerce Storefront · SEO &amp; TrustOps
+                  D2C E-Commerce Storefront · SEO &amp; Brand Trust
                 </span>
                 <h3 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] font-display tracking-tight">
                   Bare Boho Living
@@ -1528,7 +1528,7 @@ export default function WebAppServicePage() {
                   </div>
                   <dl className="space-y-1 border-t border-[var(--border)] pt-2 text-xs sm:text-sm">
                     <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 py-1.5 border-b border-[var(--border)]/60">
-                      <dt className="font-bold text-[var(--text-primary)] col-span-1">TrustOps</dt>
+                      <dt className="font-bold text-[var(--text-primary)] col-span-1">Brand Trust</dt>
                       <dd className="text-[var(--text-muted)] col-span-2 sm:col-span-3">
                         Business verification, security signals &amp; ScamAdviser trust recovery
                       </dd>

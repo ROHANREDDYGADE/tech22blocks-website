@@ -11,7 +11,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/services',
     ...COMPANY.services.map((s) => `/services/${s.id}`),
     '/products',
-    '/products/voisage-ai',
     '/portfolio',
     ...PORTFOLIO_CASE_STUDIES.map((c) => `/portfolio/${c.slug}`),
     '/blogs',

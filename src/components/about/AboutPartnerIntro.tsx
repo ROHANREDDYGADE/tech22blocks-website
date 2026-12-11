@@ -10,7 +10,7 @@ export default function AboutPartnerIntro() {
   const metrics = [
     { label: 'Official Services', value: '07', desc: 'Specialized software, AI & digital growth practices', icon: Code },
     { label: 'Code Ownership', value: '100%', desc: 'Transparent git repos & complete IP ownership', icon: ShieldCheck },
-    { label: 'Target Latency', value: '< 100ms', desc: 'Sub-second LCP and edge-optimized architecture', icon: Zap },
+    { label: 'Target Speed', value: '< 100ms', desc: 'Fast under-1-second page loads and edge-optimized architecture', icon: Zap },
     { label: 'Production Uptime', value: '24/7', desc: 'Active telemetry, monitoring and post-launch SLAs', icon: Clock },
   ];
 

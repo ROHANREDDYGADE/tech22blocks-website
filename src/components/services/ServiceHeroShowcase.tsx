@@ -487,7 +487,7 @@ export default function ServiceHeroShowcase({ slug, spotlightImage }: ServiceHer
         note: 'Structured brand ethics, materials, and product authority so conversational AI recommends your brand.',
       },
       {
-        label: 'Trust ScoreOps',
+        label: 'Brand Trust Score',
         badge: 'Verified Safe',
         metrics: [
           { k: 'ScamAdviser Lift', v: '66% → 70%+' },
@@ -557,7 +557,7 @@ export default function ServiceHeroShowcase({ slug, spotlightImage }: ServiceHer
           <span className="text-[var(--text-muted)]">Data Ownership:</span>
           <span className="text-emerald-500 font-bold flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
-            <span>100% First-Party GSC + GA4</span>
+            <span>100% Client-Owned GSC + GA4</span>
           </span>
         </div>
       </div>
@@ -572,9 +572,9 @@ export default function ServiceHeroShowcase({ slug, spotlightImage }: ServiceHer
       label: 'Foundry Audit',
       badge: 'Formally Tested',
       metrics: [
-        { k: 'Invariant Fuzz Runs', v: '100,000' },
-        { k: 'Reentrancy Vectors', v: '0 Found' },
-        { k: 'Storage Gas Saved', v: '-34.2%' },
+        { k: 'Safety Stress Tests', v: '100,000' },
+        { k: 'Reentrancy Flaws', v: '0 Found' },
+        { k: 'Transaction Gas Saved', v: '-34.2%' },
       ],
       note: 'Checks-Effects-Interactions, UUPS proxy safety, and automated Slither static CI gates verified.',
     },
@@ -586,7 +586,7 @@ export default function ServiceHeroShowcase({ slug, spotlightImage }: ServiceHer
         { k: 'Paymaster Sponsor', v: 'Enabled' },
         { k: 'Signer Custody', v: 'Safe Multi-Sig' },
       ],
-      note: 'Web2-grade social login & sponsored UserOps without forcing end users to manage seed phrases.',
+      note: 'One-tap social login & sponsored gas fees so users never need complex seed phrases.',
     },
     {
       label: 'RPC Node Mesh',

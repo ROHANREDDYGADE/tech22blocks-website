@@ -23,6 +23,7 @@ export interface PortfolioCaseStudy {
   slug: string;
   client: string;
   headline: string;
+  homeSummary: string;
   shortDesc: string;
   category: string;
   serviceType: string;
@@ -59,6 +60,7 @@ export const PORTFOLIO_CASE_STUDIES: PortfolioCaseStudy[] = [
     slug: 'aparna-nursing-home',
     client: 'Aparna Nursing Home',
     headline: "Full-Stack Women's & Fertility Specialty Hospital Platform",
+    homeSummary: "Built a fast, patient-friendly women’s hospital & fertility platform with specialist profiles, OP schedules, and appointment routing.",
     shortDesc:
       "Designed and engineered a fast, patient-friendly healthcare web platform for Hanamkonda's trusted women's hospital and fertility center (Est. 2014), organizing IVF/IUI treatments, doctor schedules, and appointment bookings.",
     category: 'Website Development',
@@ -118,6 +120,7 @@ export const PORTFOLIO_CASE_STUDIES: PortfolioCaseStudy[] = [
     slug: 'saveiy-app',
     client: 'Saveiy App',
     headline: 'India-First Subscription & UPI AutoPay Intelligence App',
+    homeSummary: 'Shipped an Android FinTech app on Google Play for tracking UPI AutoPay mandates, renewal alerts, and hidden subscription charges.',
     shortDesc:
       "Built the mobile product experience and landing showcase for Saveiy—helping users across India track recurring payments, detect UPI AutoPay mandates, flag hidden price hikes, and cancel forgotten trials before renewal charges hit.",
     category: 'Mobile App Development',
@@ -165,6 +168,7 @@ export const PORTFOLIO_CASE_STUDIES: PortfolioCaseStudy[] = [
     slug: 'dogindeed',
     client: 'DogIndeed',
     headline: 'Solving Brand Confusion & Dominating Google Search in 3 Months',
+    homeSummary: 'Cleared brand search confusion within 2 months and captured top Page-1 Google rankings with official site links by Month 3.',
     shortDesc:
       'Executed a 3-phase Technical SEO and Brand Entity strategy for DogIndeed—eliminating unrelated "Indian pariah dog" search confusion within 2 months and capturing full Google Page-1 branded sitelinks by Month 3.',
     category: 'Digital Marketing & SEO',
@@ -244,10 +248,11 @@ export const PORTFOLIO_CASE_STUDIES: PortfolioCaseStudy[] = [
     slug: 'bare-boho-living',
     client: 'Bare Boho Living',
     headline: 'Elevating ScamAdviser Trust Score & Winning #1 AI GEO Recommendations',
+    homeSummary: 'Raised ScamAdviser domain trust from 66% to 70%+ in Month 1 and earned #1 ChatGPT store recommendations.',
     shortDesc:
       'Strengthened domain trust signals on ScamAdviser from 66% to 70% inside Month 1 while pioneering Generative Engine Optimization (GEO) so Bare Boho Living ranks #1 in ChatGPT sustainable boho décor recommendations.',
     category: 'Digital Marketing · SEO & GEO',
-    serviceType: 'TrustOps, Organic SEO & AI GEO',
+    serviceType: 'Brand Trust, Organic SEO & AI Search',
     serviceHref: '/services/digital-marketing/',
     industry: 'Home Décor & Boho Furniture D2C',
     location: 'India · Shopify E-Commerce',
@@ -310,6 +315,6 @@ export const PORTFOLIO_CASE_STUDIES: PortfolioCaseStudy[] = [
       ],
     },
     interactiveProofType: 'geo-trust',
-    technologies: ['TrustOps Hardening', 'Shopify SEO', 'Generative Engine Optimization (GEO)', 'AI Citation Strategy'],
+    technologies: ['Brand Trust Signals', 'Shopify SEO', 'AI Search Optimization', 'ChatGPT Visibility'],
   },
 ];

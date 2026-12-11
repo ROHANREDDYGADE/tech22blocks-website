@@ -57,6 +57,31 @@ function AudiencePillList({
   );
 }
 
+function ReleaseActionLink({
+  href,
+  label,
+  className,
+  children,
+}: {
+  href: string;
+  label: string;
+  className: string;
+  children: React.ReactNode;
+}) {
+  if (href.startsWith('http')) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={className} aria-label={label}>
+        {children}
+      </a>
+    );
+  }
+  return (
+    <Link href={href} className={className} aria-label={label}>
+      {children}
+    </Link>
+  );
+}
+
 /**
  * Interactive News & Corporate Letters Showcase featuring Audience Classification,
  * Executive Annual Letter Spotlight, Milestone Releases Grid, Entity Credentials, and Full Reader Modal.
@@ -500,13 +525,14 @@ export default function NewsLettersShowcase() {
                         </a>
                       )}
                       {item.actionLink && (
-                        <Link
+                        <ReleaseActionLink
                           href={item.actionLink.href}
+                          label={item.actionLink.label}
                           className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors"
                         >
                           <span>{item.actionLink.label}</span>
                           <ArrowUpRight className="w-3 h-3" />
-                        </Link>
+                        </ReleaseActionLink>
                       )}
                     </div>
                   </div>
@@ -712,13 +738,14 @@ export default function NewsLettersShowcase() {
                   )}
 
                   {activeRelease.actionLink && (
-                    <Link
+                    <ReleaseActionLink
                       href={activeRelease.actionLink.href}
+                      label={activeRelease.actionLink.label}
                       className="btn-offset inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-[#007FA2] hover:bg-[#0A6E8F] dark:bg-[#0A85B1] dark:hover:bg-[#0EA5E9] text-white"
                     >
                       <span>{activeRelease.actionLink.label}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
+                    </ReleaseActionLink>
                   )}
                 </div>
               </div>

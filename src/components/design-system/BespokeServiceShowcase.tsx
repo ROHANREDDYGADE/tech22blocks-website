@@ -140,9 +140,9 @@ function WebsiteDevVisual() {
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
             <span>Lighthouse: 100/100</span>
           </div>
-          <div className="text-slate-400">FCP: <strong className="text-white">0.4s</strong></div>
-          <div className="text-slate-400">CLS: <strong className="text-white">0.00</strong></div>
-          <div className="text-sky-400">Zero Cumulative Shift</div>
+          <div className="text-slate-400">Load: <strong className="text-white">0.4s</strong></div>
+          <div className="text-slate-400">Layout: <strong className="text-white">Stable</strong></div>
+          <div className="text-sky-400">Zero Screen Jumping</div>
         </div>
 
       </div>
@@ -164,7 +164,7 @@ function MobileAppVisual() {
           </span>
         </div>
         <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-950 border border-sky-800 text-sky-300">
-          60 FPS Fluid
+          Smooth Native UX
         </span>
       </div>
 

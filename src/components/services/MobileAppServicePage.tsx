@@ -54,7 +54,7 @@ export default function MobileAppServicePage() {
     {
       name: 'iOS Development',
       logo: 'images/svss/ios-icon.png',
-      desc: 'High-performance native iOS applications engineered with Swift and SwiftUI, delivering fluid 60/120 FPS animations, Apple Silicon hardware acceleration, and full ecosystem integration with Apple Watch and iPad.',
+      desc: 'High-performance native iOS applications engineered with Swift and SwiftUI, delivering smooth, lag-free animations, Apple Silicon hardware acceleration, and full ecosystem integration with Apple Watch and iPad.',
       chips: ['SwiftUI', 'UIKit', 'Combine', 'CoreData', 'Metal', 'ARKit'],
       code: `// Swift Native Performance Engine
 struct TelemetryCard: View {
@@ -143,10 +143,10 @@ self.addEventListener('fetch', (event) => {
       ac: '#1268a8',
       kicker: 'Native Mobile Engineering',
       title: 'iOS & Android Native Applications',
-      desc: 'We architect native Swift/SwiftUI for iOS and Kotlin/Jetpack Compose for Android that leverage full hardware acceleration, low-level sensors, and fluid 60/120 FPS render pipelines.',
+      desc: 'We build native Swift/SwiftUI for iOS and Kotlin/Jetpack Compose for Android with full hardware acceleration, device sensors, and smooth responsive interfaces.',
       points: [
-        'Direct metal & hardware API integration without runtime wrappers',
-        'Strict 60/120 FPS frame rate guarantees on all flagship devices',
+        'Direct hardware & sensor integration without extra overhead',
+        'Smooth, lag-free performance tested across flagship devices',
         'Bespoke gesture navigation, dynamic island & haptic feedback'
       ],
       btnText: 'Explore Native Apps',
@@ -510,7 +510,7 @@ self.addEventListener('fetch', (event) => {
 
               {/* Subtitle */}
               <p className="text-sm sm:text-base lg:text-lg text-[var(--text-muted)] max-w-2xl leading-relaxed">
-                We engineer scalable, high-speed mobile applications with fluid 60 FPS interfaces. From native Swift &amp; Kotlin to cross-platform Flutter and enterprise architectures, we bring your product from discovery to the app stores.
+                We engineer scalable, high-speed mobile applications with smooth, responsive interfaces. From native Swift &amp; Kotlin to cross-platform Flutter and enterprise systems, we bring your product from discovery to the app stores.
               </p>
 
               {/* Action Buttons */}
@@ -535,10 +535,10 @@ self.addEventListener('fetch', (event) => {
               <div className="pt-4 sm:pt-6 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 items-stretch border-t border-[var(--border)]">
                 <div className="flex flex-col justify-between p-3 sm:p-3.5 rounded-xl bg-[var(--surface-elevated)]/70 border border-[var(--border)]">
                   <div className="text-sm sm:text-base xl:text-lg font-extrabold font-mono text-[var(--text-primary)] leading-snug">
-                    60 FPS
+                    iOS &amp; Android
                   </div>
                   <div className="text-[11px] sm:text-xs text-[var(--text-muted)] font-medium leading-snug mt-1.5">
-                    Fluid UI Frame Rate
+                    Native &amp; Cross-Platform
                   </div>
                 </div>
                 <div className="flex flex-col justify-between p-3 sm:p-3.5 rounded-xl bg-[var(--surface-elevated)]/70 border border-[var(--border)]">
@@ -620,7 +620,7 @@ self.addEventListener('fetch', (event) => {
                         <div className="p-2 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1">
                           <div className="text-[9px] text-slate-400 font-mono flex items-center justify-between">
                             <span>Audio Stream</span>
-                            <span className="text-sky-400">60 FPS</span>
+                            <span className="text-sky-400">Live UI</span>
                           </div>
                           <div className="flex items-end justify-between h-6 gap-0.5 pt-0.5">
                             {[40, 65, 30, 85, 95, 55, 75, 45, 90, 60].map((h, i) => (
@@ -955,13 +955,15 @@ self.addEventListener('fetch', (event) => {
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--border)]">
-                <Link
-                  href="/products/voisage-ai/"
+                <a
+                  href="https://voisage.in/"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="group/link inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] hover:underline"
                 >
                   <span>Explore VoiSage AI Product</span>
                   <ChevronRight className="w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
-                </Link>
+                </a>
                 <a
                   href="https://voisage.in/"
                   target="_blank"

@@ -464,7 +464,7 @@ function ThemeDeepTechMatrix() {
               <div className="relative p-8 rounded-2xl bg-slate-950/90 border border-cyan-500/30 shadow-[0_0_40px_rgba(6,182,212,0.15)]">
                 <div className="flex items-center justify-between pb-4 mb-4 border-b border-white/10 font-mono text-[11px] text-slate-400">
                   <span>VOISAGE AI CORE</span>
-                  <span className="text-cyan-400">ACTIVE &bull; 60 FPS</span>
+                  <span className="text-cyan-400">ACTIVE &bull; REAL-TIME</span>
                 </div>
                 <Star3DEngine size={320} autoRotateSpeed={18} />
               </div>

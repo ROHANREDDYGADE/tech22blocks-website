@@ -108,9 +108,9 @@ export const DETAILED_SERVICES: Record<string, ServiceDetailData> = {
       categoryBadge: 'Mobile Engineering & Cross-Platform',
       title: 'Mobile App Development Company',
       subtitle: 'Native iOS & Android, Flutter, and React Native Engineering',
-      description: 'We design, architect, and ship high-performance mobile applications engineered for fluid 60 FPS responsiveness, offline-first synchronization, secure biometric authentication, and smooth App Store / Google Play publication.',
+      description: 'We design, architect, and ship high-performance mobile applications engineered for smooth responsiveness, offline synchronization, secure biometric sign-in, and seamless App Store / Google Play publication.',
       stats: [
-        { label: 'UI Frame Rate', value: '60 FPS' },
+        { label: 'Mobile Platforms', value: 'iOS & Android' },
         { label: 'Code & IP Ownership', value: '100%' },
         { label: 'Store Approval Rate', value: '100%' },
         { label: 'Architecture SLA', value: '99.98%' },
@@ -138,7 +138,7 @@ export const DETAILED_SERVICES: Record<string, ServiceDetailData> = {
         subtitle: 'Single Codebase Dart Engine',
         description: 'Multi-platform development delivering near-native graphics performance on iOS and Android from one unified codebase, accelerating speed to market.',
         badge: 'Cross-Platform',
-        features: ['60 FPS Skia Rendering', 'Unified Business Logic', 'Custom Native Channels', 'Rapid Staging Deployments'],
+        features: ['Smooth Native-Feel Rendering', 'Unified Business Logic', 'Custom Native Channels', 'Rapid Staging Deployments'],
       },
       {
         title: 'React Native Development',
@@ -430,7 +430,7 @@ export const DETAILED_SERVICES: Record<string, ServiceDetailData> = {
       },
       {
         question: 'Should I choose Native (Swift/Kotlin) or Cross-Platform (Flutter/React Native)?',
-        answer: 'For 90% of business applications, cross-platform frameworks like Flutter or React Native provide the best ROI: a single codebase, 60 FPS near-native graphics, identical business logic across iOS and Android, and 40% faster time to market. We recommend pure native Swift and Kotlin primarily for apps requiring low-level hardware drivers, complex AR/VR processing, or OS-specific background threads.',
+        answer: 'For 90% of business applications, cross-platform frameworks like Flutter or React Native provide the best ROI: a single codebase, smooth near-native graphics, identical business logic across iOS and Android, and 40% faster time to market. We recommend pure native Swift and Kotlin primarily for apps requiring low-level hardware drivers, complex AR/VR processing, or OS-specific background threads.',
       },
       {
         question: 'Who owns the source code and intellectual property?',
@@ -458,8 +458,8 @@ export const DETAILED_SERVICES: Record<string, ServiceDetailData> = {
       subtitle: 'Modern Next.js, Full-Stack TypeScript, and Enterprise Portals',
       description: 'We engineer ultra-fast, search-optimized web platforms, headless CMS ecosystems, and complex customer portals built with modern component architectures for sub-second page loads, ironclad security, and high conversion rates.',
       stats: [
-        { label: 'Core Web Vitals', value: '95+' },
-        { label: 'LCP Page Load', value: '< 0.8s' },
+        { label: 'Google Speed Score', value: '95+' },
+        { label: 'Page Load Speed', value: '< 0.8s' },
         { label: 'SEO Schema Score', value: '100%' },
         { label: 'Uptime SLA', value: '99.99%' },
       ],
@@ -472,7 +472,7 @@ export const DETAILED_SERVICES: Record<string, ServiceDetailData> = {
         subtitle: 'App Router & Edge Rendering',
         description: 'Server-side rendered (SSR) and statically generated (SSG) web applications that deliver instant First Contentful Paint and maximize Google search indexing.',
         badge: 'High Performance',
-        features: ['Next.js 14 App Router', 'React Server Components', 'Edge Middleware Routing', 'Sub-second LCP Speeds'],
+        features: ['Next.js 14 App Router', 'React Server Components', 'Edge Caching & Routing', 'Under-1-Second Loads'],
       },
       {
         title: 'Enterprise Customer Portals',
@@ -567,10 +567,10 @@ export const DETAILED_SERVICES: Record<string, ServiceDetailData> = {
       },
       {
         title: 'Bare Boho Living',
-        category: 'D2C E-Commerce & TrustOps',
-        description: 'D2C home décor & furniture storefront optimized for ScamAdviser trust verification, category search, and #1 ChatGPT GEO recommendations.',
-        metrics: ['66% → 70%+ Trust', '#1 ChatGPT GEO Pick', '80% APIVoid Clean'],
-        techStack: ['Shopify D2C', 'TrustOps', 'Organic SEO', 'GEO'],
+        category: 'D2C E-Commerce & Website Trust',
+        description: 'D2C home décor & furniture storefront optimized for ScamAdviser trust verification, category search, and #1 ChatGPT AI recommendations.',
+        metrics: ['66% → 70%+ Trust', '#1 ChatGPT Top Pick', '80% APIVoid Clean'],
+        techStack: ['Shopify D2C', 'Brand Trust', 'Organic SEO', 'AI Search (GEO)'],
         mockupBadge: 'bareboholiving.com',
       },
     ],
@@ -618,7 +618,7 @@ export const DETAILED_SERVICES: Record<string, ServiceDetailData> = {
     featuresSubtitle: 'High-performance fundamentals included as non-negotiable defaults in our web engineering standard.',
     features: [
       {
-        title: 'Sub-Second LCP & Speed',
+        title: 'Under-1-Second Page Speed',
         category: 'Performance',
         description: 'Aggressive edge caching, modern WebP/AVIF asset compression, and minimal JavaScript bundles ensure lightning-quick loads.',
       },
@@ -742,7 +742,7 @@ export const DETAILED_SERVICES: Record<string, ServiceDetailData> = {
         subtitle: 'Ongoing Growth & Feature Sprints',
         description: 'Dedicated senior full-stack web engineers collaborating with your product team to ship new features, conduct A/B tests, and maintain 99.99% uptime.',
         timeline: 'Monthly Flexible Retainer',
-        deliverables: ['Dedicated Full-Stack Engineers', 'Bi-Weekly Feature Sprints', 'Core Web Vitals Guardrails', 'Zero Technical Debt Retainers'],
+        deliverables: ['Dedicated Full-Stack Engineers', 'Bi-Weekly Feature Sprints', 'Ongoing Speed Monitoring', 'Clean Code Without Shortcuts'],
       },
     ],
     whyChooseUs: [
@@ -2104,7 +2104,7 @@ export const DETAILED_SERVICES: Record<string, ServiceDetailData> = {
         { label: 'Branded Search Control', value: '2 – 3 Months' },
         { label: 'Domain Trust Lift', value: 'ScamAdviser+' },
         { label: 'AI Discovery Channel', value: 'Top GEO Pick' },
-        { label: 'Analytics Ownership', value: '100% First-Party' },
+        { label: 'Analytics Ownership', value: '100% Client-Owned' },
       ],
     },
     platformsHeading: 'Full-Funnel Search & Growth Disciplines',
@@ -2207,7 +2207,7 @@ export const DETAILED_SERVICES: Record<string, ServiceDetailData> = {
         deliverables: ['Play Store & Maps Listing Tuning', 'Regional Intent Landing Flows'],
       },
       {
-        title: 'First-Party Reporting & Attribution',
+        title: 'Direct Analytics & Conversion Tracking',
         description:
           'Transparent monthly visibility covering branded vs non-branded clicks, keyword movements, GEO appearances, and real conversion ROI.',
         deliverables: ['GA4 & Search Console Live Boards', 'Actionable Sprint Review Deck'],
@@ -2277,7 +2277,7 @@ export const DETAILED_SERVICES: Record<string, ServiceDetailData> = {
       {
         title: 'Trust & ScamAdviser Verification',
         description: 'We strengthen measurable external credibility signals so shoppers convert without second-guessing authenticity.',
-        category: 'TrustOps',
+        category: 'Brand Trust',
       },
       {
         title: 'Zero Black-Hat Link Schemes',
@@ -2296,7 +2296,7 @@ export const DETAILED_SERVICES: Record<string, ServiceDetailData> = {
       },
       {
         title: 'Core Web Vitals Integration',
-        description: 'Sub-second LCP and zero layout shift directly reinforce Google ranking signals and paid ad Quality Scores.',
+        description: 'Under-1-second page loads and stable layouts directly improve Google ranking signals and ad conversion quality.',
         category: 'Speed Factor',
       },
       {
@@ -2409,7 +2409,7 @@ export const DETAILED_SERVICES: Record<string, ServiceDetailData> = {
         bullet: 'Documented Client Proof',
       },
       {
-        title: 'Pioneers in AI GEO & TrustOps',
+        title: 'Pioneers in AI Search (GEO) & Brand Trust',
         description:
           'We optimize beyond legacy SEO into ScamAdviser trust scores and ChatGPT/AI search recommendations that drive real modern buyer confidence.',
         bullet: 'GEO Ready Strategy',

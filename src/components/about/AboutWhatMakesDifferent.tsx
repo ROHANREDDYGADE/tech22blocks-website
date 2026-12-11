@@ -38,7 +38,7 @@ export default function AboutWhatMakesDifferent() {
       idx: '04',
       title: 'Sub-100ms Performance Focus',
       icon: Zap,
-      desc: 'Architected with modern Next.js server components, edge caching, and fluid 60 FPS mobile layouts for sub-second LCP.',
+      desc: 'Architected with modern Next.js pages, edge caching, and smooth mobile layouts built to load under one second.',
       tint: 'from-amber-500/10 to-transparent',
     },
     {
