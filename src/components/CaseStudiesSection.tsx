@@ -21,14 +21,14 @@ export default function CaseStudiesSection() {
   return (
     <section
       id="case-studies"
-      className="relative py-10 sm:py-14 lg:py-16 bg-[var(--surface-elevated)] text-[var(--text-primary)] border-t border-[var(--border)] overflow-x-clip transition-colors duration-200"
+      className="relative py-7 sm:py-14 lg:py-16 bg-[var(--surface-elevated)] text-[var(--text-primary)] border-t border-[var(--border)] overflow-x-clip transition-colors duration-200"
       aria-labelledby="case-studies-heading"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-9">
-          <div className="mb-2 sm:mb-3">
-            <span className="heading-focus-underline text-xs sm:text-base font-bold uppercase tracking-wider font-mono text-[var(--accent)]">
+        <div className="text-center max-w-3xl mx-auto mb-3.5 sm:mb-9">
+          <div className="mb-1 sm:mb-3">
+            <span className="heading-focus-underline text-[11px] sm:text-base font-bold uppercase tracking-wider font-mono text-[var(--accent)]">
               Case Studies
             </span>
           </div>
@@ -42,14 +42,14 @@ export default function CaseStudiesSection() {
               <StaggeredText text="Case Studies" isShimmer />
             </h2>
           </div>
-          <p className="mt-2.5 sm:mt-4 text-sm sm:text-base lg:text-lg text-[var(--text-muted)] leading-relaxed font-normal">
+          <p className="hidden sm:block mt-2.5 sm:mt-4 text-sm sm:text-base lg:text-lg text-[var(--text-muted)] leading-relaxed font-normal">
             Select any client project below to inspect shipped product results, measurable outcomes, and architecture highlights.
           </p>
         </div>
 
-        {/* 4-Client Clean Selector Strip */}
+        {/* 4-Client Selector Strip */}
         <div
-          className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3 mb-4 sm:mb-6"
+          className="grid grid-cols-2 md:grid-cols-4 gap-1.5 sm:gap-3 mb-3 sm:mb-6"
           role="tablist"
           aria-label="Select a client case study"
         >
@@ -62,13 +62,13 @@ export default function CaseStudiesSection() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveIndex(idx)}
-                className={`text-left px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl sm:rounded-2xl border transition-all duration-200 cursor-pointer flex flex-col justify-between gap-1 ${
+                className={`text-left px-2.5 py-2 sm:px-4 sm:py-3 rounded-xl sm:rounded-2xl border transition-all duration-200 cursor-pointer flex flex-col justify-between gap-1 ${
                   isActive
                     ? 'bg-[var(--surface)] border-[var(--accent)] shadow-md ring-1 ring-[var(--accent)]/25'
                     : 'bg-[var(--canvas)]/70 border-[var(--border)] hover:border-[var(--accent)]/50 hover:bg-[var(--surface)]'
                 }`}
               >
-                <div className="flex items-center justify-between gap-2 w-full">
+                <div className="hidden sm:flex items-center justify-between gap-2 w-full">
                   <span
                     className={`text-[10px] font-mono font-bold uppercase tracking-wider ${
                       isActive ? 'text-[var(--accent)]' : 'text-[var(--text-muted)]'
@@ -82,8 +82,15 @@ export default function CaseStudiesSection() {
                     }`}
                   />
                 </div>
-                <div className="text-xs sm:text-sm font-extrabold font-display text-[var(--text-primary)] leading-snug">
-                  {study.client}
+                <div className="flex items-center gap-1.5">
+                  <span
+                    className={`sm:hidden w-1.5 h-1.5 rounded-full flex-shrink-0 ${
+                      isActive ? 'bg-[var(--accent)]' : 'bg-[var(--text-muted)]/40'
+                    }`}
+                  />
+                  <span className="text-[11px] sm:text-sm font-extrabold font-display text-[var(--text-primary)] leading-tight sm:leading-snug">
+                    {study.client}
+                  </span>
                 </div>
               </button>
             );
@@ -101,7 +108,7 @@ export default function CaseStudiesSection() {
             {/* Right Visual Panel on Tablet/Desktop (Top on Mobile, Exact Live Left-Side Slate Fade) */}
             <Link
               href={`/portfolio/${activeStudy.slug}/`}
-              className="group/img md:col-span-5 md:order-2 relative h-40 sm:h-56 md:h-auto md:min-h-[360px] lg:min-h-[390px] bg-slate-950 overflow-hidden block"
+              className="group/img md:col-span-5 md:order-2 relative h-28 sm:h-52 md:h-auto md:min-h-[360px] lg:min-h-[390px] bg-slate-950 overflow-hidden block"
               aria-label={`Inspect ${activeStudy.client} case study`}
             >
               <Image
@@ -117,58 +124,64 @@ export default function CaseStudiesSection() {
                 className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent md:bg-gradient-to-r md:from-slate-950/85 md:via-slate-950/15 md:to-transparent pointer-events-none"
               />
 
-              <div className="absolute top-3.5 right-3.5 z-10">
-                <span className="px-2.5 py-1 rounded-full bg-slate-950/80 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold uppercase tracking-wider text-sky-300">
+              <div className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 z-10">
+                <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-slate-950/80 backdrop-blur-md border border-white/15 text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-wider text-sky-300">
                   Case {activeStudy.id} / 0{totalStudies}
                 </span>
               </div>
             </Link>
 
             {/* Left Editorial Content Column */}
-            <div className="md:col-span-7 md:order-1 p-5 sm:p-7 lg:p-10 flex flex-col justify-between gap-4 sm:gap-5">
-              <div className="space-y-3 sm:space-y-4">
+            <div className="md:col-span-7 md:order-1 p-3.5 sm:p-7 lg:p-10 flex flex-col justify-between gap-2.5 sm:gap-5">
+              <div className="space-y-2 sm:space-y-4">
                 {/* Logo Pill + Category */}
-                <div className="flex flex-wrap items-center justify-between gap-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <div
-                    className={`inline-flex items-center h-10 sm:h-12 px-3 sm:px-3.5 rounded-xl border ${
+                    className={`inline-flex items-center h-8 sm:h-12 px-2.5 sm:px-3.5 rounded-lg sm:rounded-xl border ${
                       activeStudy.logoNeedsLightPill
                         ? 'bg-white/95 border-slate-200 shadow-2xs'
                         : 'bg-[var(--surface-elevated)] border-[var(--border)]'
                     }`}
                   >
-                    <div className="relative h-6 sm:h-8 w-28 sm:w-40">
+                    <div className="relative h-5 sm:h-8 w-24 sm:w-40">
                       <ClientLogoImage study={activeStudy} sizes="180px" />
                     </div>
                   </div>
 
-                  <span className="px-2.5 py-1 rounded-md bg-[var(--accent)]/10 border border-[var(--accent)]/20 text-[10px] sm:text-xs font-mono font-semibold uppercase tracking-wider text-[var(--accent)]">
+                  <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md bg-[var(--accent)]/10 border border-[var(--accent)]/20 text-[9px] sm:text-xs font-mono font-semibold uppercase tracking-wider text-[var(--accent)]">
                     {activeStudy.category}
                   </span>
                 </div>
 
                 {/* Headline */}
-                <h3 className="text-lg sm:text-2xl lg:text-[1.6rem] font-extrabold text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors leading-snug font-display">
+                <h3 className="text-[15px] sm:text-2xl lg:text-[1.6rem] font-extrabold text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors leading-snug font-display">
                   <Link href={`/portfolio/${activeStudy.slug}/`}>
-                    {activeStudy.client}: {activeStudy.headline}
+                    <span className="sm:hidden">{activeStudy.headline}</span>
+                    <span className="hidden sm:inline">
+                      {activeStudy.client}: {activeStudy.headline}
+                    </span>
                   </Link>
                 </h3>
 
-                {/* Readable Project Summary */}
-                <p className="text-xs sm:text-sm lg:text-[15px] text-[var(--text-muted)] leading-relaxed font-normal">
+                {/* Readable Project Summary (Concise 2-line homeSummary on Mobile, Full shortDesc on Desktop) */}
+                <p className="sm:hidden text-xs text-[var(--text-muted)] leading-relaxed font-normal">
+                  {activeStudy.homeSummary}
+                </p>
+                <p className="hidden sm:block text-sm lg:text-[15px] text-[var(--text-muted)] leading-relaxed font-normal">
                   {activeStudy.shortDesc}
                 </p>
 
                 {/* 3 Clear Measured Metrics */}
-                <div className="grid grid-cols-3 gap-2 sm:gap-3 pt-1">
+                <div className="grid grid-cols-3 gap-1.5 sm:gap-3 pt-0.5 sm:pt-1">
                   {activeStudy.metrics.map((metric) => (
                     <div
                       key={metric.label}
-                      className="p-2.5 sm:p-3 rounded-xl bg-[var(--canvas)] border border-[var(--border)]"
+                      className="p-2 sm:p-3 rounded-lg sm:rounded-xl bg-[var(--canvas)] border border-[var(--border)]"
                     >
-                      <div className="text-[11px] sm:text-sm font-extrabold font-mono text-[var(--accent)] leading-tight break-words">
+                      <div className="text-[10.5px] sm:text-sm font-extrabold font-mono text-[var(--accent)] leading-tight break-words">
                         {metric.value}
                       </div>
-                      <div className="text-[10px] sm:text-[11px] text-[var(--text-muted)] leading-snug break-words mt-0.5">
+                      <div className="text-[9.5px] sm:text-[11px] text-[var(--text-muted)] leading-snug break-words mt-0.5">
                         {metric.label}
                       </div>
                     </div>
@@ -177,10 +190,10 @@ export default function CaseStudiesSection() {
               </div>
 
               {/* Card Bottom Controls + Location + Direct Case Study CTA */}
-              <div className="pt-4 border-t border-[var(--border)] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-                <div className="flex items-center justify-between sm:justify-start gap-3">
+              <div className="pt-2.5 sm:pt-4 border-t border-[var(--border)] flex flex-row items-center justify-between gap-2 sm:gap-3">
+                <div className="flex items-center gap-1.5 sm:gap-3">
                   {/* Prev / Next Stepper */}
-                  <div className="inline-flex items-center gap-1.5">
+                  <div className="inline-flex items-center gap-1 sm:gap-1.5">
                     <button
                       type="button"
                       onClick={() => handleStep(-1)}
@@ -189,6 +202,9 @@ export default function CaseStudiesSection() {
                     >
                       <ArrowLeft className="w-3.5 h-3.5" />
                     </button>
+                    <span className="sm:hidden text-[10px] font-mono font-bold text-[var(--text-muted)] px-1 tabular-nums">
+                      {activeStudy.id}/0{totalStudies}
+                    </span>
                     <button
                       type="button"
                       onClick={() => handleStep(1)}
@@ -199,7 +215,7 @@ export default function CaseStudiesSection() {
                     </button>
                   </div>
 
-                  <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-mono text-[var(--text-muted)]">
+                  <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono text-[var(--text-muted)]">
                     <MapPin className="w-3.5 h-3.5 text-[var(--accent)] flex-shrink-0" />
                     <span>{activeStudy.location}</span>
                   </span>
@@ -207,9 +223,10 @@ export default function CaseStudiesSection() {
 
                 <Link
                   href={`/portfolio/${activeStudy.slug}/`}
-                  className="group/btn inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider font-mono text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] shadow-sm btn-offset flex-shrink-0"
+                  className="group/btn inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-semibold uppercase tracking-wider font-mono text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] shadow-sm btn-offset flex-shrink-0"
                 >
-                  <span>View Full Case Study</span>
+                  <span className="sm:hidden">View Case Study</span>
+                  <span className="hidden sm:inline">View Full Case Study</span>
                   <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
                 </Link>
               </div>
@@ -218,7 +235,7 @@ export default function CaseStudiesSection() {
         </article>
 
         {/* Explore Full Portfolio CTA */}
-        <div className="mt-6 sm:mt-8 flex justify-center">
+        <div className="mt-4 sm:mt-8 flex justify-center">
           <Link
             href="/portfolio/"
             className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[var(--accent)] hover:underline"
