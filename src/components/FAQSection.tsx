@@ -52,7 +52,7 @@ export default function FAQSection() {
                 <button
                   type="button"
                   onClick={() => toggle(index)}
-                  className="w-full text-left px-4 sm:px-7 py-3.5 sm:py-5 flex items-center justify-between gap-3 sm:gap-4 focus:outline-none cursor-pointer"
+                  className="w-full text-left px-4 sm:px-7 py-3.5 sm:py-5 flex items-center justify-between gap-3 sm:gap-4 cursor-pointer"
                   aria-expanded={isOpen}
                 >
                   <span className={`text-[13.5px] sm:text-base font-bold tracking-tight transition-colors font-display ${

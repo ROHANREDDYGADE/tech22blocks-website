@@ -99,11 +99,23 @@ export default function Navbar() {
     };
   }, [mobileMenuOpen]);
 
-  // Ensure mobile menu closes automatically on route navigation
+  // Ensure mobile menu closes automatically on route navigation or desktop breakpoint transition
   useEffect(() => {
     setMobileMenuOpen(false);
     setMobileServicesExpanded(false);
   }, [pathname]);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 940px)');
+    const handleViewportChange = (e: MediaQueryListEvent) => {
+      if (e.matches) {
+        setMobileMenuOpen(false);
+        setMobileServicesExpanded(false);
+      }
+    };
+    mq.addEventListener('change', handleViewportChange);
+    return () => mq.removeEventListener('change', handleViewportChange);
+  }, []);
 
   const isActive = (path: string) => {
     if (path === '/') return pathname === '/' || pathname === '';
@@ -164,7 +176,9 @@ export default function Navbar() {
                   key={link.href} 
                   ref={dropdownRef}
                   className="relative group"
-                  onMouseEnter={() => setServicesDropdownOpen(true)}
+                  onPointerEnter={(e) => {
+                    if (e.pointerType === 'mouse') setServicesDropdownOpen(true);
+                  }}
                   onMouseLeave={() => setServicesDropdownOpen(false)}
                 >
                   <div className="flex items-center gap-1 cursor-pointer py-2 whitespace-nowrap">
@@ -188,8 +202,11 @@ export default function Navbar() {
                     <button
                       type="button"
                       aria-label="Toggle Services Dropdown"
-                      onClick={() => setServicesDropdownOpen(!servicesDropdownOpen)}
-                      className="text-slate-900 dark:text-slate-100 hover:text-[var(--accent)] dark:hover:text-[var(--accent-light)] transition-transform duration-200 group-hover:rotate-180"
+                      aria-expanded={servicesDropdownOpen}
+                      onClick={() => setServicesDropdownOpen((prev) => !prev)}
+                      className={`p-1 rounded-md text-slate-900 dark:text-slate-100 hover:text-[var(--accent)] dark:hover:text-[var(--accent-light)] transition-transform duration-200 ${
+                        servicesDropdownOpen ? 'rotate-180' : ''
+                      }`}
                     >
                       <ChevronDown className="w-3.5 h-3.5" />
                     </button>
@@ -271,7 +288,7 @@ export default function Navbar() {
           {/* Primary CTA with Hard Offset Hover Effect */}
           <Link
             href="/contact/"
-            className="inline-flex items-center gap-1.5 lg:gap-2 px-3 lg:px-4 xl:px-5 py-2 lg:py-2.5 rounded-xl text-[11.5px] lg:text-[12.5px] xl:text-[13px] font-semibold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] shadow-[0_4px_14px_rgba(10,133,177,0.35)] btn-offset transition-all whitespace-nowrap"
+            className="group inline-flex items-center gap-1.5 lg:gap-2 px-3 lg:px-4 xl:px-5 py-2 lg:py-2.5 rounded-xl text-[11.5px] lg:text-[12.5px] xl:text-[13px] font-semibold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] shadow-[0_4px_14px_rgba(10,133,177,0.35)] btn-offset transition-all whitespace-nowrap"
           >
             <span>Contact Us</span>
             <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

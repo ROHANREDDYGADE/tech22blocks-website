@@ -139,7 +139,7 @@ export default function CaseStudiesSection() {
                   <div
                     className={`inline-flex items-center h-8 sm:h-12 px-2.5 sm:px-3.5 rounded-lg sm:rounded-xl border ${
                       activeStudy.logoNeedsLightPill
-                        ? 'bg-white/95 border-slate-200 shadow-2xs'
+                        ? 'bg-white/95 border-slate-200 shadow-sm'
                         : 'bg-[var(--surface-elevated)] border-[var(--border)]'
                     }`}
                   >

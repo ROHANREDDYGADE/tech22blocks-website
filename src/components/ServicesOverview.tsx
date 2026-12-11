@@ -157,17 +157,17 @@ const SERVICES_DATA: ServiceItem[] = [
     iconSvg: (
       <svg className="w-10 h-10" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
         {/* Connecting Lines */}
-        <path d="M32 22V42M16 48V38H48V48" stroke="#0F172A" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M32 22V42M16 48V38H48V48" className="stroke-slate-900 dark:stroke-sky-300" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
         {/* Top Strategy Bar */}
         <rect x="8" y="8" width="48" height="14" rx="5" fill="#FEF3C7" stroke="#0F172A" strokeWidth="2.5" />
         <circle cx="16" cy="15" r="2.2" fill="#F59E0B" />
         <path d="M24 15H46" stroke="#0F172A" strokeWidth="2.4" strokeLinecap="round" />
         {/* Center Audit Node */}
-        <circle cx="32" cy="36" r="7" fill="#38BDF8" stroke="#0F172A" strokeWidth="2.5" />
+        <circle cx="32" cy="36" r="7" fill="#38BDF8" className="stroke-slate-900 dark:stroke-slate-950" strokeWidth="2.5" />
         {/* Bottom Endpoint Nodes */}
-        <rect x="10" y="46" width="12" height="10" rx="3" fill="#818CF8" stroke="#0F172A" strokeWidth="2.4" />
-        <rect x="26" y="46" width="12" height="10" rx="3" fill="#34D399" stroke="#0F172A" strokeWidth="2.4" />
-        <rect x="42" y="46" width="12" height="10" rx="3" fill="#38BDF8" stroke="#0F172A" strokeWidth="2.4" />
+        <rect x="10" y="46" width="12" height="10" rx="3" fill="#818CF8" className="stroke-slate-900 dark:stroke-sky-200" strokeWidth="2.4" />
+        <rect x="26" y="46" width="12" height="10" rx="3" fill="#34D399" className="stroke-slate-900 dark:stroke-sky-200" strokeWidth="2.4" />
+        <rect x="42" y="46" width="12" height="10" rx="3" fill="#38BDF8" className="stroke-slate-900 dark:stroke-sky-200" strokeWidth="2.4" />
       </svg>
     ),
     features: [
@@ -191,17 +191,17 @@ const SERVICES_DATA: ServiceItem[] = [
     iconSvg: (
       <svg className="w-10 h-10" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
         {/* Decentralized Connections */}
-        <path d="M32 20V11M32 44V53M21 26L13 20M43 26L51 20M21 38L13 44M43 38L51 44" stroke="#0F172A" strokeWidth="2.5" strokeLinecap="round" />
+        <path d="M32 20V11M32 44V53M21 26L13 20M43 26L51 20M21 38L13 44M43 38L51 44" className="stroke-slate-900 dark:stroke-sky-300" strokeWidth="2.5" strokeLinecap="round" />
         {/* Center Hexagon Shield */}
         <path d="M32 18L44 25V39L32 46L20 39V25L32 18Z" fill="#FDE68A" stroke="#0F172A" strokeWidth="2.5" strokeLinejoin="round" />
         <circle cx="32" cy="32" r="5" fill="#F59E0B" stroke="#0F172A" strokeWidth="2" />
         {/* Perimeter Nodes */}
-        <circle cx="32" cy="9" r="4" fill="#38BDF8" stroke="#0F172A" strokeWidth="2.2" />
-        <circle cx="32" cy="55" r="4" fill="#38BDF8" stroke="#0F172A" strokeWidth="2.2" />
-        <circle cx="11" cy="19" r="4" fill="#34D399" stroke="#0F172A" strokeWidth="2.2" />
-        <circle cx="53" cy="19" r="4" fill="#34D399" stroke="#0F172A" strokeWidth="2.2" />
-        <circle cx="11" cy="45" r="4" fill="#A78BFA" stroke="#0F172A" strokeWidth="2.2" />
-        <circle cx="53" cy="45" r="4" fill="#A78BFA" stroke="#0F172A" strokeWidth="2.2" />
+        <circle cx="32" cy="9" r="4" fill="#38BDF8" className="stroke-slate-900 dark:stroke-sky-200" strokeWidth="2.2" />
+        <circle cx="32" cy="55" r="4" fill="#38BDF8" className="stroke-slate-900 dark:stroke-sky-200" strokeWidth="2.2" />
+        <circle cx="11" cy="19" r="4" fill="#34D399" className="stroke-slate-900 dark:stroke-sky-200" strokeWidth="2.2" />
+        <circle cx="53" cy="19" r="4" fill="#34D399" className="stroke-slate-900 dark:stroke-sky-200" strokeWidth="2.2" />
+        <circle cx="11" cy="45" r="4" fill="#A78BFA" className="stroke-slate-900 dark:stroke-sky-200" strokeWidth="2.2" />
+        <circle cx="53" cy="45" r="4" fill="#A78BFA" className="stroke-slate-900 dark:stroke-sky-200" strokeWidth="2.2" />
       </svg>
     ),
     features: [
@@ -311,8 +311,8 @@ export default function ServicesOverview() {
                   
                   <div className="flex items-center gap-2">
                     {service.isComingSoon ? (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-400/10 border border-amber-400/25 text-[10px] font-mono tracking-wider text-amber-500 uppercase font-semibold">
-                        <Sparkles className="w-3 h-3 text-amber-500" />
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-[10px] font-mono tracking-wider text-amber-800 dark:text-amber-300 uppercase font-semibold">
+                        <Sparkles className="w-3 h-3 text-amber-700 dark:text-amber-400" />
                         <span>Coming Soon</span>
                       </span>
                     ) : null}
@@ -348,7 +348,7 @@ export default function ServicesOverview() {
               <div className="pt-3 sm:pt-4 border-t border-[var(--border)] mt-auto">
                 <Link 
                   href={service.href}
-                  className="w-full min-h-[46px] sm:min-h-[50px] inline-flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-[#0A85B1] via-[#0284C7] to-[#0EA5E9] shadow-[0_6px_18px_-4px_rgba(14,165,233,0.48)] hover:shadow-[0_10px_24px_-4px_rgba(14,165,233,0.7)] hover:-translate-y-0.5 text-left leading-snug transition-all duration-200 group/btn"
+                  className="w-full min-h-[46px] sm:min-h-[50px] inline-flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-[#096E94] via-[#0A85B1] to-[#0284C7] shadow-[0_6px_18px_-4px_rgba(14,165,233,0.48)] hover:shadow-[0_10px_24px_-4px_rgba(14,165,233,0.7)] hover:-translate-y-0.5 text-left leading-snug transition-all duration-200 group/btn"
                 >
                   <span className="font-display">
                     {service.ctaLabel || `Explore ${service.title}`}

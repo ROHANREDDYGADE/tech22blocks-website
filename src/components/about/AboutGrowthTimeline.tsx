@@ -24,7 +24,7 @@ const MILESTONES: Milestone[] = [
     quarter: 'Q2',
     title: 'Architecture & Prototyping of VoiSage AI',
     badge: 'Proprietary R&D',
-    description: 'Began research & engineering on our flagship proprietary AI platform, VoiSage AI &mdash; an autonomous voice agent designed to screen unknown calls, filter spam, and protect executive focus.',
+    description: 'Began research & engineering on our flagship proprietary AI platform, VoiSage AI — an autonomous voice agent designed to screen unknown calls, filter spam, and protect executive focus.',
   },
   {
     year: '2025',

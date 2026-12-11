@@ -204,9 +204,9 @@ function SerpDominanceProof() {
           </div>
         ) : (
           <div className="space-y-3 animate-fadeIn">
-            <div className="flex items-center justify-between text-[11px] font-mono text-emerald-500 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1.5 rounded-lg">
+            <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1.5 rounded-lg">
               <span>Pos #1 Brand Entity &middot; Official Sitelinks Live</span>
-              <span className="font-bold">100% Organic</span>
+              <span className="font-bold flex-shrink-0 whitespace-nowrap">100% Organic</span>
             </div>
 
             <div className="p-3.5 rounded-xl bg-[var(--surface)] border border-[var(--accent)]/40 space-y-2">
@@ -290,7 +290,7 @@ function GeoTrustProof({ study }: { study: PortfolioCaseStudy }) {
                 <span className="text-xs font-extrabold text-[var(--text-primary)]">
                   1. Bare Boho Living (Highly Recommended)
                 </span>
-                <span className="px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-mono font-bold">
+                <span className="px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-mono font-bold flex-shrink-0 whitespace-nowrap">
                   #1 AI Pick
                 </span>
               </div>
@@ -422,16 +422,16 @@ function FintechAppProof({ study }: { study: PortfolioCaseStudy }) {
           </div>
         ) : (
           <div className="p-4 sm:p-5 space-y-2.5">
-            <div className="flex items-center justify-between p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+            <div className="flex items-center justify-between gap-2 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
               <div>
-                <div className="text-[10px] font-mono text-emerald-500 font-bold uppercase">
+                <div className="text-[10px] font-mono text-emerald-700 dark:text-emerald-400 font-bold uppercase">
                   Monthly Leak Prevented
                 </div>
                 <div className="text-lg font-extrabold font-mono text-[var(--text-primary)]">
                   ₹4,820 / mo &middot; 14 Leaks Killed
                 </div>
               </div>
-              <span className="px-2.5 py-1 rounded-full bg-emerald-500 text-white text-[10px] font-mono font-bold">
+              <span className="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[10px] font-mono font-bold flex-shrink-0 whitespace-nowrap">
                 DPDP 2023
               </span>
             </div>
@@ -515,7 +515,7 @@ function HospitalPortalProof({ study }: { study: PortfolioCaseStudy }) {
             />
             <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-slate-950/90 via-slate-950/50 to-transparent text-white flex items-center justify-between text-[11px] font-mono">
               <span>Hanamkonda &bull; Est. 2014</span>
-              <span className="px-2 py-0.5 rounded-full bg-rose-500 font-bold">24/7 Emergency</span>
+              <span className="px-2 py-0.5 rounded-full bg-rose-500 font-bold flex-shrink-0 whitespace-nowrap">24/7 Emergency</span>
             </div>
           </div>
         ) : (

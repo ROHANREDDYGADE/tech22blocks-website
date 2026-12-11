@@ -141,16 +141,18 @@ export default function ServiceHeroShowcase({ slug, spotlightImage }: ServiceHer
         </div>
 
         {/* Interactive Wireframe <-> UI Artboard */}
-        <div className="p-4 bg-[var(--canvas)] flex justify-center">
+        <div className="p-3 sm:p-4 bg-[var(--canvas)] flex justify-center">
           <div
             ref={frameRef}
             className={`wd-frame transition-all duration-500 ${
-              uiView === 'mobile' ? '!w-[230px] !aspect-[9/14] !rounded-2xl' : '!w-full !aspect-[16/10]'
+              uiView === 'mobile'
+                ? '!w-[268px] sm:!w-[280px] !aspect-[9/14] !rounded-2xl'
+                : '!w-full !aspect-[16/10]'
             }`}
             style={{ '--cut': `${wipeCut}%` } as React.CSSProperties}
           >
             {/* Finished UI Layer */}
-            <div className="absolute inset-0 p-4 flex flex-col justify-between bg-slate-950 text-white">
+            <div className="absolute inset-0 p-3.5 pt-10 sm:p-4 sm:pt-11 flex flex-col justify-between bg-slate-950 text-white">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <span
@@ -253,9 +255,9 @@ export default function ServiceHeroShowcase({ slug, spotlightImage }: ServiceHer
         </div>
 
         {/* Footer Strip */}
-        <div className="px-4 py-3 bg-[var(--surface)] border-t border-[var(--border)] flex items-center justify-between text-[11px] font-mono text-[var(--text-muted)]">
+        <div className="px-4 py-3 bg-[var(--surface)] border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[var(--text-muted)]">
           <span>Active Token: {uiAccent}</span>
-          <span className="text-emerald-500 font-bold">Auto-Layout 5 · Synced</span>
+          <span className="text-emerald-700 dark:text-emerald-400 font-bold">Auto-Layout 5 · Synced</span>
         </div>
       </div>
     );
@@ -336,7 +338,7 @@ export default function ServiceHeroShowcase({ slug, spotlightImage }: ServiceHer
                 <div className="text-sm font-bold text-[var(--text-primary)] font-display">
                   {active.name}
                 </div>
-                <div className="text-[11px] font-mono text-emerald-500 font-semibold">
+                <div className="text-[11px] font-mono text-emerald-700 dark:text-emerald-400 font-semibold">
                   ● Healthy · Multi-AZ Active
                 </div>
               </div>
@@ -357,7 +359,7 @@ export default function ServiceHeroShowcase({ slug, spotlightImage }: ServiceHer
             </div>
             <div className="p-2.5 rounded-xl bg-[var(--canvas)] border border-[var(--border)]">
               <div className="text-[10px] font-mono text-[var(--text-muted)]">Response Time</div>
-              <div className="text-sm font-extrabold font-mono text-emerald-500">
+              <div className="text-sm font-extrabold font-mono text-emerald-700 dark:text-emerald-400">
                 {active.latency}
               </div>
             </div>
@@ -365,7 +367,7 @@ export default function ServiceHeroShowcase({ slug, spotlightImage }: ServiceHer
         </div>
 
         {/* Bottom Spec Strip */}
-        <div className="flex items-center justify-between text-xs font-mono text-[var(--text-muted)] pt-2 border-t border-[var(--border)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[var(--text-muted)] pt-2 border-t border-[var(--border)]">
           <span>Strangler-Fig Ready</span>
           <span className="text-[var(--accent)] font-bold">Zero Downtime SLA</span>
         </div>
@@ -441,10 +443,10 @@ export default function ServiceHeroShowcase({ slug, spotlightImage }: ServiceHer
                 </div>
               </div>
               <span
-                className={`px-2.5 py-1 rounded-full text-[10px] font-mono font-bold ${
+                className={`px-2.5 py-1 rounded-full text-[10px] font-mono font-bold flex-shrink-0 whitespace-nowrap ${
                   r.ok
-                    ? 'bg-emerald-500/15 text-emerald-500 border border-emerald-500/25'
-                    : 'bg-amber-500/15 text-amber-500 border border-amber-500/25'
+                    ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25'
+                    : 'bg-amber-500/15 text-amber-800 dark:text-amber-400 border border-amber-500/25'
                 }`}
               >
                 {r.delta}
@@ -453,7 +455,7 @@ export default function ServiceHeroShowcase({ slug, spotlightImage }: ServiceHer
           ))}
         </div>
 
-        <div className="mt-4 pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs font-mono">
+        <div className="mt-4 pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
           <span className="text-[var(--text-muted)]">Delivery Turnaround:</span>
           <span className="text-[var(--accent)] font-bold">10–14 Business Days</span>
         </div>
@@ -508,7 +510,7 @@ export default function ServiceHeroShowcase({ slug, spotlightImage }: ServiceHer
               seo-geo-growth-telemetry
             </span>
           </div>
-          <span className="px-2 sm:px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-500 border border-emerald-500/25">
+          <span className="px-2 sm:px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25">
             {currentMkt.badge}
           </span>
         </div>
@@ -553,9 +555,9 @@ export default function ServiceHeroShowcase({ slug, spotlightImage }: ServiceHer
           <p className="text-xs text-[var(--text-muted)] leading-relaxed">{currentMkt.note}</p>
         </div>
 
-        <div className="mt-4 pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs font-mono">
+        <div className="mt-4 pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
           <span className="text-[var(--text-muted)]">Data Ownership:</span>
-          <span className="text-emerald-500 font-bold flex items-center gap-1">
+          <span className="text-emerald-700 dark:text-emerald-400 font-bold flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
             <span>100% Client-Owned GSC + GA4</span>
           </span>
@@ -610,7 +612,7 @@ export default function ServiceHeroShowcase({ slug, spotlightImage }: ServiceHer
             evm-security-telemetry
           </span>
         </div>
-        <span className="px-2 sm:px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-500 border border-emerald-500/25">
+        <span className="px-2 sm:px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25">
           {currentWeb3.badge}
         </span>
       </div>
@@ -652,9 +654,9 @@ export default function ServiceHeroShowcase({ slug, spotlightImage }: ServiceHer
         <p className="text-xs text-[var(--text-muted)] leading-relaxed">{currentWeb3.note}</p>
       </div>
 
-      <div className="mt-4 pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs font-mono">
+      <div className="mt-4 pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
         <span className="text-[var(--text-muted)]">Admin Ownership:</span>
-        <span className="text-emerald-500 font-bold flex items-center gap-1">
+        <span className="text-emerald-700 dark:text-emerald-400 font-bold flex items-center gap-1">
           <CheckCircle2 className="w-3.5 h-3.5" />
           <span>100% Client Safe Multi-Sig</span>
         </span>

@@ -30,7 +30,7 @@ export default function FinalCTA({
         className="hidden sm:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-[var(--accent)]/[0.04] rounded-full blur-[140px] pointer-events-none transform-gpu"
       />
 
-      <StarWatermark size={720} position="center" variant="white" opacity={0.02} rotate={-10} />
+      <StarWatermark size={720} position="center" variant="blue" opacity={0.03} rotate={-10} />
 
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">

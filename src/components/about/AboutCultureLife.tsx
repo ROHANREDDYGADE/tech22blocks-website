@@ -9,7 +9,7 @@ export default function AboutCultureLife() {
     {
       title: 'Builders’ Mindset',
       icon: Lightbulb,
-      desc: 'Everyone on our team is encouraged to propose architectures, challenge defaults, and build prototypes &mdash; not just check off Jira tickets.',
+      desc: 'Everyone on our team is encouraged to propose architectures, challenge defaults, and build prototypes — not just check off Jira tickets.',
       tint: 'from-amber-500/10 to-transparent',
     },
     {

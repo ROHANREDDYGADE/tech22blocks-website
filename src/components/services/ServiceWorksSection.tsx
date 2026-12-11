@@ -68,12 +68,12 @@ export default function ServiceWorksSection({
                       <span className="text-xs font-mono text-[var(--text-muted)]">
                         {work.domainLabel}
                       </span>
-                      <span className="text-[10px] font-mono text-emerald-500 font-bold">
+                      <span className="text-[10px] font-mono text-emerald-700 dark:text-emerald-400 font-bold">
                         {work.liveTag}
                       </span>
                     </div>
 
-                    <div className="bg-slate-950 p-4 sm:p-6 text-white space-y-3 sm:space-y-4 h-[265px] sm:h-[340px] overflow-y-auto scrollbar-thin">
+                    <div className="bg-slate-950 p-4 sm:p-6 text-white space-y-3 sm:space-y-4 min-h-[265px] sm:min-h-[340px]">
                       <div className="flex items-center justify-between pb-3 border-b border-slate-800 gap-3">
                         {work.logoNeedsLightPill ? (
                           <div className="inline-flex items-center bg-white/95 px-3 py-1.5 rounded-xl min-w-0">

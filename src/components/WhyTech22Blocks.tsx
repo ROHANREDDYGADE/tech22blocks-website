@@ -96,7 +96,7 @@ export default function WhyTech22Blocks() {
         className="hidden sm:block absolute top-1/2 -right-40 w-[600px] h-[600px] bg-[var(--accent)]/[0.04] rounded-full blur-[140px] pointer-events-none transform-gpu"
       />
 
-      <StarWatermark size={680} position="top-right" variant="white" opacity={0.02} rotate={25} />
+      <StarWatermark size={680} position="top-right" variant="blue" opacity={0.03} rotate={25} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}

@@ -17,6 +17,7 @@ import {
 import { DETAILED_SERVICES } from '@/data/serviceDetails';
 import { WEBSITE_SERVICE_WORKS } from '@/data/serviceWorks';
 import { getAssetUrl } from '@/utils/assets';
+import { scrollToStackCard } from '@/utils/scrollToStackCard';
 import { StarWatermark } from '@/components/StarEmblem';
 import { StaggeredText } from '@/components/design-system/KineticTypography';
 import ServiceWorksSection from '@/components/services/ServiceWorksSection';
@@ -259,6 +260,7 @@ export default function WebAppServicePage() {
   ];
 
   const handleHotspotMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse') return;
     if (!hotspotStageRef.current || !hotspotSvgRef.current) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const r = hotspotStageRef.current.getBoundingClientRect();
@@ -449,10 +451,7 @@ export default function WebAppServicePage() {
 
   const handleIndustryNavClick = (idx: number) => {
     setActiveIndustryCard(idx);
-    const target = industryCardRefs.current[idx];
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    scrollToStackCard(industryCardRefs.current, idx);
   };
 
   // ---------------------------------------------------------------------------
@@ -754,7 +753,7 @@ export default function WebAppServicePage() {
                 <i />
               </span>
 
-              <span className="wd-url font-mono">aparnanursinghome.in</span>
+              <span className="wd-url font-mono">tech22blocks.in/web-platform</span>
 
               <div aria-label="Preview size" className="wd-sizes" role="group">
                 <button
@@ -951,11 +950,11 @@ export default function WebAppServicePage() {
 
             {/* Synchronized Side-by-Side / Center Caption Controls matching Mobile App page */}
             <div className="max-w-2xl mx-auto mt-8 flex flex-col items-center">
-              <div className="flex items-center justify-between w-full gap-4">
+              <div className="flex items-center justify-between w-full gap-2.5 sm:gap-4">
                 <button
                   type="button"
                   onClick={() => goServiceFlow(activeServiceFlow - 1)}
-                  className="w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--text-primary)] transition-all shadow-sm flex-shrink-0 cursor-pointer"
+                  className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--text-primary)] transition-all shadow-sm flex-shrink-0 cursor-pointer"
                   aria-label="Previous web development service"
                 >
                   <ChevronLeft className="w-5 h-5" />
@@ -980,7 +979,7 @@ export default function WebAppServicePage() {
                 <button
                   type="button"
                   onClick={() => goServiceFlow(activeServiceFlow + 1)}
-                  className="w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--text-primary)] transition-all shadow-sm flex-shrink-0 cursor-pointer"
+                  className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--text-primary)] transition-all shadow-sm flex-shrink-0 cursor-pointer"
                   aria-label="Next web development service"
                 >
                   <ChevronRight className="w-5 h-5" />
@@ -1011,7 +1010,7 @@ export default function WebAppServicePage() {
       {/* ========================================================================= */}
       {/* 3. EXPLORE A WEBSITE WE DESIGN (INTERACTIVE SVG + 5 HOTSPOTS)             */}
       {/* ========================================================================= */}
-      <section className="py-8 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)]">
+      <section className="py-8 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--surface)] overflow-x-clip">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-14">
             <div className="mb-2">
@@ -1570,7 +1569,7 @@ export default function WebAppServicePage() {
                   <button
                     type="button"
                     onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                    className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none"
+                    className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer"
                     aria-expanded={isOpen}
                   >
                     <span className="text-sm sm:text-base font-bold text-[var(--text-primary)] font-display">

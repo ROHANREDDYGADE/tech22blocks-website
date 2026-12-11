@@ -57,7 +57,7 @@ export default function ImmersiveContact() {
 
               {/* Phone */}
               <a
-                href={`tel:${COMPANY.phone}`}
+                href={`tel:${COMPANY.phone.replace(/\s+/g, '')}`}
                 className="flex items-start p-4 rounded-2xl bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)]/50 shadow-sm transition-all group"
               >
                 <div className="w-10 h-10 rounded-xl bg-[var(--accent)]/10 border border-[var(--accent)]/30 flex items-center justify-center text-[var(--accent)] mr-4 flex-shrink-0 group-hover:bg-[var(--accent)] group-hover:text-white transition-colors">

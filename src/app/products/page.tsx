@@ -160,7 +160,7 @@ export default function ProductsPage() {
               />
 
               {/* Visual Image Container */}
-              <div className="service_image relative h-[320px] sm:h-[440px] lg:h-[480px] w-full overflow-hidden rounded-[20px] sm:rounded-[24px]">
+              <div className="service_image relative h-[360px] sm:h-[440px] lg:h-[480px] w-full overflow-hidden rounded-[20px] sm:rounded-[24px]">
                 <Image
                   src={getAssetUrl('/images/products/voisage-ai-card.jpg')}
                   alt="VoiSage AI — Autonomous Voice Intelligence for Unknown Incoming Calls"
@@ -230,7 +230,7 @@ export default function ProductsPage() {
             {/* BIG PRODUCT CARD 02: UPCOMING R&D INITIATIVE */}
             <div className="service_block relative rounded-[22px] sm:rounded-[28px] overflow-hidden bg-slate-950 border border-[var(--border)] shadow-xl">
               {/* Visual Image Container */}
-              <div className="service_image relative h-[320px] sm:h-[440px] lg:h-[480px] w-full overflow-hidden rounded-[20px] sm:rounded-[24px]">
+              <div className="service_image relative h-[360px] sm:h-[440px] lg:h-[480px] w-full overflow-hidden rounded-[20px] sm:rounded-[24px]">
                 <Image
                   src={getAssetUrl('/images/products/rd-incubation-card.jpg')}
                   alt="Upcoming Tech22Blocks Labs R&D Product Initiative"

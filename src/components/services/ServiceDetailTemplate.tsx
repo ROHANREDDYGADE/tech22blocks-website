@@ -20,6 +20,7 @@ import {
 } from '@/data/serviceInteractiveConfig';
 import { COMPANY } from '@/data/company';
 import { getAssetUrl } from '@/utils/assets';
+import { scrollToStackCard } from '@/utils/scrollToStackCard';
 import { StarWatermark } from '@/components/StarEmblem';
 import { StaggeredText } from '@/components/design-system/KineticTypography';
 import ServiceHeroShowcase from '@/components/services/ServiceHeroShowcase';
@@ -188,17 +189,20 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
 
   const handleNavClick = (idx: number) => {
     setActiveStackCard(idx);
-    const target = stackCardRefs.current[idx];
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    scrollToStackCard(stackCardRefs.current, idx);
   };
 
   const handleProcessStepClick = (idx: number) => {
     setActiveProcessStep(idx);
     const target = processStepRefs.current[idx];
     if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (window.innerWidth < 1024) {
+        const stickyOffset = Math.min(370, Math.round(window.innerHeight * 0.48));
+        const top = target.getBoundingClientRect().top + window.scrollY - stickyOffset;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      } else {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
     }
   };
 
@@ -342,7 +346,7 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
               </div>
 
               {/* 4-Metric Trust Strip */}
-              <div className="pt-4 sm:pt-6 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 items-stretch border-t border-[var(--border)]">
+              <div className="pt-4 sm:pt-6 grid grid-cols-2 xl:grid-cols-4 gap-2.5 sm:gap-3 items-stretch border-t border-[var(--border)]">
                 {data.hero.stats.map((stat, idx) => (
                   <div
                     key={idx}
@@ -427,7 +431,7 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
                 </div>
 
                 {/* Right Description, Chips & Code Terminal */}
-                <div className="md:col-span-8 space-y-4">
+                <div className="md:col-span-8 min-w-0 space-y-4">
                   <div>
                     <span className="text-xs font-mono text-[var(--accent)] font-semibold block mb-1">
                       {data.platforms[activePlatformTab].subtitle}
@@ -574,11 +578,11 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
 
             {/* Synchronized Prev/Next Footer & Deliverable Pills */}
             <div className="max-w-2xl mx-auto mt-8 flex flex-col items-center">
-              <div className="flex items-center justify-between w-full gap-4">
+              <div className="flex items-center justify-between w-full gap-2.5 sm:gap-4">
                 <button
                   type="button"
                   onClick={() => goFlow(activeFlowIndex - 1)}
-                  className="w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-[var(--border)] bg-[var(--canvas)] hover:bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--text-primary)] transition-all shadow-sm flex-shrink-0 cursor-pointer"
+                  className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-[var(--border)] bg-[var(--canvas)] hover:bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--text-primary)] transition-all shadow-sm flex-shrink-0 cursor-pointer"
                   aria-label="Previous capability"
                 >
                   <ChevronLeft className="w-5 h-5" />
@@ -608,7 +612,7 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
                 <button
                   type="button"
                   onClick={() => goFlow(activeFlowIndex + 1)}
-                  className="w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-[var(--border)] bg-[var(--canvas)] hover:bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--text-primary)] transition-all shadow-sm flex-shrink-0 cursor-pointer"
+                  className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-[var(--border)] bg-[var(--canvas)] hover:bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--text-primary)] transition-all shadow-sm flex-shrink-0 cursor-pointer"
                   aria-label="Next capability"
                 >
                   <ChevronRight className="w-5 h-5" />
@@ -639,7 +643,7 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
       {/* ========================================================================= */}
       {/* 4. INTERACTIVE ARCHITECTURAL BLUEPRINT (3D TILT + HOTSPOTS FROM WEB PAGE) */}
       {/* ========================================================================= */}
-      <section className="py-8 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)]">
+      <section className="py-8 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)] overflow-x-clip">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-14">
             <div className="mb-2.5">
@@ -818,7 +822,11 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
       {/* ========================================================================= */}
       {/* 6. INTERACTIVE TECHNOLOGIES & TOOLING TABS (WEB & HOME PATTERN)           */}
       {/* ========================================================================= */}
-      <section className="py-10 sm:py-12 border-b border-[var(--border)] bg-[var(--surface)]">
+      <section
+        className={`py-10 sm:py-12 border-b border-[var(--border)] ${
+          slug === 'digital-marketing' ? 'bg-[var(--surface)]' : 'bg-[var(--canvas)]'
+        }`}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
             <div className="mb-2.5">
@@ -1010,7 +1018,7 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
             {data.waysToWork.map((model, idx) => (
               <div
                 key={model.title}
@@ -1071,7 +1079,7 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-12 items-center">
             {/* Left Bespoke 3D Isometric Visual */}
             <div className="lg:col-span-5 flex flex-col items-center justify-center">
-              <div className="relative w-full max-w-[230px] sm:max-w-[390px] aspect-square rounded-2xl sm:rounded-3xl overflow-hidden border border-[var(--border)] shadow-xl bg-white">
+              <div className="relative w-full max-w-[230px] sm:max-w-[390px] aspect-square rounded-2xl sm:rounded-3xl overflow-hidden border border-[var(--border)] shadow-xl bg-[var(--surface-elevated)]">
                 <Image
                   src={getAssetUrl(meta.whyChooseImage)}
                   alt={`${data.hero.title} 3D Architecture Visual`}
@@ -1167,7 +1175,7 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
                   <button
                     type="button"
                     onClick={() => toggleFaq(idx)}
-                    className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none"
+                    className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 cursor-pointer"
                     aria-expanded={isOpen}
                   >
                     <span className="text-sm sm:text-base font-bold text-[var(--text-primary)] font-display">
@@ -1220,7 +1228,7 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {otherServices.slice(0, 3).map((item) => (
               <Link
                 key={item.id}

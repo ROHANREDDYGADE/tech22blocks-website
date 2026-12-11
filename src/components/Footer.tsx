@@ -29,7 +29,7 @@ export default function Footer() {
             </div>
             
             <p className="text-sm font-bold text-white">{COMPANY.legalName}</p>
-            <p className="text-sm text-sky-100/90 leading-snug max-w-sm font-normal">
+            <p className="text-sm text-white/95 leading-snug max-w-sm font-normal">
               An engineering-first technology company delivering proprietary software products and custom digital solutions for ambitious organizations.
             </p>
 
@@ -43,7 +43,7 @@ export default function Footer() {
               >
                 <Linkedin className="w-4 h-4" />
               </a>
-              <span className="text-xs font-mono text-sky-200/90">Operating as Tech22Blocks &bull; Est. 2025</span>
+              <span className="text-xs font-mono text-white/95">Operating as Tech22Blocks &bull; Est. 2025</span>
             </div>
           </div>
 
@@ -103,8 +103,8 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href={`tel:${COMPANY.phone}`}
-                  className="flex items-center gap-2.5 text-sky-100/90 hover:text-white transition-colors group"
+                  href={`tel:${COMPANY.phone.replace(/\s+/g, '')}`}
+                  className="flex items-center gap-2.5 text-white/95 hover:text-white transition-colors group"
                 >
                   <Phone className="w-4 h-4 text-white flex-shrink-0" />
                   {COMPANY.phoneDisplay}

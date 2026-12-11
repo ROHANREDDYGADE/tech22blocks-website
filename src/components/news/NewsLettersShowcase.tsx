@@ -110,14 +110,19 @@ export default function NewsLettersShowcase() {
     return () => window.removeEventListener('hashchange', syncHash);
   }, [newsAndEvents]);
 
-  // Escape key closes open release reader modal
+  // Escape key & background scroll lock for active release modal
   useEffect(() => {
     if (!activeRelease) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setActiveRelease(null);
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [activeRelease]);
 
   const filteredItems = newsAndEvents.filter((item) => {
@@ -544,7 +549,7 @@ export default function NewsLettersShowcase() {
           {/* 3. Official Credentials & Press / Stakeholder Contacts Band */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 pt-2">
             {/* Statutory Recognition Panel */}
-            <div className="lg:col-span-7 p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-[var(--surface)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-6">
+            <div className="lg:col-span-7 p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-[var(--surface)] border border-[var(--border)] flex flex-col xl:flex-row xl:items-center justify-between gap-4 sm:gap-6">
               <div className="space-y-2 max-w-md">
                 <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-[#007FA2] dark:text-[#38BDF8]">
                   <Building2 className="w-4 h-4" />
@@ -565,9 +570,9 @@ export default function NewsLettersShowcase() {
                 </Link>
               </div>
 
-              <div className="flex items-center gap-5 flex-shrink-0">
-                <div className="dark:bg-white/95 dark:px-3 dark:py-1.5 dark:rounded-xl">
-                  <div className="relative h-12 w-36 sm:h-14 sm:w-44">
+              <div className="flex flex-wrap items-center justify-start sm:justify-start xl:justify-end gap-3 sm:gap-5">
+                <div className="dark:bg-white/95 dark:px-2.5 sm:dark:px-3 dark:py-1.5 dark:rounded-xl">
+                  <div className="relative h-11 w-32 sm:h-14 sm:w-44">
                     <Image
                       src={getAssetUrl('/images/dpiit-official-transparent.png')}
                       alt="DPIIT #StartupIndia Recognized"
@@ -577,9 +582,9 @@ export default function NewsLettersShowcase() {
                     />
                   </div>
                 </div>
-                <div className="h-10 w-px bg-[var(--border)]" />
-                <div className="dark:bg-white/95 dark:px-3 dark:py-1.5 dark:rounded-xl">
-                  <div className="relative h-12 w-32 sm:h-14 sm:w-36">
+                <div className="h-9 sm:h-10 w-px bg-[var(--border)]" />
+                <div className="dark:bg-white/95 dark:px-2.5 sm:dark:px-3 dark:py-1.5 dark:rounded-xl">
+                  <div className="relative h-11 w-28 sm:h-14 sm:w-36">
                     <Image
                       src={getAssetUrl('/images/msme-black-transparent.png')}
                       alt="Ministry of MSME Registered"

@@ -119,20 +119,22 @@ export default function AboutCertifications() {
                 >
                   <div className="p-4 sm:p-8 flex flex-col justify-between h-full">
                     <div>
-                      {/* Pure Authentic Logo Directly on Light Card, High-Contrast Backing in Dark Mode */}
-                      <div className="h-12 sm:h-16 inline-flex items-center mb-3 sm:mb-5 dark:bg-white/95 dark:px-3 dark:py-1 dark:rounded-xl">
-                        <Image
-                          src={getAssetUrl(cert.lightLogoSrc)}
-                          alt={cert.logoAlt}
-                          width={cert.logoWidth}
-                          height={cert.logoHeight}
-                          className="object-contain object-left max-h-10 sm:max-h-14 w-auto"
-                        />
-                      </div>
+                      <div className="flex flex-col items-start gap-2.5 mb-3 sm:mb-4">
+                        {/* Pure Authentic Logo Directly on Light Card, High-Contrast Backing in Dark Mode */}
+                        <div className="h-12 sm:h-16 inline-flex items-center dark:bg-white/95 dark:px-3 dark:py-1 dark:rounded-xl">
+                          <Image
+                            src={getAssetUrl(cert.lightLogoSrc)}
+                            alt={cert.logoAlt}
+                            width={cert.logoWidth}
+                            height={cert.logoHeight}
+                            className="object-contain object-left max-h-10 sm:max-h-14 w-auto"
+                          />
+                        </div>
 
-                      <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--accent)]/10 text-[var(--accent)] text-[10px] sm:text-[11px] font-mono font-semibold mb-1.5 sm:mb-2 ml-2 sm:ml-0">
-                        <CheckCircle2 className="w-3 h-3" />
-                        <span>{cert.badge}</span>
+                        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--accent)]/10 text-[var(--accent)] text-[10px] sm:text-[11px] font-mono font-semibold">
+                          <CheckCircle2 className="w-3 h-3" />
+                          <span>{cert.badge}</span>
+                        </div>
                       </div>
 
                       <h3 className="text-base sm:text-xl font-bold text-[var(--text-primary)] font-display tracking-tight mb-1.5 sm:mb-2">

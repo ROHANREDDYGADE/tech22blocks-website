@@ -229,16 +229,6 @@ export default function AboutLeadershipTeam() {
                 <div 
                   className={`ab-team-flipper cursor-pointer ${isFlipped ? 'flipped' : ''}`}
                   onClick={() => toggleFlip(member.id)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      toggleFlip(member.id);
-                    }
-                  }}
-                  aria-expanded={isFlipped}
-                  aria-label={`${member.name}, ${member.role}. Click or tap to read more.`}
                 >
                   
                   {/* FRONT FACE (SVSS ab-person-front) */}
@@ -278,12 +268,20 @@ export default function AboutLeadershipTeam() {
                       </p>
                     </div>
 
-                    {/* Bottom Action Hint */}
-                    <div className="w-full pt-3 border-t border-[var(--border)]/70 flex items-center justify-center gap-1.5 text-xs text-[var(--text-muted)] font-mono font-medium">
+                    {/* Bottom Action Hint (keyboard focusable flip trigger) */}
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        toggleFlip(member.id);
+                      }}
+                      aria-expanded={isFlipped}
+                      className="w-full pt-3 border-t border-[var(--border)]/70 flex items-center justify-center gap-1.5 text-xs text-[var(--text-muted)] hover:text-[var(--accent)] font-mono font-medium transition-colors cursor-pointer"
+                    >
                       <RotateCw className="w-3.5 h-3.5 text-[var(--accent)]" />
                       <span className="sm:hidden">Tap card to read bio</span>
                       <span className="hidden sm:inline">Click card to read bio</span>
-                    </div>
+                    </button>
 
                   </div>
 
@@ -313,16 +311,16 @@ export default function AboutLeadershipTeam() {
                     </div>
 
                     {/* Optional LinkedIn CTA & Flip Back Footer */}
-                    <div className={`pt-3 border-t border-[var(--border)] flex items-center ${member.linkedin ? 'justify-between' : 'justify-end'} gap-2`}>
+                    <div className={`pt-3 border-t border-[var(--border)] flex flex-wrap items-center ${member.linkedin ? 'justify-between' : 'justify-end'} gap-2`}>
                       {member.linkedin && (
                         <a
                           href={member.linkedin}
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0A66C2] hover:bg-[#004182] text-white text-xs font-semibold shadow-sm transition-colors"
+                          className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#0A66C2] hover:bg-[#004182] text-white text-[11px] sm:text-xs font-semibold whitespace-nowrap shadow-sm transition-colors"
                         >
-                          <Linkedin className="w-3.5 h-3.5" />
+                          <Linkedin className="w-3.5 h-3.5 flex-shrink-0" />
                           <span>Connect on LinkedIn</span>
                         </a>
                       )}
@@ -333,7 +331,7 @@ export default function AboutLeadershipTeam() {
                           e.stopPropagation();
                           toggleFlip(member.id);
                         }}
-                        className="text-[11px] font-mono text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors p-1"
+                        className="text-[11px] font-mono text-[var(--text-muted)] hover:text-[var(--text-primary)] whitespace-nowrap transition-colors p-1"
                       >
                         Flip Back &times;
                       </button>

@@ -44,9 +44,9 @@ export default function HeroSection() {
             {/* Core Typography with Stagger and Clean Leading */}
             <div className="space-y-3 md:space-y-4 lg:space-y-5">
               <h1 
-                className="font-extrabold text-[var(--text-primary)] tracking-[-0.035em] leading-[1.1] sm:leading-[1.12] text-[2.15rem] sm:text-5xl md:text-[2.85rem] lg:text-[3.35rem] xl:text-[4.65rem]"
+                className="font-extrabold text-[var(--text-primary)] tracking-[-0.035em] leading-[1.1] sm:leading-[1.12] text-[2.15rem] sm:text-5xl md:text-[2.85rem] lg:text-[3.35rem] xl:text-[4.15rem] 2xl:text-[4.65rem]"
               >
-                <span className="block xl:whitespace-nowrap">
+                <span className="block 2xl:whitespace-nowrap">
                   <StaggeredText text="Engineering software" />
                 </span>
                 <span className="block">
@@ -68,7 +68,7 @@ export default function HeroSection() {
             <div className="pt-1 sm:pt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
               <Link
                 href="/contact/"
-                className="inline-flex items-center justify-center px-6 py-3.5 sm:px-9 sm:py-4.5 text-xs sm:text-sm font-bold uppercase tracking-wider font-mono text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] rounded-xl shadow-[0_4px_20px_rgba(10,133,177,0.45)] btn-offset group"
+                className="inline-flex items-center justify-center px-6 py-3.5 sm:px-9 sm:py-4 text-xs sm:text-sm font-bold uppercase tracking-wider font-mono text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] rounded-xl shadow-[0_4px_20px_rgba(10,133,177,0.45)] btn-offset group"
               >
                 <span>Discuss Your Project</span>
                 <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-200 group-hover:translate-x-1" />
@@ -76,7 +76,7 @@ export default function HeroSection() {
 
               <Link
                 href="/services/"
-                className="inline-flex items-center justify-center px-6 py-3.5 sm:px-9 sm:py-4.5 text-xs sm:text-sm font-bold uppercase tracking-wider font-mono text-[var(--text-primary)] bg-[var(--surface-elevated)] hover:bg-[var(--surface)] border border-[var(--border)] rounded-xl shadow-sm btn-offset"
+                className="inline-flex items-center justify-center px-6 py-3.5 sm:px-9 sm:py-4 text-xs sm:text-sm font-bold uppercase tracking-wider font-mono text-[var(--text-primary)] bg-[var(--surface-elevated)] hover:bg-[var(--surface)] border border-[var(--border)] rounded-xl shadow-sm btn-offset"
               >
                 <span>Explore Our Capabilities</span>
               </Link>
@@ -93,9 +93,9 @@ export default function HeroSection() {
             />
 
             {/* Interactive Rotating Star Engine */}
-            <div className="relative z-10 w-full max-w-[176px] h-[176px] md:max-w-[320px] md:h-[320px] lg:max-w-[480px] lg:h-[480px] flex items-center justify-center">
+            <div className="relative z-10 w-full max-w-[176px] aspect-square md:max-w-[280px] lg:max-w-[460px] flex items-center justify-center">
               <Star3DEngine size={168} interactive={true} autoRotateSpeed={36} showCoordinates={false} className="md:hidden" />
-              <Star3DEngine size={320} interactive={true} autoRotateSpeed={36} className="hidden md:flex lg:hidden" />
+              <Star3DEngine size={280} interactive={true} autoRotateSpeed={36} className="hidden md:flex lg:hidden" />
               <Star3DEngine size={460} interactive={true} autoRotateSpeed={36} className="hidden lg:flex" />
             </div>
           </div>

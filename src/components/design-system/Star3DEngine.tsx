@@ -71,8 +71,7 @@ export default function Star3DEngine({
       style={{
         width: `${size}px`,
         maxWidth: '100%',
-        height: `${size}px`,
-        maxHeight: '100%',
+        aspectRatio: '1 / 1',
         perspective: '1100px',
       }}
     >
@@ -239,7 +238,7 @@ export default function Star3DEngine({
       </div>
 
       {/* Bottom Label */}
-      <div className="hidden sm:block absolute bottom-1 text-[10px] font-mono text-[var(--text-muted)] tracking-[0.2em] uppercase opacity-75">
+      <div className="hidden lg:block absolute -bottom-3 text-[10px] font-mono text-[var(--text-muted)] tracking-[0.2em] uppercase opacity-75 whitespace-nowrap">
         {isHovered ? 'Interactive 3D Core • Live' : 'Tech22Blocks • Engineering Engine'}
       </div>
     </div>

@@ -263,7 +263,7 @@ export default function TechcoServicesSection() {
                 }`}
               >
                 {/* Visual Image Container */}
-                <div className="service_image relative h-[310px] sm:h-[440px] lg:h-[480px] w-full overflow-hidden">
+                <div className="service_image relative h-[350px] sm:h-[440px] lg:h-[480px] w-full overflow-hidden">
                   <Image 
                     src={getAssetUrl(service.image)} 
                     alt={service.title}

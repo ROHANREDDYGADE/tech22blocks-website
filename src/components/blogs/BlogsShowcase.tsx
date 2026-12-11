@@ -55,16 +55,21 @@ export default function BlogsShowcase() {
     return () => window.removeEventListener('hashchange', syncHash);
   }, [blogs]);
 
-  // Escape key closes open article modal
+  // Escape key & background scroll lock for active article modal
   useEffect(() => {
     if (!activeArticle) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setActiveArticle(null);
       }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [activeArticle]);
 
   const activeIdx = activeArticle
@@ -433,15 +438,21 @@ export default function BlogsShowcase() {
             onClick={(e) => e.stopPropagation()}
           >
             {/* Cover Banner inside Reader */}
-            <div className="relative h-40 sm:h-64 w-full bg-slate-950 border-b border-[var(--border)]">
+            <div
+              className={`relative w-full bg-slate-950 border-b border-[var(--border)] ${
+                activeArticle.imageFocus === 'top' ? 'h-56 sm:h-72' : 'h-40 sm:h-64'
+              }`}
+            >
               <Image
                 src={getAssetUrl(activeArticle.image)}
                 alt={activeArticle.title}
                 fill
                 sizes="768px"
-                className={`object-cover ${
-                  activeArticle.imageFocus === 'top' ? 'object-top' : 'object-center'
-                }`}
+                className={
+                  activeArticle.imageFocus === 'top'
+                    ? 'object-contain object-center p-2 sm:p-4'
+                    : 'object-cover object-center'
+                }
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/20 to-transparent" />
               <button

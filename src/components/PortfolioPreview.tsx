@@ -90,7 +90,7 @@ function PortfolioProjectCard({ study }: { study: PortfolioCaseStudy }) {
           </div>
 
           {/* 3 Compact Measured Outcomes */}
-          <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5 pt-1">
+          <div className="grid grid-cols-1 min-[420px]:grid-cols-3 gap-1.5 sm:gap-2.5 pt-1">
             {study.metrics.map((metric) => (
               <div
                 key={metric.label}

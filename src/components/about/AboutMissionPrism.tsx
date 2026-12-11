@@ -79,7 +79,7 @@ export default function AboutMissionPrism() {
           <div 
             className="ab-prism-body" 
             style={{ 
-              transform: `translateZ(-160px) rotateY(${activeFace * -120}deg)` 
+              transform: `translateZ(calc(-1 * var(--ab-prism-z, 160px))) rotateY(${activeFace * -120}deg)` 
             }}
           >
             {PRISM_DATA.map((item, i) => {
@@ -89,7 +89,7 @@ export default function AboutMissionPrism() {
                   key={i}
                   className={`ab-prism-face bg-gradient-to-br ${item.bgGradient} text-white text-left`}
                   style={{
-                    transform: `rotateY(${i * 120}deg) translateZ(160px)`,
+                    transform: `rotateY(${i * 120}deg) translateZ(var(--ab-prism-z, 160px))`,
                   }}
                 >
                   <div className="flex items-center justify-between mb-3">
@@ -112,9 +112,9 @@ export default function AboutMissionPrism() {
           </div>
         </div>
 
-        {/* Tab Controls (Modeled after SVSS ab-prism-tabs, pauses auto-cycle on hover) */}
+        {/* Tab Controls (Modeled after SVSS ab-prism-tabs, pauses auto-cycle on hover/tap) */}
         <div
-          className="mt-5 sm:mt-8 inline-flex items-center gap-1 sm:gap-2 p-1 sm:p-1.5 rounded-full bg-[var(--surface-elevated)] border border-[var(--border)] shadow-sm"
+          className="mt-5 sm:mt-8 inline-flex flex-wrap justify-center items-center gap-1 sm:gap-2 p-1 sm:p-1.5 rounded-2xl sm:rounded-full bg-[var(--surface-elevated)] border border-[var(--border)] shadow-sm max-w-full"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
@@ -124,8 +124,11 @@ export default function AboutMissionPrism() {
               <button
                 key={i}
                 type="button"
-                onClick={() => setActiveFace(i)}
-                className={`min-h-[36px] sm:min-h-[40px] px-3.5 sm:px-6 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
+                onClick={() => {
+                  setIsPaused(true);
+                  setActiveFace(i);
+                }}
+                className={`min-h-[36px] sm:min-h-[40px] px-3 sm:px-6 rounded-full text-[11px] sm:text-sm font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer ${
                   isSelected
                     ? 'bg-[var(--accent)] text-white shadow-sm'
                     : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface)]'

@@ -84,7 +84,7 @@ export default function CompanyIntro() {
               className="relative mt-3 sm:-mt-10 lg:-mt-14 w-full max-w-[540px] bg-[var(--surface)] text-[var(--text-primary)] p-4 sm:p-6 rounded-2xl sm:rounded-[24px] shadow-[0_20px_50px_-15px_rgba(0,0,0,0.28)] border border-[var(--border)] z-20"
             >
               {/* Top Row: Verified Legal Entity & Learn More */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 sm:pb-4 border-b border-[var(--border)]">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3.5 sm:pb-4 border-b border-[var(--border)]">
                 <div className="flex items-start sm:items-center gap-3 min-w-0">
                   <div className="w-10 h-10 rounded-xl bg-[var(--accent)]/10 border border-[var(--border)] flex items-center justify-center text-[var(--accent)] flex-shrink-0">
                     <Building2 className="w-5 h-5" />
@@ -101,7 +101,7 @@ export default function CompanyIntro() {
 
                 <Link 
                   href="/about/"
-                  className="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors shadow-sm group/btn flex-shrink-0 self-start sm:self-center"
+                  className="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] transition-colors shadow-sm group/btn flex-shrink-0 self-start lg:self-center"
                 >
                   <span>About Us</span>
                   <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
@@ -109,13 +109,13 @@ export default function CompanyIntro() {
               </div>
 
               {/* Bottom Area: Clean Delivery Metrics */}
-              <div className="pt-3.5 sm:pt-4 flex items-center justify-between gap-4">
+              <div className="pt-3.5 sm:pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
                 <span className="text-xs font-mono text-[var(--text-muted)]">
                   Est. 2025 &bull; Engineering-First
                 </span>
 
                 <div className="flex items-center gap-6">
-                  <div className="text-right">
+                  <div className="sm:text-right">
                     <div className="text-lg sm:text-2xl font-extrabold text-[var(--text-primary)] font-display tracking-tight leading-none">
                       10<span className="text-[var(--accent)] font-bold">+</span>
                     </div>
@@ -124,7 +124,7 @@ export default function CompanyIntro() {
                     </div>
                   </div>
 
-                  <div className="text-right">
+                  <div className="sm:text-right">
                     <div className="text-lg sm:text-2xl font-extrabold text-[var(--text-primary)] font-display tracking-tight leading-none">
                       100<span className="text-[var(--accent)] font-bold">%</span>
                     </div>

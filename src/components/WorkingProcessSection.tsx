@@ -108,7 +108,13 @@ export default function WorkingProcessSection() {
     setActiveStep(idx);
     const target = stepRefs.current[idx];
     if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (window.innerWidth < 1024) {
+        const stickyOffset = Math.min(370, Math.round(window.innerHeight * 0.48));
+        const top = target.getBoundingClientRect().top + window.scrollY - stickyOffset;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      } else {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
     }
   };
 

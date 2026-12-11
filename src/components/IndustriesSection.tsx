@@ -156,8 +156,12 @@ export default function IndustriesSection() {
         {/* 1. Desktop Accordion Expanding Deck (Active at 940px+ including Mobile Desktop Mode) */}
         <div 
           className="hidden min-[940px]:flex w-full h-[430px] lg:h-[480px] gap-2.5 lg:gap-3.5 select-none"
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
+          onPointerEnter={(e) => {
+            if (e.pointerType === 'mouse') setIsHovered(true);
+          }}
+          onPointerLeave={(e) => {
+            if (e.pointerType === 'mouse') setIsHovered(false);
+          }}
         >
           {INDUSTRIES_DATA.map((ind, idx) => {
             const isOpen = activeIdx === idx;
@@ -165,12 +169,22 @@ export default function IndustriesSection() {
             return (
               <div
                 key={ind.id}
+                role="button"
+                tabIndex={0}
+                aria-expanded={isOpen}
                 onMouseEnter={() => setActiveIdx(idx)}
+                onClick={() => setActiveIdx(idx)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setActiveIdx(idx);
+                  }
+                }}
                 style={{
                   flexGrow: isOpen ? 3.6 : 1,
                   flexBasis: '0px',
                 }}
-                className={`relative h-full rounded-[24px] overflow-hidden bg-slate-950 transition-all duration-700 ease-[cubic-bezier(0.2,0.8,0.2,1)] cursor-default shadow-lg border ${
+                className={`relative h-full rounded-[24px] overflow-hidden bg-slate-950 transition-all duration-700 ease-[cubic-bezier(0.2,0.8,0.2,1)] cursor-pointer shadow-lg border ${
                   isOpen ? 'border-[var(--accent)]/60 shadow-2xl' : 'border-white/10'
                 }`}
               >

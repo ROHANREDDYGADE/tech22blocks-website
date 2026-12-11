@@ -138,14 +138,14 @@ export default function BlogsHeroScroll({ onReadArticle }: BlogsHeroScrollProps)
       >
         <div className="p-4 sm:p-7 bg-gradient-to-b from-white/95 via-[#F2FAFC]/95 to-[#E4F4F9]/95 dark:from-[#0E1A30]/95 dark:via-[#11223E]/95 dark:to-[#0A1629]/95 text-[#0F172A] dark:text-slate-100 space-y-3 sm:space-y-4">
           {/* Crest Header + Date */}
-          <div className="flex items-center justify-between border-b border-[#007FA2]/20 dark:border-[#38BDF8]/20 pb-2.5 sm:pb-3">
-            <div className="flex items-center gap-2">
-              <Feather className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#007FA2] dark:text-[#38BDF8]" />
-              <span className="text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-widest text-[#007FA2] dark:text-[#38BDF8]">
+          <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-[#007FA2]/20 dark:border-[#38BDF8]/20 pb-2.5 sm:pb-3">
+            <div className="flex items-center gap-2 min-w-0">
+              <Feather className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#007FA2] dark:text-[#38BDF8] flex-shrink-0" />
+              <span className="text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-wider sm:tracking-widest text-[#007FA2] dark:text-[#38BDF8]">
                 Founder Chronicle &bull; {current.tab}
               </span>
             </div>
-            <span className="text-[10px] sm:text-[11px] font-mono text-[#0A6E8F] dark:text-sky-200/80">
+            <span className="text-[10px] sm:text-[11px] font-mono text-[#0A6E8F] dark:text-sky-200/80 flex-shrink-0 whitespace-nowrap">
               {current.date}
             </span>
           </div>

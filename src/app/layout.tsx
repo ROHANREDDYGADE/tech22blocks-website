@@ -139,7 +139,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen flex flex-col font-sans bg-[var(--canvas)] text-[var(--text-primary)] antialiased selection:bg-sky-500/30 selection:text-white transition-colors duration-200">
+      <body className="min-h-screen flex flex-col font-sans bg-[var(--canvas)] text-[var(--text-primary)] antialiased selection:bg-sky-500/25 transition-colors duration-200">
         <ThemeProvider>
           <TabFaviconSpinner />
           <Navbar />

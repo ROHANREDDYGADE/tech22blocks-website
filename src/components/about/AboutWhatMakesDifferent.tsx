@@ -52,7 +52,7 @@ export default function AboutWhatMakesDifferent() {
       idx: '06',
       title: 'Direct Senior Engineering',
       icon: MessageSquareCode,
-      desc: 'Direct communication with technical founders and senior system architects &mdash; no non-technical middleman friction.',
+      desc: 'Direct communication with technical founders and senior system architects — no non-technical middleman friction.',
       tint: 'from-purple-500/10 to-transparent',
     },
   ];

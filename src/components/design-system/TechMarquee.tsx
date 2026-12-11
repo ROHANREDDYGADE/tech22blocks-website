@@ -136,9 +136,9 @@ export default function TechMarquee() {
 
   return (
     <div className="w-full relative overflow-hidden py-2 sm:py-4 my-2 sm:my-6">
-      {/* Left/Right Edge Fades for subtle smooth fade effect */}
-      <div className="absolute left-0 top-0 bottom-0 w-8 sm:w-28 bg-gradient-to-r from-[var(--canvas)] to-transparent z-10 pointer-events-none" />
-      <div className="absolute right-0 top-0 bottom-0 w-8 sm:w-28 bg-gradient-to-l from-[var(--canvas)] to-transparent z-10 pointer-events-none" />
+      {/* Left/Right Edge Fades matching surrounding surface */}
+      <div className="hidden sm:block absolute left-0 top-0 bottom-0 w-16 sm:w-24 bg-gradient-to-r from-[var(--surface-elevated)] to-transparent z-10 pointer-events-none" />
+      <div className="hidden sm:block absolute right-0 top-0 bottom-0 w-16 sm:w-24 bg-gradient-to-l from-[var(--surface-elevated)] to-transparent z-10 pointer-events-none" />
 
       {/* Marquee Track */}
       <div className="flex w-max space-x-3 sm:space-x-4 animate-marquee hover:[animation-play-state:paused]">

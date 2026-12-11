@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { getAssetUrl } from '@/utils/assets';
 import { DETAILED_SERVICES } from '@/data/serviceDetails';
+import { scrollToStackCard } from '@/utils/scrollToStackCard';
 import { StarWatermark } from '@/components/StarEmblem';
 import { StaggeredText } from '@/components/design-system/KineticTypography';
 import FinalCTA from '@/components/FinalCTA';
@@ -413,10 +414,7 @@ self.addEventListener('fetch', (event) => {
   // Scroll to stack card when left nav item is clicked
   const handleNavClick = (idx: number) => {
     setActiveStackCard(idx);
-    const target = stackCardRefs.current[idx];
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    scrollToStackCard(stackCardRefs.current, idx);
   };
 
   // Scroll to process step when clicked
@@ -424,7 +422,13 @@ self.addEventListener('fetch', (event) => {
     setActiveProcessStep(idx);
     const target = processStepRefs.current[idx];
     if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (window.innerWidth < 1024) {
+        const stickyOffset = Math.min(370, Math.round(window.innerHeight * 0.48));
+        const top = target.getBoundingClientRect().top + window.scrollY - stickyOffset;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      } else {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
     }
   };
 
@@ -489,6 +493,31 @@ self.addEventListener('fetch', (event) => {
         <div className="hidden sm:block absolute top-1/4 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-gradient-to-tr from-[var(--accent)]/15 via-sky-500/10 to-transparent rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          {/* Breadcrumb */}
+          <nav aria-label="Breadcrumb" className="mb-4 sm:mb-6">
+            <ol className="flex items-center space-x-2 text-xs font-mono text-[var(--text-muted)]">
+              <li>
+                <Link href="/" className="hover:text-[var(--accent)] transition-colors">
+                  Home
+                </Link>
+              </li>
+              <li>
+                <ChevronRight className="w-3 h-3 text-[var(--border)]" />
+              </li>
+              <li>
+                <Link href="/services/" className="hover:text-[var(--accent)] transition-colors">
+                  Services
+                </Link>
+              </li>
+              <li>
+                <ChevronRight className="w-3 h-3 text-[var(--border)]" />
+              </li>
+              <li className="text-[var(--accent)] font-semibold leading-snug">
+                Mobile Applications
+              </li>
+            </ol>
+          </nav>
+
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-8 items-center">
             
             {/* Left Copy Column */}
@@ -524,7 +553,7 @@ self.addEventListener('fetch', (event) => {
                 </Link>
                 <a
                   href="#our-apps"
-                  className="text-xs sm:text-sm font-semibold text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors inline-flex items-center justify-center gap-1.5 px-3 py-2"
+                  className="px-5 py-3 sm:py-3.5 rounded-xl text-xs sm:text-sm font-semibold text-center text-[var(--text-primary)] bg-[var(--surface-elevated)] hover:bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] transition-all inline-flex items-center justify-center gap-1.5"
                 >
                   <span>See apps we built</span>
                   <span aria-hidden="true">→</span>
@@ -598,7 +627,7 @@ self.addEventListener('fetch', (event) => {
                             <div className="text-[10px] text-slate-400">Mobile Telemetry</div>
                             <div className="text-xs font-extrabold text-white">VoiSage Live</div>
                           </div>
-                          <span className="px-1.5 py-0.2 rounded-full text-[8px] font-mono font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                          <span className="px-1.5 py-0.5 rounded-full text-[8px] font-mono font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
                             LIVE
                           </span>
                         </div>
@@ -723,7 +752,7 @@ self.addEventListener('fetch', (event) => {
                 </div>
 
                 {/* Right Content */}
-                <div className="md:col-span-8 space-y-4">
+                <div className="md:col-span-8 min-w-0 space-y-4">
                   <h3 className="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] font-display">
                     {platformTabs[activePlatformTab].name}
                   </h3>
@@ -958,7 +987,7 @@ self.addEventListener('fetch', (event) => {
                       </span>
                     </div>
                   </div>
-                  <span className="text-xs font-mono text-emerald-500 font-semibold">Google Play Live</span>
+                  <span className="text-xs font-mono text-emerald-700 dark:text-emerald-400 font-semibold">Google Play Live</span>
                 </div>
                 <h3 className="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] mb-2">
                   Saveiy — Subscription &amp; Bill Tracker
@@ -977,7 +1006,7 @@ self.addEventListener('fetch', (event) => {
                     <div className="text-[10px] text-[var(--text-muted)]">Mandate Alerts</div>
                   </div>
                   <div>
-                    <div className="text-sm sm:text-base font-extrabold font-mono text-emerald-500">DPDP 2023</div>
+                    <div className="text-sm sm:text-base font-extrabold font-mono text-emerald-700 dark:text-emerald-400">DPDP 2023</div>
                     <div className="text-[10px] text-[var(--text-muted)]">Privacy First</div>
                   </div>
                 </div>
@@ -1004,7 +1033,7 @@ self.addEventListener('fetch', (event) => {
                     href="https://play.google.com/store/apps/details?id=com.saveiy"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-emerald-500 hover:underline"
+                    className="text-emerald-700 dark:text-emerald-400 hover:underline"
                   >
                     Play Store ↗
                   </a>
@@ -1016,7 +1045,7 @@ self.addEventListener('fetch', (event) => {
             <div className="p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-md flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="px-3 py-1 rounded-full text-xs font-bold bg-sky-500/10 text-sky-500 border border-sky-500/20">
+                  <span className="px-3 py-1 rounded-full text-xs font-bold bg-sky-500/10 text-sky-700 dark:text-sky-400 border border-sky-500/20">
                     Autonomous Voice AI · Mobile
                   </span>
                   <span className="text-xs font-mono text-[var(--text-muted)]">In-House Product</span>
@@ -1038,7 +1067,7 @@ self.addEventListener('fetch', (event) => {
                     <div className="text-[10px] text-[var(--text-muted)]">Call Screening</div>
                   </div>
                   <div>
-                    <div className="text-sm sm:text-base font-extrabold font-mono text-emerald-500">Live R&amp;D</div>
+                    <div className="text-sm sm:text-base font-extrabold font-mono text-emerald-700 dark:text-emerald-400">Live R&amp;D</div>
                     <div className="text-[10px] text-[var(--text-muted)]">voisage.in</div>
                   </div>
                 </div>
@@ -1166,18 +1195,18 @@ self.addEventListener('fetch', (event) => {
             <div className="max-w-2xl mx-auto mt-8 flex flex-col items-center">
               
               {/* Navigation Buttons and Current Text */}
-              <div className="flex items-center justify-between w-full gap-4">
+              <div className="flex items-center justify-between w-full gap-2.5 sm:gap-4">
                 <button
                   type="button"
                   onClick={() => goFlow(activeFlowIndex - 1)}
-                  className="w-12 h-12 rounded-full border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--text-primary)] transition-all shadow-sm cursor-pointer"
+                  className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--text-primary)] transition-all shadow-sm flex-shrink-0 cursor-pointer"
                   aria-label="Previous industry app"
                 >
                   <ChevronLeft className="w-5 h-5" />
                 </button>
 
                 {/* Dynamic Center Details */}
-                <div className="text-center px-4 flex-1">
+                <div className="text-center px-2 sm:px-4 flex-1">
                   <h3 className="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] font-display">
                     {appsWeBuildIndustries[activeFlowIndex]?.title}
                   </h3>
@@ -1196,7 +1225,7 @@ self.addEventListener('fetch', (event) => {
                 <button
                   type="button"
                   onClick={() => goFlow(activeFlowIndex + 1)}
-                  className="w-12 h-12 rounded-full border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--text-primary)] transition-all shadow-sm cursor-pointer"
+                  className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-elevated)] flex items-center justify-center text-[var(--text-primary)] transition-all shadow-sm flex-shrink-0 cursor-pointer"
                   aria-label="Next industry app"
                 >
                   <ChevronRight className="w-5 h-5" />

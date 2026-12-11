@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 :root, [data-theme="dark"] {
+  color-scheme: dark;
   --font-sans: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
   --font-serif: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
@@ -34,6 +35,7 @@
 }
 
 [data-theme="light"] {
+  color-scheme: light;
   --font-sans: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
   --font-serif: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
@@ -117,10 +119,24 @@ h1, h2, h3, h4, h5, h6, .font-display, .font-heading {
   background: var(--accent);
 }
 
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
 /* Luminous Selection */
 ::selection {
-  background: rgba(10, 133, 177, 0.35);
-  color: #ffffff;
+  background: rgba(14, 165, 233, 0.24);
+  color: inherit;
+}
+
+/* Offset anchor jumps below the fixed 72px header */
+section[id],
+[id] {
+  scroll-margin-top: 88px;
 }
 
 /* Focus Ring */
@@ -226,9 +242,10 @@ h1, h2, h3, h4, h5, h6, .font-display, .font-heading {
   color: var(--accent-light);
 }
 
-.svss-dropdown-item:hover .svss-dropdown-icon {
+.svss-dropdown-item:hover .svss-dropdown-icon,
+.svss-dropdown-item:hover .svss-dropdown-icon svg {
   background: var(--accent);
-  color: #ffffff;
+  color: #ffffff !important;
 }
 
 /* Progress Fill Animation for Working Process Live Stage */
@@ -347,6 +364,12 @@ h1, h2, h3, h4, h5, h6, .font-display, .font-heading {
   will-change: opacity, transform;
 }
 
+.animate-letter-appear.animate-text-shimmer {
+  animation:
+    letter-appear 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+    text-shimmer-sweep 5s linear infinite;
+}
+
 /* Kinetic Letter Hover Wave for Hero Heading */
 .kinetic-letter {
   display: inline-block;
@@ -437,6 +460,7 @@ h1, h2, h3, h4, h5, h6, .font-display, .font-heading {
 
 /* 2. 3D Turning Prism for Mission, Vision & Values */
 .ab-prism-scene {
+  --ab-prism-z: 160px;
   width: min(620px, 100%);
   height: 290px;
   perspective: 1400px;
@@ -445,6 +469,7 @@ h1, h2, h3, h4, h5, h6, .font-display, .font-heading {
 
 @media (max-width: 640px) {
   .ab-prism-scene {
+    --ab-prism-z: 105px;
     height: 270px;
   }
 }
@@ -1035,16 +1060,16 @@ html:not(.dark) .ms-jr-themed .ms-jr-stage {
 
 .ms-jr-steps li {
   position: relative;
-  min-height: 44vh;
+  min-height: clamp(220px, 34vh, 360px);
   padding: 0 0 0 64px;
-  opacity: 0.35;
+  opacity: 0.58;
   transition: opacity 0.4s;
   cursor: pointer;
 }
 
 .ms-jr-steps li:last-child {
-  min-height: 25vh;
-  padding-bottom: 10vh;
+  min-height: clamp(140px, 20vh, 220px);
+  padding-bottom: 40px;
 }
 
 .ms-jr-steps li.on {
@@ -1109,7 +1134,7 @@ html:not(.dark) .ms-jr-themed .ms-jr-stage {
   }
   .ms-jr-stage {
     position: sticky;
-    top: 66px;
+    top: 76px;
     z-index: 20;
     padding: 8px 0 10px;
     background: #0b112c;
@@ -1121,12 +1146,12 @@ html:not(.dark) .ms-jr-themed .ms-jr-stage {
     border-radius: 16px;
   }
   .ms-jr-steps li {
-    min-height: 28vh;
+    min-height: clamp(135px, 22vh, 215px);
     padding: 0 0 20px 48px;
   }
   .ms-jr-steps li:last-child {
-    min-height: 20vh;
-    padding-bottom: 6vh;
+    min-height: clamp(110px, 16vh, 160px);
+    padding-bottom: 24px;
   }
   .ms-jr-steps li::before {
     left: 17px;
@@ -1427,7 +1452,7 @@ html:not(.dark) .ms-jr-themed .ms-jr-stage {
   gap: 8px;
   padding: 14px 16px;
   border-radius: 14px;
-  background: linear-gradient(120deg, var(--ac), color-mix(in srgb, var(--ac) 55%, #fff));
+  background: linear-gradient(120deg, var(--ac), color-mix(in srgb, var(--ac) 78%, #0f172a));
   color: #fff;
 }
 
@@ -1478,7 +1503,7 @@ html:not(.dark) .ms-jr-themed .ms-jr-stage {
     position: sticky;
     top: 72px;
     z-index: 30;
-    background: var(--surface);
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
     padding: 10px 0;
     margin: 0 -16px 8px;
     overflow-x: auto;
@@ -1493,6 +1518,10 @@ html:not(.dark) .ms-jr-themed .ms-jr-stage {
     gap: 8px;
     border-left: none;
     width: max-content;
+  }
+  .hp-sc-nav a::before,
+  .hp-sc-nav button::before {
+    display: none;
   }
   .hp-sc-nav a,
   .hp-sc-nav button {
@@ -1519,15 +1548,34 @@ html:not(.dark) .ms-jr-themed .ms-jr-stage {
   }
   .hp-sc {
     position: sticky;
-    top: calc(130px + var(--k) * 8px);
-    scroll-margin-top: 134px;
+    top: calc(122px + var(--k) * 6px);
+    scroll-margin-top: 128px;
   }
   .hp-sc-card {
     grid-template-columns: 1fr;
     min-height: auto;
     padding: 18px 14px;
-    gap: 14px;
+    gap: 12px;
     border-radius: 20px;
+  }
+  .hp-sc-device {
+    border-radius: 16px;
+  }
+  .hp-sc-screen {
+    padding: 12px;
+    gap: 10px;
+  }
+  .hp-sc-hello {
+    padding: 10px 12px;
+    gap: 4px;
+  }
+  .hp-sc-tiles {
+    gap: 8px;
+  }
+  .hp-sc-tiles li {
+    padding: 8px 10px;
+    font-size: 11.5px;
+    gap: 8px;
   }
   .hp-sc-copy h3 {
     font-size: 19px;
@@ -1544,6 +1592,15 @@ html:not(.dark) .ms-jr-themed .ms-jr-stage {
     display: block;
     width: 100%;
     margin-top: 2px;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hp-sc-nav {
+    margin: 0 -24px 8px;
+  }
+  .hp-sc-nav ol {
+    padding: 0 24px;
   }
 }
 
@@ -1581,9 +1638,11 @@ html:not(.dark) .ms-jr-themed .ms-jr-stage {
 
 .wd-browser-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 18px;
+  gap: 8px;
+  padding: 10px 14px;
   background: var(--surface-elevated);
   border-bottom: 1px solid var(--border);
 }
@@ -1745,13 +1804,19 @@ html:not(.dark) .ms-jr-themed .ms-jr-stage {
   pointer-events: none;
 }
 
+.wd-browser[data-size="tablet"] .wd-live,
+.wd-browser[data-size="phone"] .wd-live {
+  object-fit: cover;
+  object-position: left top;
+}
+
 .wd-wire {
   position: absolute;
   inset: 0;
   display: flex;
   flex-direction: column;
   gap: 3.2%;
-  padding: 4% 5%;
+  padding: 40px 5% 4%;
   background-color: #ffffff;
   background-image:
     linear-gradient(rgba(37, 99, 235, 0.07) 1px, transparent 1px),
@@ -1922,7 +1987,7 @@ circle.art-draw { stroke-dasharray: 113; stroke-dashoffset: 6; animation: svDraw
   height: 34px;
   border-radius: 50%;
   border: 3px solid #ffffff;
-  background: #f59e0b;
+  background: #b45309;
   color: #ffffff;
   font-weight: 700;
   font-size: 0.875rem;
@@ -1934,12 +1999,19 @@ circle.art-draw { stroke-dasharray: 113; stroke-dashoffset: 6; animation: svDraw
   transition: transform 0.2s, background 0.2s;
 }
 
+.sv-hs-dot::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+}
+
 .sv-hs-dot::after {
   content: "";
   position: absolute;
   inset: -9px;
   border-radius: 50%;
-  border: 2px solid #f59e0b;
+  border: 2px solid #d97706;
   animation: svRing 2s ease-out infinite;
   pointer-events: none;
 }
@@ -2027,9 +2099,9 @@ circle.art-draw { stroke-dasharray: 113; stroke-dashoffset: 6; animation: svDraw
     gap: 24px;
   }
   .sv-hs-dot {
-    width: 28px;
-    height: 28px;
-    font-size: 0.78rem;
+    width: 34px;
+    height: 34px;
+    font-size: 0.82rem;
   }
 }
 

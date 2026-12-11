@@ -117,7 +117,7 @@ const TECHNOLOGIES: Record<string, { name: string; svg: React.ReactNode }[]> = {
       name: 'MySQL',
       svg: (
         <div className="w-12 h-12 flex items-center justify-center">
-          <Image src={getAssetUrl('/images/icon_elephent.svg')} alt="MySQL" width={40} height={40} className="w-10 h-10 object-contain brightness-90" />
+          <Image src={getAssetUrl('/images/svss/web/tech/db-mysql.png')} alt="MySQL" width={40} height={40} className="w-10 h-10 object-contain" />
         </div>
       ),
     },
@@ -408,12 +408,12 @@ export default function TechnologiesSection() {
           {currentItems.map((item, idx) => (
             <div
               key={idx}
-              className="w-full max-w-[170px] card-surface p-3.5 sm:p-7 flex flex-col items-center justify-center text-center"
+              className="w-full max-w-[170px] min-w-0 card-surface p-2.5 sm:p-7 flex flex-col items-center justify-center text-center"
             >
-              <div className="mb-2 sm:mb-4 scale-75 sm:scale-100">
+              <div className="mb-1.5 sm:mb-4 scale-75 sm:scale-100">
                 {item.svg}
               </div>
-              <span className="text-[11px] sm:text-xs font-mono font-medium text-[var(--text-primary)] tracking-wide">
+              <span className="w-full text-[10.5px] sm:text-xs font-mono font-medium text-[var(--text-primary)] tracking-tight sm:tracking-wide break-words leading-tight">
                 {item.name}
               </span>
             </div>

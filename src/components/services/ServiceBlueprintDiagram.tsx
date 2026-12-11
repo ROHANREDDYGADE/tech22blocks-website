@@ -17,6 +17,7 @@ export default function ServiceBlueprintDiagram({
   const svgRef = useRef<SVGSVGElement>(null);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse') return;
     if (!stageRef.current || !svgRef.current) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const rect = stageRef.current.getBoundingClientRect();
@@ -74,11 +75,11 @@ export default function ServiceBlueprintDiagram({
       rightTopTitle: 'RPC Mesh',
       pillColors: ['#0A85B1', '#7C3AED', '#38BDF8'],
     },
-    'digital-marketing': {
+      'digital-marketing': {
       score: '98',
       topLabel: 'SEO + GEO',
       bottomLabel: '#1 Brand',
-      mainHeader: 'Organic Search, Trust & GEO Engine',
+      mainHeader: 'Organic Search & GEO Engine',
       subHeader: 'Schema + E-E-A-T + AI Citations',
       rightTopTitle: 'SERP Live',
       pillColors: ['#0A85B1', '#10B981', '#F59E0B'],
