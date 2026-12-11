@@ -555,7 +555,7 @@ export const DETAILED_SERVICES: Record<string, ServiceDetailData> = {
       },
     ],
     builtWorksHeading: 'Web Platforms We Have Built',
-    builtWorksSubtitle: 'Live client websites and D2C storefronts delivering patient trust, search visibility, and seamless conversions.',
+    builtWorksSubtitle: 'Live client websites delivering patient trust, fast mobile performance, and local search visibility.',
     builtWorks: [
       {
         title: 'Aparna Nursing Home',
@@ -564,14 +564,6 @@ export const DETAILED_SERVICES: Record<string, ServiceDetailData> = {
         metrics: ['4 Clinical Verticals', '24/7 Emergency Ready', 'Local Healthcare SEO'],
         techStack: ['WordPress CMS', 'Responsive UI', 'Local SEO', 'Booking UX'],
         mockupBadge: 'aparnanursinghome.in',
-      },
-      {
-        title: 'Bare Boho Living',
-        category: 'D2C E-Commerce & Website Trust',
-        description: 'D2C home décor & furniture storefront optimized for ScamAdviser trust verification, category search, and #1 ChatGPT AI recommendations.',
-        metrics: ['66% → 70%+ Trust', '#1 ChatGPT Top Pick', '80% APIVoid Clean'],
-        techStack: ['Shopify D2C', 'Brand Trust', 'Organic SEO', 'AI Search (GEO)'],
-        mockupBadge: 'bareboholiving.com',
       },
     ],
     solutionsHeading: 'Web Solutions We Build Across Industries',
@@ -2211,6 +2203,28 @@ export const DETAILED_SERVICES: Record<string, ServiceDetailData> = {
         description:
           'Transparent monthly visibility covering branded vs non-branded clicks, keyword movements, GEO appearances, and real conversion ROI.',
         deliverables: ['GA4 & Search Console Live Boards', 'Actionable Sprint Review Deck'],
+      },
+    ],
+    builtWorksHeading: 'Search & Brand Growth Campaigns',
+    builtWorksSubtitle: 'Real search visibility turnarounds, brand trust upgrades, and ChatGPT AI recommendations delivered for growing Indian brands.',
+    builtWorks: [
+      {
+        title: 'DogIndeed',
+        category: 'Technical SEO & Brand Entity Authority',
+        description:
+          'Executed a 3-phase Technical SEO and Brand Entity strategy eliminating unrelated search confusion within 2 months and capturing Page-1 Google branded sitelinks by Month 3.',
+        metrics: ['Solved Within 2 Months', 'Google Pos #1 + Sitelinks', '₹0 Ad Spend'],
+        techStack: ['Technical SEO', 'Brand Entity Schema', 'Search Console', 'Intent Mapping'],
+        mockupBadge: 'dogindeed.com',
+      },
+      {
+        title: 'Bare Boho Living',
+        category: 'SEO, Brand Trust & AI Search (GEO)',
+        description:
+          'Raised ScamAdviser domain trust from 66% to 70%+ in Month 1 while optimizing Shopify catalog visibility and earning #1 ChatGPT store recommendations.',
+        metrics: ['66% → 70%+ Trust', '#1 ChatGPT Top Pick', '80% APIVoid Clean'],
+        techStack: ['Brand Trust Signals', 'Shopify SEO', 'AI Search (GEO)', 'ChatGPT Visibility'],
+        mockupBadge: 'bareboholiving.com',
       },
     ],
     solutionsHeading: 'Growth Strategies Engineered for Real Industries',

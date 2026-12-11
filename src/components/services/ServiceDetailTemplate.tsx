@@ -13,6 +13,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { ServiceDetailData } from '@/data/serviceDetails';
+import { DIGITAL_MARKETING_WORKS } from '@/data/serviceWorks';
 import {
   SERVICE_INTERACTIVE_META,
   ServiceInteractiveMeta,
@@ -23,6 +24,7 @@ import { StarWatermark } from '@/components/StarEmblem';
 import { StaggeredText } from '@/components/design-system/KineticTypography';
 import ServiceHeroShowcase from '@/components/services/ServiceHeroShowcase';
 import ServiceBlueprintDiagram from '@/components/services/ServiceBlueprintDiagram';
+import ServiceWorksSection from '@/components/services/ServiceWorksSection';
 import {
   DisciplineCoinEmblem,
   TECH_SKILL_LOGO,
@@ -332,10 +334,10 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <a
-                  href="#capabilities"
+                  href={slug === 'digital-marketing' ? '#our-works' : '#capabilities'}
                   className="px-5 py-3 sm:py-3.5 rounded-xl text-xs sm:text-sm font-semibold text-center text-[var(--text-primary)] bg-[var(--surface-elevated)] hover:bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--accent)] transition-all"
                 >
-                  Explore Capabilities
+                  {slug === 'digital-marketing' ? 'See our works' : 'Explore Capabilities'}
                 </a>
               </div>
 
@@ -799,6 +801,19 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
           </div>
         </div>
       </section>
+
+      {/* ========================================================================= */}
+      {/* OUR WORKS (CLIENT CASE STUDIES FOR DIGITAL MARKETING & SEO / GEO)         */}
+      {/* ========================================================================= */}
+      {slug === 'digital-marketing' && (
+        <ServiceWorksSection
+          id="our-works"
+          eyebrow="Live Client Deployments"
+          subtitle="Real search visibility turnarounds, brand trust upgrades, and ChatGPT AI recommendations delivered for growing Indian brands."
+          bgClassName="bg-[var(--canvas)]"
+          works={DIGITAL_MARKETING_WORKS}
+        />
+      )}
 
       {/* ========================================================================= */}
       {/* 6. INTERACTIVE TECHNOLOGIES & TOOLING TABS (WEB & HOME PATTERN)           */}

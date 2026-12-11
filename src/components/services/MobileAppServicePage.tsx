@@ -900,7 +900,7 @@ self.addEventListener('fetch', (event) => {
       </section>
 
       {/* ========================================================================= */}
-      {/* 4. APPS WE'VE BUILT (LIVE PROPRIETARY & CLIENT RELEASES)                  */}
+      {/* 4. OUR WORKS — APPS WE'VE BUILT (CLIENT CASE STUDY & PROPRIETARY RELEASES) */}
       {/* ========================================================================= */}
       <section id="our-apps" className="py-8 sm:py-12 lg:py-14 border-b border-[var(--border)] bg-[var(--canvas)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -908,7 +908,7 @@ self.addEventListener('fetch', (event) => {
           <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-16">
             <div className="mb-2">
               <span className="heading-focus-underline text-xs font-extrabold uppercase tracking-widest text-[var(--accent)] font-mono">
-                Proven Delivery
+                Our Works
               </span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-[var(--text-primary)] tracking-tight font-display mb-3">
@@ -916,66 +916,13 @@ self.addEventListener('fetch', (event) => {
               <StaggeredText text="We’ve Built" isShimmer />
             </h2>
             <p className="text-xs sm:text-sm lg:text-base text-[var(--text-muted)] leading-relaxed">
-              Explore live proprietary and client mobile applications engineered by our team for low-latency intelligence, privacy compliance, and production reliability.
+              Explore live client and proprietary mobile applications engineered by our team for fast performance, privacy compliance, and production reliability.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8">
-            
-            {/* App 1: VoiSage AI (Proprietary Product) */}
-            <div className="p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-md flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className="px-3 py-1 rounded-full text-xs font-bold bg-sky-500/10 text-sky-500 border border-sky-500/20">
-                    Autonomous Voice AI · Mobile
-                  </span>
-                  <span className="text-xs font-mono text-[var(--text-muted)]">In-House Product</span>
-                </div>
-                <h3 className="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] mb-2">
-                  VoiSage AI Mobile Companion
-                </h3>
-                <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed mb-6">
-                  Our proprietary autonomous voice assistant that screens unknown incoming calls in real time, verifies caller intent, and dispatches instant executive summaries to WhatsApp and mobile dashboards.
-                </p>
-                
-                <div className="grid grid-cols-3 gap-2 p-3 rounded-2xl bg-[var(--surface-elevated)] border border-[var(--border)] mb-6 text-center">
-                  <div>
-                    <div className="text-sm sm:text-base font-extrabold font-mono text-[var(--text-primary)]">&lt; 600ms</div>
-                    <div className="text-[10px] text-[var(--text-muted)]">Voice Latency</div>
-                  </div>
-                  <div>
-                    <div className="text-sm sm:text-base font-extrabold font-mono text-[var(--text-primary)]">Real-Time</div>
-                    <div className="text-[10px] text-[var(--text-muted)]">Call Screening</div>
-                  </div>
-                  <div>
-                    <div className="text-sm sm:text-base font-extrabold font-mono text-emerald-500">Live R&amp;D</div>
-                    <div className="text-[10px] text-[var(--text-muted)]">voisage.in</div>
-                  </div>
-                </div>
-              </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--border)]">
-                <a
-                  href="https://voisage.in/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group/link inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] hover:underline"
-                >
-                  <span>Explore VoiSage AI Product</span>
-                  <ChevronRight className="w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
-                </a>
-                <a
-                  href="https://voisage.in/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs font-mono font-semibold text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors"
-                >
-                  voisage.in &nearr;
-                </a>
-              </div>
-            </div>
-
-            {/* App 2: Saveiy App (Real Client App) */}
+            {/* App 1: Saveiy App (Real Client Case Study) */}
             <div className="p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-md flex flex-col justify-between">
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
@@ -1051,7 +998,7 @@ self.addEventListener('fetch', (event) => {
                     rel="noopener noreferrer"
                     className="text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors"
                   >
-                    saveiy.com &nearr;
+                    saveiy.com ↗
                   </a>
                   <a
                     href="https://play.google.com/store/apps/details?id=com.saveiy"
@@ -1059,9 +1006,62 @@ self.addEventListener('fetch', (event) => {
                     rel="noopener noreferrer"
                     className="text-emerald-500 hover:underline"
                   >
-                    Play Store &nearr;
+                    Play Store ↗
                   </a>
                 </div>
+              </div>
+            </div>
+            
+            {/* App 2: VoiSage AI (Proprietary Product) */}
+            <div className="p-4 sm:p-8 rounded-2xl sm:rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-md flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <span className="px-3 py-1 rounded-full text-xs font-bold bg-sky-500/10 text-sky-500 border border-sky-500/20">
+                    Autonomous Voice AI · Mobile
+                  </span>
+                  <span className="text-xs font-mono text-[var(--text-muted)]">In-House Product</span>
+                </div>
+                <h3 className="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] mb-2">
+                  VoiSage AI Mobile Companion
+                </h3>
+                <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed mb-6">
+                  Our proprietary autonomous voice assistant that screens unknown incoming calls in real time, verifies caller intent, and dispatches instant executive summaries to WhatsApp and mobile dashboards.
+                </p>
+                
+                <div className="grid grid-cols-3 gap-2 p-3 rounded-2xl bg-[var(--surface-elevated)] border border-[var(--border)] mb-6 text-center">
+                  <div>
+                    <div className="text-sm sm:text-base font-extrabold font-mono text-[var(--text-primary)]">&lt; 600ms</div>
+                    <div className="text-[10px] text-[var(--text-muted)]">Voice Latency</div>
+                  </div>
+                  <div>
+                    <div className="text-sm sm:text-base font-extrabold font-mono text-[var(--text-primary)]">Real-Time</div>
+                    <div className="text-[10px] text-[var(--text-muted)]">Call Screening</div>
+                  </div>
+                  <div>
+                    <div className="text-sm sm:text-base font-extrabold font-mono text-emerald-500">Live R&amp;D</div>
+                    <div className="text-[10px] text-[var(--text-muted)]">voisage.in</div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--border)]">
+                <a
+                  href="https://voisage.in/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group/link inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent)] hover:underline"
+                >
+                  <span>Explore VoiSage AI Product</span>
+                  <ChevronRight className="w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
+                </a>
+                <a
+                  href="https://voisage.in/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-mono font-semibold text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors"
+                >
+                  voisage.in ↗
+                </a>
               </div>
             </div>
 
