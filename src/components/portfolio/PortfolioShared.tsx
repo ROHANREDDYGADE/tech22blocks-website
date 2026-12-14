@@ -544,6 +544,102 @@ function HospitalPortalProof({ study }: { study: PortfolioCaseStudy }) {
   );
 }
 
+function EcommerceStoreProof({ study }: { study: PortfolioCaseStudy }) {
+  const [storeTab, setStoreTab] = useState<'catalog' | 'showcase'>('catalog');
+
+  return (
+    <div className="rounded-2xl bg-[var(--canvas)] border border-[var(--border)] overflow-hidden shadow-lg">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-[var(--surface-elevated)] border-b border-[var(--border)]">
+        <div className="flex items-center gap-2">
+          <Globe className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+          <span className="text-[11px] font-mono font-bold text-[var(--text-primary)]">
+            taazafal.com &middot; WooCommerce D2C
+          </span>
+        </div>
+        <div className="flex items-center gap-1 p-0.5 rounded-lg bg-[var(--surface)] border border-[var(--border)]">
+          <button
+            type="button"
+            onClick={() => setStoreTab('catalog')}
+            className={`px-2.5 py-1 rounded-md text-[10px] font-mono font-bold transition-all cursor-pointer ${
+              storeTab === 'catalog'
+                ? 'bg-[var(--accent)] text-white'
+                : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+            }`}
+          >
+            Live Catalog
+          </button>
+          <button
+            type="button"
+            onClick={() => setStoreTab('showcase')}
+            className={`px-2.5 py-1 rounded-md text-[10px] font-mono font-bold transition-all cursor-pointer ${
+              storeTab === 'showcase'
+                ? 'bg-emerald-600 text-white'
+                : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+            }`}
+          >
+            Storefront Hero
+          </button>
+        </div>
+      </div>
+
+      <div className="min-h-[260px]">
+        {storeTab === 'showcase' ? (
+          <div className="relative h-[260px] w-full bg-amber-50">
+            <Image
+              src={getAssetUrl(study.coverImage)}
+              alt="Taazafal Fresh Fruits & Cold-Pressed Juice Storefront"
+              fill
+              sizes="480px"
+              className="object-cover object-center"
+            />
+            <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-slate-950/90 via-slate-950/50 to-transparent text-white flex items-center justify-between gap-2 text-[11px] font-mono">
+              <span>Warangal &bull; Hanamkonda &bull; Kazipet</span>
+              <span className="px-2 py-0.5 rounded-full bg-emerald-600 font-bold flex-shrink-0 whitespace-nowrap">
+                Free Delivery ₹299+
+              </span>
+            </div>
+          </div>
+        ) : (
+          <div className="p-4 sm:p-5 space-y-2.5">
+            <div className="flex items-center justify-between gap-2 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30">
+              <div>
+                <div className="text-[10px] font-mono text-amber-700 dark:text-amber-400 font-bold uppercase">
+                  WooCommerce Promo &amp; Cart Engine
+                </div>
+                <div className="text-sm sm:text-base font-extrabold font-mono text-[var(--text-primary)]">
+                  30% Off First Order &middot; Free Delivery ₹299+
+                </div>
+              </div>
+              <span className="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[10px] font-mono font-bold flex-shrink-0 whitespace-nowrap">
+                INR Live
+              </span>
+            </div>
+
+            {[
+              { name: 'Root Revival & Tropitwist', info: 'Cold-Pressed Juices · Zero Added Sugar', price: '₹110' },
+              { name: 'Taaza Cuts Subscription', info: 'Fresh-Cut Packs · Weekly / 15d / Monthly', price: '₹800–₹2,000' },
+              { name: 'Dragon Fruit & Exotic Bowls', info: '25% Seasonal Offer · Quick Shop & Wishlist', price: '₹60' },
+            ].map((item) => (
+              <div
+                key={item.name}
+                className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[var(--surface)] border border-[var(--border)]"
+              >
+                <div>
+                  <div className="text-xs font-bold text-[var(--text-primary)]">{item.name}</div>
+                  <div className="text-[10px] font-mono text-[var(--text-muted)]">{item.info}</div>
+                </div>
+                <span className="text-xs font-mono font-extrabold text-[var(--accent)] flex-shrink-0 whitespace-nowrap">
+                  {item.price}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 /** Interactive proof widget tailored to each client engagement. */
 export function InteractiveCaseVisual({ study }: { study: PortfolioCaseStudy }) {
   switch (study.interactiveProofType) {
@@ -553,6 +649,8 @@ export function InteractiveCaseVisual({ study }: { study: PortfolioCaseStudy }) 
       return <GeoTrustProof study={study} />;
     case 'fintech-app':
       return <FintechAppProof study={study} />;
+    case 'ecommerce-store':
+      return <EcommerceStoreProof study={study} />;
     case 'hospital-portal':
     default:
       return <HospitalPortalProof study={study} />;

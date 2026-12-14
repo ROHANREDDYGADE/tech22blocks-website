@@ -45,7 +45,7 @@ export interface PortfolioCaseStudy {
   challenge: string;
   solutionPhases: { title: string; points: string[] }[];
   beforeAfter?: BeforeAfterComparison;
-  interactiveProofType: 'hospital-portal' | 'fintech-app' | 'serp-dominance' | 'geo-trust';
+  interactiveProofType: 'hospital-portal' | 'fintech-app' | 'serp-dominance' | 'geo-trust' | 'ecommerce-store';
   testimonial?: {
     quote: string;
     author: string;
@@ -317,4 +317,76 @@ export const PORTFOLIO_CASE_STUDIES: PortfolioCaseStudy[] = [
     interactiveProofType: 'geo-trust',
     technologies: ['Brand Trust Signals', 'Shopify SEO', 'AI Search Optimization', 'ChatGPT Visibility'],
   },
+  {
+    id: '05',
+    slug: 'taazafal',
+    client: 'Taazafal',
+    headline: 'High-Speed Fresh Fruit & Cold-Pressed Juice E-Commerce Storefront',
+    homeSummary: 'Built a full-featured WooCommerce fresh produce store with cut-fruit subscriptions, wishlist/compare tools, and local express checkout.',
+    shortDesc:
+      'Built the complete D2C fresh produce e-commerce platform for Taazafal in the Warangal-Hanamkonda-Kazipet region—featuring exotic fruits, cold-pressed juices, recurring Taaza Cuts subscription boxes (₹800–₹2,000), wishlist/compare tools, and free delivery thresholds above ₹299.',
+    category: 'E-Commerce Website',
+    serviceType: 'E-Commerce Storefront & WooCommerce Engineering',
+    serviceHref: '/services/website-development/',
+    industry: 'Fresh Produce, Juices & D2C Food E-Commerce',
+    location: 'Warangal · Hanamkonda · Kazipet, India',
+    founderOrEntity: 'Perishable D2C Food & Beverage Brand',
+    timeline: 'Delivered Production Launch',
+    liveUrl: 'https://taazafal.com/',
+    logoLight: '/images/clients/taazafal-logo.png',
+    logoDark: '/images/clients/taazafal-logo.png',
+    logoNeedsLightPill: true,
+    coverImage: '/images/clients/taazafal-hero.png',
+    secondaryImage: '/images/clients/taazafal-mix.jpg',
+    proofGallery: [
+      {
+        src: '/images/clients/taazafal-hero.png',
+        label: 'Fresh Fruit Bowls & Exotic Storefront Hero',
+        caption: 'Vibrant product merchandising across fresh-cut bowls, exotic fruits, smoothies, and promotional launch bundles.',
+      },
+      {
+        src: '/images/clients/taazafal-mix.jpg',
+        label: 'Taazafal Mixed Fruits & Subscription Boxes',
+        caption: 'Curated weekly, 15-day, and monthly Taaza Cuts plans alongside cold-pressed juices and gift hampers.',
+      },
+    ],
+    accentGradient: 'from-amber-500 to-emerald-500',
+    metrics: [
+      { label: 'Catalog Architecture', value: '6+ Categories', note: 'Cold-pressed juices, smoothies, cuts, platters & hampers' },
+      { label: 'Free Delivery Rule', value: '₹299+ Cart', note: 'Automated cart threshold + 30% first-order promo engine' },
+      { label: 'Subscription Plans', value: '₹800 – ₹2,000', note: 'Configurable weekly, 15-day & monthly Taaza Cuts tiers' },
+    ],
+    challenge:
+      'Selling fresh-cut fruits, exotic produce, and cold-pressed juices online requires rapid mobile browsing, clear pricing across variable subscription weights, instant wishlist/cart updates, and transparent delivery policies tailored to hyperlocal Tricity delivery windows.',
+    solutionPhases: [
+      {
+        title: 'WooCommerce Storefront & Category Architecture',
+        points: [
+          'Structured WooCommerce catalog across 6+ collections: Cold Pressed Juices (Root Revival, Tropitwist), Taaza Fruit Smoothies, Taaza Cuts subscription packs, Mono Masthi, Rainbow Mix, and Taaza Treasure hampers.',
+          'Implemented variable-price product configurations (₹800–₹2,000 ranges), strike-through promotional discounts (-25% / 30% first order), and Quick Shop flows.',
+        ],
+      },
+      {
+        title: 'Cart UX, Wishlist & Hyperlocal Edge Delivery',
+        points: [
+          'Integrated interactive Cart drawer, WCBoost Wishlist and Product Compare tools, customer login/register accounts, and Hostinger HTTP/3 CDN caching for fast mobile loads.',
+          'Added transparent non-returnable perishable policies, WhatsApp/phone customer support routing, and ₹299 free delivery cart incentives.',
+        ],
+      },
+    ],
+    interactiveProofType: 'ecommerce-store',
+    technologies: ['WordPress', 'WooCommerce', 'Elementor', 'Subscription Pricing', 'Wishlist & Cart UX', 'Hostinger CDN'],
+  },
 ];
+
+const HOME_FEATURED_SLUGS = [
+  'aparna-nursing-home',
+  'saveiy-app',
+  'bare-boho-living',
+  'taazafal',
+] as const;
+
+/** Curated 4-card Home highlight showcasing 1 live deployment per core category. */
+export const HOME_FEATURED_CASE_STUDIES: PortfolioCaseStudy[] = HOME_FEATURED_SLUGS
+  .map((slug) => PORTFOLIO_CASE_STUDIES.find((study) => study.slug === slug))
+  .filter((study): study is PortfolioCaseStudy => Boolean(study));

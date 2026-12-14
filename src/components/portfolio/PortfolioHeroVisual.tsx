@@ -33,8 +33,8 @@ export default function PortfolioHeroVisual() {
             <CheckCircle2 className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-xs font-bold text-[var(--text-primary)]">4 Live Deployments</div>
-            <div className="text-[10px] font-mono text-[var(--text-muted)]">Web &bull; Mobile &bull; SEO &bull; GEO</div>
+            <div className="text-xs font-bold text-[var(--text-primary)]">5 Live Deployments</div>
+            <div className="text-[10px] font-mono text-[var(--text-muted)]">Web &bull; E-Commerce &bull; Mobile &bull; SEO</div>
           </div>
         </div>
 

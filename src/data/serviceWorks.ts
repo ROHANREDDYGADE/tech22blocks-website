@@ -35,7 +35,7 @@ export const WEBSITE_SERVICE_WORKS: ServiceShowcaseWork[] = [
   {
     indexNumber: '01',
     domainLabel: 'aparnanursinghome.in',
-    liveTag: '● LIVE CLIENT WORK',
+    liveTag: '● LIVE CLIENT 01',
     logoSrc: '/images/clients/aparna-logo.png',
     logoAlt: 'Aparna Nursing Home',
     logoNeedsLightPill: true,
@@ -69,6 +69,44 @@ export const WEBSITE_SERVICE_WORKS: ServiceShowcaseWork[] = [
     caseStudyHref: '/portfolio/aparna-nursing-home/',
     liveUrl: 'https://aparnanursinghome.in/',
     liveCtaLabel: 'Visit aparnanursinghome.in',
+  },
+  {
+    indexNumber: '02',
+    domainLabel: 'taazafal.com',
+    liveTag: '● LIVE CLIENT 02',
+    logoSrc: '/images/clients/taazafal-logo.png',
+    logoAlt: 'Taazafal',
+    logoNeedsLightPill: true,
+    badgeText: 'Free Delivery ₹299+',
+    badgeToneClass: 'bg-emerald-500/20 text-emerald-400',
+    previewImage: '/images/clients/taazafal-hero.png',
+    previewAlt: 'Taazafal Fresh Fruits & Cold-Pressed Juices E-Commerce Storefront',
+    metrics: [
+      { label: 'Subscription Tiers', value: '₹800 – ₹2,000', valueClass: 'text-emerald-400' },
+      { label: 'Catalog Lines', value: '6+ Categories' },
+    ],
+    disciplineLabel: 'D2C E-Commerce Storefront · Quick Produce Delivery',
+    title: 'Taazafal',
+    description:
+      'High-speed WooCommerce fresh produce and cold-pressed juice storefront serving Warangal, Hanamkonda & Kazipet—featuring variable subscription boxes (Taaza Cuts), promotional bundles, wishlist/compare tools, and ₹299+ free delivery rules.',
+    deliverablesHeading: 'What we built',
+    deliverables: [
+      {
+        label: 'Storefront',
+        value: 'WooCommerce catalog across juices, smoothies, fresh-cut bowls & gift hampers',
+      },
+      {
+        label: 'Subscriptions',
+        value: 'Variable ₹800–₹2,000 weekly, 15-day & monthly Taaza Cuts recurring plans',
+      },
+      {
+        label: 'Speed & UX',
+        value: 'Quick Shop cart flow, Compare/Wishlist tools & Hostinger CDN caching',
+      },
+    ],
+    caseStudyHref: '/portfolio/taazafal/',
+    liveUrl: 'https://taazafal.com/',
+    liveCtaLabel: 'Visit taazafal.com',
   },
 ];
 

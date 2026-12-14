@@ -4,15 +4,21 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowLeft, ArrowRight, ArrowUpRight, MapPin } from 'lucide-react';
-import { PORTFOLIO_CASE_STUDIES } from '@/data/portfolioCases';
+import {
+  HOME_FEATURED_CASE_STUDIES,
+  PORTFOLIO_CASE_STUDIES,
+} from '@/data/portfolioCases';
 import { getAssetUrl } from '@/utils/assets';
 import { StaggeredText } from '@/components/design-system/KineticTypography';
 import { ClientLogoImage } from '@/components/portfolio/PortfolioShared';
 
 export default function CaseStudiesSection() {
   const [activeIndex, setActiveIndex] = useState<number>(0);
-  const totalStudies = PORTFOLIO_CASE_STUDIES.length;
-  const activeStudy = PORTFOLIO_CASE_STUDIES[activeIndex] || PORTFOLIO_CASE_STUDIES[0];
+  const featuredStudies = HOME_FEATURED_CASE_STUDIES;
+  const totalStudies = featuredStudies.length;
+  const safeIndex = activeIndex % totalStudies;
+  const activeStudy = featuredStudies[safeIndex] || featuredStudies[0];
+  const activeCaseNumber = String(safeIndex + 1).padStart(2, '0');
 
   const handleStep = (delta: number) => {
     setActiveIndex((prev) => (prev + delta + totalStudies) % totalStudies);
@@ -47,14 +53,15 @@ export default function CaseStudiesSection() {
           </p>
         </div>
 
-        {/* 4-Client Selector Strip */}
+        {/* 4-Category Featured Selector Strip */}
         <div
           className="grid grid-cols-2 md:grid-cols-4 gap-1.5 sm:gap-3 mb-3 sm:mb-6"
           role="tablist"
           aria-label="Select a client case study"
         >
-          {PORTFOLIO_CASE_STUDIES.map((study, idx) => {
-            const isActive = idx === activeIndex;
+          {featuredStudies.map((study, idx) => {
+            const isActive = idx === safeIndex;
+            const slotNumber = String(idx + 1).padStart(2, '0');
             return (
               <button
                 key={study.slug}
@@ -74,7 +81,7 @@ export default function CaseStudiesSection() {
                       isActive ? 'text-[var(--accent)]' : 'text-[var(--text-muted)]'
                     }`}
                   >
-                    Case {study.id}
+                    Case {slotNumber}
                   </span>
                   <span
                     className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${
@@ -126,7 +133,7 @@ export default function CaseStudiesSection() {
 
               <div className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 z-10">
                 <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-slate-950/80 backdrop-blur-md border border-white/15 text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-wider text-sky-300">
-                  Case {activeStudy.id} / 0{totalStudies}
+                  Case {activeCaseNumber} / 0{totalStudies}
                 </span>
               </div>
             </Link>
@@ -203,7 +210,7 @@ export default function CaseStudiesSection() {
                       <ArrowLeft className="w-3.5 h-3.5" />
                     </button>
                     <span className="sm:hidden text-[10px] font-mono font-bold text-[var(--text-muted)] px-1 tabular-nums">
-                      {activeStudy.id}/0{totalStudies}
+                      {activeCaseNumber}/0{totalStudies}
                     </span>
                     <button
                       type="button"
@@ -240,7 +247,7 @@ export default function CaseStudiesSection() {
             href="/portfolio/"
             className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[var(--accent)] hover:underline"
           >
-            <span>Explore Full Portfolio &amp; Client Proof</span>
+            <span>Explore Full Portfolio ({PORTFOLIO_CASE_STUDIES.length} Case Studies)</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>

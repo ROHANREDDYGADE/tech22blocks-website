@@ -1,0 +1,45 @@
+# Tech22Blocks (RRK Software Technologies Private Limited)
+
+> Tech22Blocks is a software engineering company and proprietary product studio operating under RRK Software Technologies Private Limited (registered in Hanamkonda, Warangal, Telangana, India; founded 2025). Recognised by DPIIT (#StartupIndia) and registered under the Ministry of MSME, Government of India.
+
+- **Official Website:** https://tech22blocks.in/
+- **Sitemap:** https://tech22blocks.in/sitemap.xml
+- **Legal Entity:** RRK SOFTWARE TECHNOLOGIES PRIVATE LIMITED
+- **Directors:** Shivasai Adepu (Director / CEO), Rajkumar Adepu (Director / Chairman)
+- **Location:** 5-11-840, Hanamkonda, Warangal, 506009, Telangana, India
+- **Contact Email:** shivasai@tech22blocks.in
+- **Phone / WhatsApp:** +91 93920 22598
+- **LinkedIn:** https://www.linkedin.com/company/tech22blocks
+
+## Core Navigation
+
+- [Home](https://tech22blocks.in/): Overview of engineering capabilities, selected client case studies, industries served, delivery process, and technology stack.
+- [About Us](https://tech22blocks.in/about/): Company story, father-and-son founding mission, DPIIT & MSME verification, leadership team, and engineering principles.
+- [All Services](https://tech22blocks.in/services/): Complete directory of 7 core digital and enterprise software engineering services.
+- [Our Products](https://tech22blocks.in/products/): In-house software products incubated by Tech22Blocks, featuring VoiSage AI.
+- [Portfolio](https://tech22blocks.in/portfolio/): Verified client case studies across websites, e-commerce, mobile apps, technical SEO, brand trust, and AI GEO.
+- [Blogs](https://tech22blocks.in/blogs/): Founder essays and strategic perspectives on software craft, AI engineering, and digital distribution.
+- [News & Letters](https://tech22blocks.in/news-events/): Annual shareholder/partner letters, DPIIT & MSME milestones, and product launch notices.
+- [Contact Us](https://tech22blocks.in/contact/): Project discovery intake form and direct founder contact details.
+
+## Proprietary Software Product
+
+- **VoiSage AI** ([https://voisage.in/](https://voisage.in/)): Autonomous voice intelligence assistant that answers unknown incoming phone calls in real time, filters spam, verifies caller intent, and dispatches instant executive briefs to WhatsApp and mobile dashboards.
+
+## Engineering & Digital Services
+
+- [Website Development](https://tech22blocks.in/services/website-development/): Custom websites, Next.js web apps, WooCommerce / D2C storefronts, and fast healthcare portals.
+- [Mobile Application Development](https://tech22blocks.in/services/mobile-applications/): Native iOS (Swift) & Android (Kotlin/Compose), Flutter, and React Native apps with offline sync and Play Store / App Store delivery.
+- [UI/UX Design](https://tech22blocks.in/services/uiux-design/): Figma design systems, user journey research, clickable prototypes, and accessibility-tested SaaS workflows.
+- [Custom Software Development](https://tech22blocks.in/services/custom-software/): Tailored ERP, internal operations portals, REST/GraphQL backends, and multi-tenant relational databases.
+- [IT Consulting & Advisory](https://tech22blocks.in/services/it-consulting/): Fractional CTO leadership, architecture audits, codebase reviews, and cloud scaling strategy.
+- [Web 3.0](https://tech22blocks.in/services/web3/): Smart contract architecture, Foundry testing, decentralized storage, and hybrid Web2-Web3 integrations.
+- [Digital Marketing & SEO / GEO](https://tech22blocks.in/services/digital-marketing/): Technical SEO, Brand Entity optimization, ScamAdviser trust recovery, and Generative Engine Optimization (ChatGPT / Perplexity / AI Overviews).
+
+## Verified Client Case Studies
+
+- [Aparna Nursing Home](https://tech22blocks.in/portfolio/aparna-nursing-home/) (`https://aparnanursinghome.in/`): Women's & Fertility Specialty Hospital Web Platform in Hanamkonda, Warangal (Website Development).
+- [Saveiy App](https://tech22blocks.in/portfolio/saveiy-app/) (`https://saveiy.com/`): India-first Android subscription tracker and UPI AutoPay mandate manager live on Google Play (Mobile App Development).
+- [DogIndeed](https://tech22blocks.in/portfolio/dogindeed/) (`https://dogindeed.com/`): 90-day Technical SEO & Brand Entity transformation solving brand confusion and capturing Pos #1 Google sitelinks (Digital Marketing & SEO).
+- [Bare Boho Living](https://tech22blocks.in/portfolio/bare-boho-living/) (`https://www.bareboholiving.com/`): ScamAdviser trust recovery (66% -> 70%+) and #1 ChatGPT GEO recommendation for sustainable boho decor in India (Digital Marketing · SEO & GEO).
+- [Taazafal](https://tech22blocks.in/portfolio/taazafal/) (`https://taazafal.com/`): WooCommerce fresh fruit & cold-pressed juice D2C e-commerce platform serving Warangal, Hanamkonda, and Kazipet with recurring Taaza Cuts subscriptions (E-Commerce Website).

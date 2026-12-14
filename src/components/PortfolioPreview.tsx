@@ -17,10 +17,11 @@ import { getAssetUrl } from '@/utils/assets';
 import { StaggeredText } from '@/components/design-system/KineticTypography';
 import { ClientLogoBadge } from '@/components/portfolio/PortfolioShared';
 
-type FilterTab = 'all' | 'web' | 'mobile' | 'marketing';
+type FilterTab = 'all' | 'web' | 'ecommerce' | 'mobile' | 'marketing';
 
 const FILTER_TABS: { id: FilterTab; label: string }[] = [
   { id: 'all', label: `All Projects (${PORTFOLIO_CASE_STUDIES.length})` },
+  { id: 'ecommerce', label: 'E-Commerce' },
   { id: 'web', label: 'Web Platforms' },
   { id: 'mobile', label: 'Mobile Apps' },
   { id: 'marketing', label: 'SEO & GEO' },
@@ -28,21 +29,39 @@ const FILTER_TABS: { id: FilterTab; label: string }[] = [
 
 function matchesFilter(study: PortfolioCaseStudy, tab: FilterTab): boolean {
   if (tab === 'all') return true;
+  if (tab === 'ecommerce') {
+    return (
+      study.category.toLowerCase().includes('e-commerce') ||
+      study.industry.toLowerCase().includes('e-commerce')
+    );
+  }
   if (tab === 'web') return study.serviceHref.includes('website-development');
   if (tab === 'mobile') return study.serviceHref.includes('mobile-applications');
   return study.serviceHref.includes('digital-marketing');
 }
 
-function PortfolioProjectCard({ study }: { study: PortfolioCaseStudy }) {
+function PortfolioProjectCard({
+  study,
+  spanWide = false,
+}: {
+  study: PortfolioCaseStudy;
+  spanWide?: boolean;
+}) {
   const detailHref = `/portfolio/${study.slug}/`;
 
   return (
-    <article className="relative rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-lg overflow-hidden flex flex-col">
+    <article
+      className={`relative rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-lg overflow-hidden flex flex-col ${
+        spanWide ? 'md:col-span-2 md:grid md:grid-cols-12 md:items-stretch' : ''
+      }`}
+    >
       {/* Company Visual Card Header */}
       <Link
         href={detailHref}
         aria-label={`View ${study.client} case study`}
-        className="group/cover relative aspect-[16/10] w-full bg-slate-950 overflow-hidden block border-b border-[var(--border)]"
+        className={`group/cover relative aspect-[16/10] w-full bg-slate-950 overflow-hidden block border-b border-[var(--border)] ${
+          spanWide ? 'md:col-span-5 md:aspect-auto md:min-h-[300px] md:border-b-0 md:border-r' : ''
+        }`}
       >
         <Image
           src={getAssetUrl(study.coverImage)}
@@ -68,7 +87,11 @@ function PortfolioProjectCard({ study }: { study: PortfolioCaseStudy }) {
       </Link>
 
       {/* Structured Card Content Body */}
-      <div className="p-4 sm:p-7 flex-1 flex flex-col justify-between gap-4 sm:gap-5 relative z-10">
+      <div
+        className={`p-4 sm:p-7 flex-1 flex flex-col justify-between gap-4 sm:gap-5 relative z-10 ${
+          spanWide ? 'md:col-span-7' : ''
+        }`}
+      >
         <div className="space-y-3 sm:space-y-4">
           {/* Verified Client Logo + Location */}
           <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
@@ -216,11 +239,27 @@ export default function PortfolioPreview() {
           </div>
         </div>
 
-        {/* 2-Column Balanced Portfolio Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8">
-          {filteredStudies.map((study) => (
-            <PortfolioProjectCard key={study.slug} study={study} />
-          ))}
+        {/* Balanced Portfolio Cards Grid (Single Centered Card or Full-Span Finale for Odd Counts) */}
+        <div
+          className={`grid gap-5 sm:gap-8 ${
+            filteredStudies.length === 1
+              ? 'grid-cols-1 max-w-3xl mx-auto'
+              : 'grid-cols-1 md:grid-cols-2'
+          }`}
+        >
+          {filteredStudies.map((study, idx) => {
+            const isOddFinale =
+              filteredStudies.length > 2 &&
+              filteredStudies.length % 2 === 1 &&
+              idx === filteredStudies.length - 1;
+            return (
+              <PortfolioProjectCard
+                key={study.slug}
+                study={study}
+                spanWide={isOddFinale}
+              />
+            );
+          })}
         </div>
 
         {/* Bottom CTA Strip */}

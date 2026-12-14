@@ -1316,7 +1316,7 @@ export default function WebAppServicePage() {
       <ServiceWorksSection
         id="our-works"
         eyebrow="Live Client Deployments"
-        subtitle="Production web platforms engineered for patient trust, mobile performance, and local search visibility."
+        subtitle="Production web platforms and e-commerce storefronts engineered for customer trust, mobile speed, and seamless online ordering."
         bgClassName="bg-[var(--surface)]"
         works={WEBSITE_SERVICE_WORKS}
       />

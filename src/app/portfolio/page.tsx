@@ -13,7 +13,7 @@ import { PORTFOLIO_CASE_STUDIES } from '@/data/portfolioCases';
 export const metadata: Metadata = {
   title: 'Portfolio & Client Case Studies — Tech22Blocks',
   description:
-    'Explore shipped client websites, mobile applications, technical SEO transformations, website trust improvements, and AI search case studies by Tech22Blocks (Aparna Nursing Home, Saveiy App, DogIndeed, Bare Boho Living).',
+    'Explore shipped client websites, e-commerce storefronts, mobile applications, technical SEO transformations, website trust improvements, and AI search case studies by Tech22Blocks (Aparna Nursing Home, Saveiy App, DogIndeed, Bare Boho Living, Taazafal).',
 };
 
 export default function PortfolioPage() {
@@ -77,17 +77,29 @@ export default function PortfolioPage() {
               </span>
             </div>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
-              {PORTFOLIO_CASE_STUDIES.map((cs) => (
+            <div className="grid grid-cols-2 sm:grid-cols-6 lg:grid-cols-5 gap-2.5 sm:gap-4">
+              {PORTFOLIO_CASE_STUDIES.map((cs, idx) => {
+                const isLastOddMobile =
+                  PORTFOLIO_CASE_STUDIES.length % 2 === 1 && idx === PORTFOLIO_CASE_STUDIES.length - 1;
+                const tabletSpan =
+                  PORTFOLIO_CASE_STUDIES.length === 5
+                    ? idx >= 3
+                      ? 'sm:col-span-3 lg:col-span-1'
+                      : 'sm:col-span-2 lg:col-span-1'
+                    : 'lg:col-span-1';
+
+                return (
                 <Link
                   key={cs.slug}
                   href={`/portfolio/${cs.slug}/`}
-                  className="group p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--accent)] hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between gap-2 sm:gap-3"
+                  className={`group p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--accent)] hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between gap-2 sm:gap-3 ${
+                    isLastOddMobile ? 'col-span-2' : ''
+                  } ${tabletSpan}`}
                 >
                   <div
                     className={`h-12 sm:h-[72px] flex items-center justify-start px-2.5 sm:px-3.5 rounded-lg sm:rounded-xl ${
                       cs.logoNeedsLightPill
-                        ? 'bg-white/95 border border-slate-200/80 shadow-2xs'
+                        ? 'bg-white/95 border border-slate-200/80 shadow-sm'
                         : 'bg-[var(--surface)]/70'
                     }`}
                   >
@@ -104,7 +116,8 @@ export default function PortfolioPage() {
                     </span>
                   </div>
                 </Link>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>

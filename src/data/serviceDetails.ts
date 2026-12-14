@@ -555,7 +555,7 @@ export const DETAILED_SERVICES: Record<string, ServiceDetailData> = {
       },
     ],
     builtWorksHeading: 'Web Platforms We Have Built',
-    builtWorksSubtitle: 'Live client websites delivering patient trust, fast mobile performance, and local search visibility.',
+    builtWorksSubtitle: 'Live client websites and e-commerce storefronts delivering customer trust, fast mobile performance, and seamless ordering.',
     builtWorks: [
       {
         title: 'Aparna Nursing Home',
@@ -564,6 +564,14 @@ export const DETAILED_SERVICES: Record<string, ServiceDetailData> = {
         metrics: ['4 Clinical Verticals', '24/7 Emergency Ready', 'Local Healthcare SEO'],
         techStack: ['WordPress CMS', 'Responsive UI', 'Local SEO', 'Booking UX'],
         mockupBadge: 'aparnanursinghome.in',
+      },
+      {
+        title: 'Taazafal',
+        category: 'E-Commerce Website',
+        description: 'High-speed WooCommerce fresh produce and cold-pressed juice storefront with Taaza Cuts subscriptions, wishlist/compare tools, and ₹299+ free delivery logic.',
+        metrics: ['6+ Catalog Lines', '₹800–₹2,000 Subscriptions', '₹299+ Free Delivery'],
+        techStack: ['WordPress', 'WooCommerce', 'Elementor', 'Hostinger CDN'],
+        mockupBadge: 'taazafal.com',
       },
     ],
     solutionsHeading: 'Web Solutions We Build Across Industries',
