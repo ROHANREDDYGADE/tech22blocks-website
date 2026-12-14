@@ -115,7 +115,7 @@ export default function AboutCertifications() {
               return (
                 <div
                   key={cert.id}
-                  className="relative rounded-2xl sm:rounded-3xl bg-[var(--canvas)] border border-[var(--border)] hover:border-[var(--accent)]/60 shadow-sm hover:shadow-xl z-10 transition-all duration-300 group"
+                  className="relative rounded-2xl sm:rounded-3xl bg-[var(--canvas)] border border-[var(--border)] shadow-sm z-10"
                 >
                   <div className="p-4 sm:p-8 flex flex-col justify-between h-full">
                     <div>

@@ -144,7 +144,7 @@ export default function Footer() {
           {/* Right: Authentic DPIIT #StartupIndia & MSME Recognition Marks (Original Official Colors on Transparent Background) */}
           <div className="flex items-center gap-4 sm:gap-7">
             {/* DPIIT #StartupIndia Official */}
-            <div className="relative h-10 w-32 sm:h-14 sm:w-44 transition-opacity hover:opacity-90">
+            <div className="relative h-10 w-32 sm:h-14 sm:w-44">
               <Image
                 src={getAssetUrl('/images/dpiit-official-transparent.png')}
                 alt="DPIIT #StartupIndia - Government of India Recognized"
@@ -157,7 +157,7 @@ export default function Footer() {
             <div className="h-8 sm:h-9 w-px bg-white/25" />
 
             {/* Ministry of MSME Official */}
-            <div className="relative h-10 w-28 sm:h-14 sm:w-36 transition-opacity hover:opacity-90">
+            <div className="relative h-10 w-28 sm:h-14 sm:w-36">
               <Image
                 src={getAssetUrl('/images/msme-black-transparent.png')}
                 alt="Ministry of MSME, Govt. of India Registered Enterprise"

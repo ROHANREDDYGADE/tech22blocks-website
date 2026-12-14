@@ -141,11 +141,11 @@ export default function TechMarquee() {
       <div className="hidden sm:block absolute right-0 top-0 bottom-0 w-16 sm:w-24 bg-gradient-to-l from-[var(--surface-elevated)] to-transparent z-10 pointer-events-none" />
 
       {/* Marquee Track */}
-      <div className="flex w-max space-x-3 sm:space-x-4 animate-marquee hover:[animation-play-state:paused]">
+      <div className="flex w-max space-x-3 sm:space-x-4 animate-marquee">
         {duplicatedItems.map((item, idx) => (
           <div
             key={`${item.name}-${idx}`}
-            className="flex items-center gap-2.5 sm:gap-3 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] shadow-sm hover:border-[var(--accent)] hover:shadow-md transition-all duration-200 cursor-pointer flex-shrink-0"
+            className="flex items-center gap-2.5 sm:gap-3 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] shadow-sm flex-shrink-0"
           >
             <div className="w-8 h-8 rounded-lg bg-[var(--surface-elevated)] flex items-center justify-center flex-shrink-0">
               {item.svg ? (
