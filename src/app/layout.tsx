@@ -64,6 +64,11 @@ export const metadata: Metadata = {
       },
     ],
   },
+  verification: {
+    other: {
+      'business-profile-verification': 'yIpVwc5vj_lbfnb-TjqWHf-qCdex1MaBDl9Xm10lGQU',
+    },
+  },
 };
 
 export default function RootLayout({
