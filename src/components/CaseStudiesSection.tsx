@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowLeft, ArrowRight, ArrowUpRight, MapPin } from 'lucide-react';
@@ -12,20 +12,93 @@ import { getAssetUrl } from '@/utils/assets';
 import { StaggeredText } from '@/components/design-system/KineticTypography';
 import { ClientLogoImage } from '@/components/portfolio/PortfolioShared';
 
+const AUTO_ADVANCE_MS = 4000;
+
 export default function CaseStudiesSection() {
   const [activeIndex, setActiveIndex] = useState<number>(0);
+  const [isHovered, setIsHovered] = useState<boolean>(false);
+  const [isInView, setIsInView] = useState<boolean>(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const remainingMsRef = useRef<number>(AUTO_ADVANCE_MS);
+  const startedAtRef = useRef<number | null>(null);
+
   const featuredStudies = HOME_FEATURED_CASE_STUDIES;
   const totalStudies = featuredStudies.length;
   const safeIndex = activeIndex % totalStudies;
   const activeStudy = featuredStudies[safeIndex] || featuredStudies[0];
   const activeCaseNumber = String(safeIndex + 1).padStart(2, '0');
 
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setPrefersReducedMotion(motionQuery.matches);
+    const onMotionChange = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
+    motionQuery.addEventListener('change', onMotionChange);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]) {
+          setIsInView(entries[0].isIntersecting);
+        }
+      },
+      { threshold: 0.12 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      observer.disconnect();
+      motionQuery.removeEventListener('change', onMotionChange);
+    };
+  }, []);
+
+  const isAutoAdvanceActive = isInView && !isHovered && !prefersReducedMotion;
+
+  useEffect(() => {
+    if (!isInView) {
+      remainingMsRef.current = AUTO_ADVANCE_MS;
+      startedAtRef.current = null;
+    }
+    if (!isAutoAdvanceActive) return;
+
+    const waitMs = Math.max(remainingMsRef.current, 120);
+    startedAtRef.current = Date.now();
+
+    const timer = window.setTimeout(() => {
+      remainingMsRef.current = AUTO_ADVANCE_MS;
+      startedAtRef.current = null;
+      setActiveIndex((prev) => (prev + 1) % totalStudies);
+    }, waitMs);
+
+    return () => {
+      window.clearTimeout(timer);
+      if (startedAtRef.current !== null) {
+        const elapsed = Date.now() - startedAtRef.current;
+        remainingMsRef.current = Math.max(0, remainingMsRef.current - elapsed);
+        startedAtRef.current = null;
+      }
+    };
+  }, [isAutoAdvanceActive, activeIndex, totalStudies]);
+
+  const handleSelect = (idx: number) => {
+    if (idx === safeIndex) return;
+    remainingMsRef.current = AUTO_ADVANCE_MS;
+    startedAtRef.current = null;
+    setActiveIndex(idx);
+  };
+
   const handleStep = (delta: number) => {
+    remainingMsRef.current = AUTO_ADVANCE_MS;
+    startedAtRef.current = null;
     setActiveIndex((prev) => (prev + delta + totalStudies) % totalStudies);
   };
 
   return (
     <section
+      ref={sectionRef}
       id="case-studies"
       className="relative py-7 sm:py-14 lg:py-16 bg-[var(--surface-elevated)] text-[var(--text-primary)] border-t border-[var(--border)] overflow-x-clip transition-colors duration-200"
       aria-labelledby="case-studies-heading"
@@ -53,65 +126,87 @@ export default function CaseStudiesSection() {
           </p>
         </div>
 
-        {/* 4-Category Featured Selector Strip */}
+        {/* Interactive Showcase Container (Pauses auto-advance only on desktop mouse hover) */}
         <div
-          className="grid grid-cols-2 md:grid-cols-4 gap-1.5 sm:gap-3 mb-3 sm:mb-6"
-          role="tablist"
-          aria-label="Select a client case study"
+          onPointerEnter={(e) => {
+            if (e.pointerType === 'mouse') setIsHovered(true);
+          }}
+          onPointerLeave={(e) => {
+            if (e.pointerType === 'mouse') setIsHovered(false);
+          }}
         >
-          {featuredStudies.map((study, idx) => {
-            const isActive = idx === safeIndex;
-            const slotNumber = String(idx + 1).padStart(2, '0');
-            return (
-              <button
-                key={study.slug}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => setActiveIndex(idx)}
-                className={`text-left px-2.5 py-2 sm:px-4 sm:py-3 rounded-xl sm:rounded-2xl border transition-all duration-200 cursor-pointer flex flex-col justify-between gap-1 ${
-                  isActive
-                    ? 'bg-[var(--surface)] border-[var(--accent)] shadow-md ring-1 ring-[var(--accent)]/25'
-                    : 'bg-[var(--canvas)]/70 border-[var(--border)] hover:border-[var(--accent)]/50 hover:bg-[var(--surface)]'
-                }`}
-              >
-                <div className="hidden sm:flex items-center justify-between gap-2 w-full">
-                  <span
-                    className={`text-[10px] font-mono font-bold uppercase tracking-wider ${
-                      isActive ? 'text-[var(--accent)]' : 'text-[var(--text-muted)]'
-                    }`}
-                  >
-                    Case {slotNumber}
-                  </span>
-                  <span
-                    className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${
-                      isActive ? 'bg-[var(--accent)]' : 'bg-[var(--border)]'
-                    }`}
-                  />
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <span
-                    className={`sm:hidden w-1.5 h-1.5 rounded-full flex-shrink-0 ${
-                      isActive ? 'bg-[var(--accent)]' : 'bg-[var(--text-muted)]/40'
-                    }`}
-                  />
-                  <span className="text-[11px] sm:text-sm font-extrabold font-display text-[var(--text-primary)] leading-tight sm:leading-snug">
-                    {study.client}
-                  </span>
-                </div>
-              </button>
-            );
-          })}
-        </div>
+          {/* 4-Category Featured Selector Strip */}
+          <div
+            className="grid grid-cols-2 md:grid-cols-4 gap-1.5 sm:gap-3 mb-3 sm:mb-6"
+            role="tablist"
+            aria-label="Select a client case study"
+          >
+            {featuredStudies.map((study, idx) => {
+              const isActive = idx === safeIndex;
+              const slotNumber = String(idx + 1).padStart(2, '0');
+              return (
+                <button
+                  key={study.slug}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => handleSelect(idx)}
+                  className={`relative overflow-hidden text-left px-2.5 py-2 sm:px-4 sm:py-3 rounded-xl sm:rounded-2xl border transition-all duration-200 cursor-pointer flex flex-col justify-between gap-1 ${
+                    isActive
+                      ? 'bg-[var(--surface)] border-[var(--accent)] shadow-md ring-1 ring-[var(--accent)]/25'
+                      : 'bg-[var(--canvas)]/70 border-[var(--border)] hover:border-[var(--accent)]/50 hover:bg-[var(--surface)]'
+                  }`}
+                >
+                  <div className="hidden sm:flex items-center justify-between gap-2 w-full">
+                    <span
+                      className={`text-[10px] font-mono font-bold uppercase tracking-wider ${
+                        isActive ? 'text-[var(--accent)]' : 'text-[var(--text-muted)]'
+                      }`}
+                    >
+                      Case {slotNumber}
+                    </span>
+                    <span
+                      className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${
+                        isActive ? 'bg-[var(--accent)]' : 'bg-[var(--border)]'
+                      }`}
+                    />
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <span
+                      className={`sm:hidden w-1.5 h-1.5 rounded-full flex-shrink-0 ${
+                        isActive ? 'bg-[var(--accent)]' : 'bg-[var(--text-muted)]/40'
+                      }`}
+                    />
+                    <span className="text-[11px] sm:text-sm font-extrabold font-display text-[var(--text-primary)] leading-tight sm:leading-snug">
+                      {study.client}
+                    </span>
+                  </div>
+                  {isActive && isInView && !prefersReducedMotion && (
+                    <span
+                      key={`progress-${activeStudy.slug}`}
+                      aria-hidden="true"
+                      className="absolute bottom-0 left-0 right-0 h-[2px] bg-[var(--accent)] origin-left pointer-events-none"
+                      style={{
+                        animation: `cs-pill-progress ${AUTO_ADVANCE_MS}ms linear forwards`,
+                        animationPlayState: isHovered ? 'paused' : 'running',
+                      }}
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
 
-        {/* Active Horizontal Case Study Card (Left Content + Seamless Right Visual) */}
-        <article
-          key={activeStudy.slug}
-          role="tabpanel"
-          aria-label={`${activeStudy.client} case study preview`}
-          className="bg-[var(--surface)] rounded-2xl sm:rounded-[var(--radius-shell)] overflow-hidden border border-[var(--border)] shadow-[0_-10px_28px_rgba(0,0,0,0.22),0_18px_36px_rgba(0,0,0,0.18)] transition-all duration-300"
-        >
-          <div className="grid grid-cols-1 md:grid-cols-12 items-stretch">
+          {/* Active Horizontal Case Study Card (Left Content + Seamless Right Visual) */}
+          <article
+            role="tabpanel"
+            aria-label={`${activeStudy.client} case study preview`}
+            className="bg-[var(--surface)] rounded-2xl sm:rounded-[var(--radius-shell)] overflow-hidden border border-[var(--border)] shadow-[0_-10px_28px_rgba(0,0,0,0.22),0_18px_36px_rgba(0,0,0,0.18)] transition-all duration-300"
+          >
+            <div
+              key={activeStudy.slug}
+              className="grid grid-cols-1 md:grid-cols-12 items-stretch animate-[cs-card-fade_0.3s_ease-out]"
+            >
             {/* Right Visual Panel on Tablet/Desktop (Top on Mobile, Exact Live Left-Side Slate Fade) */}
             <Link
               href={`/portfolio/${activeStudy.slug}/`}
@@ -239,7 +334,8 @@ export default function CaseStudiesSection() {
               </div>
             </div>
           </div>
-        </article>
+          </article>
+        </div>
 
         {/* Explore Full Portfolio CTA */}
         <div className="mt-4 sm:mt-8 flex justify-center">

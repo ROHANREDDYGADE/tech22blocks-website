@@ -2222,3 +2222,22 @@ circle.art-draw { stroke-dasharray: 113; stroke-dashoffset: 6; animation: svDraw
     background-size: auto 14px;
   }
 }
+
+/* Case Studies Pill Progress & Smooth Slide Fade */
+@keyframes cs-pill-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes cs-card-fade {
+  from {
+    opacity: 0.78;
+  }
+  to {
+    opacity: 1;
+  }
+}
