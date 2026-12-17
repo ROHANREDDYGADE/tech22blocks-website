@@ -21,7 +21,7 @@ import { getAssetUrl } from '@/utils/assets';
 export const metadata: Metadata = {
   title: 'Our Products — Internal R&D Initiatives & VoiSage AI | Tech22Blocks',
   description:
-    'Explore proprietary products built by Tech22Blocks Labs, including VoiSage AI (https://voisage.in/), engineered to screen unknown calls and protect executive focus.',
+    'Explore proprietary products built by Tech22Blocks Labs, featuring VoiSage AI — now live on Google Play (https://play.google.com/store/apps/details?id=com.voisageai.app) and https://voisage.in/.',
 };
 
 const PHILOSOPHY_PILLARS = [
@@ -77,7 +77,7 @@ export default function ProductsPage() {
               </h1>
 
               <p className="text-sm sm:text-lg lg:text-xl text-[var(--text-muted)] font-normal leading-relaxed">
-                When we encounter deep daily operational frustrations, we build technology to solve them. Here is a look at what our engineering team is actively building.
+                When we encounter daily operational frustrations, we engineer software to solve them. Explore VoiSage AI — built in-house and now live on Google Play — alongside our next R&amp;D release.
               </p>
 
               {/* Quick Navigation Actions */}
@@ -98,6 +98,15 @@ export default function ProductsPage() {
                   <Globe className="w-4 h-4 text-[var(--accent)]" />
                   <span>voisage.in</span>
                   <ExternalLink className="w-3.5 h-3.5 text-[var(--text-muted)]" />
+                </a>
+                <a
+                  href="https://play.google.com/store/apps/details?id=com.voisageai.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 hover:border-emerald-400 transition-all inline-flex items-center justify-center gap-2"
+                >
+                  <span>Google Play</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
             </div>
@@ -143,7 +152,16 @@ export default function ProductsPage() {
               >
                 voisage.in
               </a>{' '}
-              directly and explore its live call assistant, features, and early access.
+              or get the launched Android app on{' '}
+              <a
+                href="https://play.google.com/store/apps/details?id=com.voisageai.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-emerald-700 dark:text-emerald-400 font-semibold hover:underline"
+              >
+                Google Play
+              </a>
+              .
             </p>
           </div>
 
@@ -178,10 +196,16 @@ export default function ProductsPage() {
                   <span className="px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider backdrop-blur-md bg-white/10 text-white border border-white/20">
                     Product 01
                   </span>
-                  <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[11px] sm:text-xs font-mono font-semibold backdrop-blur-md bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                  <a
+                    href="https://play.google.com/store/apps/details?id=com.voisageai.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="pointer-events-auto inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[11px] sm:text-xs font-mono font-semibold backdrop-blur-md bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 border border-emerald-400/35 transition-colors"
+                  >
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                    Flagship AI
-                  </span>
+                    <span>Google Play Live</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
                 </div>
 
                 {/* Official Site Visual Pill */}

@@ -16,7 +16,7 @@
 - [Home](https://tech22blocks.in/): Overview of engineering capabilities, selected client case studies, industries served, delivery process, and technology stack.
 - [About Us](https://tech22blocks.in/about/): Company story, father-and-son founding mission, DPIIT & MSME verification, leadership team, and engineering principles.
 - [All Services](https://tech22blocks.in/services/): Complete directory of 7 core digital and enterprise software engineering services.
-- [Our Products](https://tech22blocks.in/products/): In-house software products incubated by Tech22Blocks, featuring VoiSage AI.
+- [Our Products](https://tech22blocks.in/products/): In-house software products engineered by Tech22Blocks, featuring VoiSage AI (now live on Google Play).
 - [Portfolio](https://tech22blocks.in/portfolio/): Verified client case studies across websites, e-commerce, mobile apps, technical SEO, brand trust, and AI GEO.
 - [Blogs](https://tech22blocks.in/blogs/): Founder essays and strategic perspectives on software craft, AI engineering, and digital distribution.
 - [News & Letters](https://tech22blocks.in/news-events/): Annual shareholder/partner letters, DPIIT & MSME milestones, and product launch notices.
@@ -24,7 +24,7 @@
 
 ## Proprietary Software Product
 
-- **VoiSage AI** ([https://voisage.in/](https://voisage.in/)): Autonomous voice intelligence assistant that answers unknown incoming phone calls in real time, filters spam, verifies caller intent, and dispatches instant executive briefs to WhatsApp and mobile dashboards.
+- **VoiSage AI** ([https://voisage.in/](https://voisage.in/) | [Google Play](https://play.google.com/store/apps/details?id=com.voisageai.app)): Autonomous voice intelligence assistant — launched live on Google Play — that answers unknown incoming phone calls in real time, filters spam, verifies caller intent, and dispatches instant executive briefs to WhatsApp and mobile dashboards.
 
 ## Engineering & Digital Services
 

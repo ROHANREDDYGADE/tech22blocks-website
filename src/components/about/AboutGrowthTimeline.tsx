@@ -24,7 +24,7 @@ const MILESTONES: Milestone[] = [
     quarter: 'Q2',
     title: 'Architecture & Prototyping of VoiSage AI',
     badge: 'Proprietary R&D',
-    description: 'Began research & engineering on our flagship proprietary AI platform, VoiSage AI — an autonomous voice agent designed to screen unknown calls, filter spam, and protect executive focus.',
+    description: 'Began research & engineering on our flagship proprietary AI platform, VoiSage AI — an autonomous voice agent built to screen unknown calls, filter spam, and protect executive focus (now launched live on Google Play).',
   },
   {
     year: '2025',
@@ -44,9 +44,9 @@ const MILESTONES: Milestone[] = [
   {
     year: '2026',
     quarter: 'Ongoing',
-    title: 'Multi-Cloud Deployments & Enterprise Scale',
-    badge: 'Expansion',
-    description: 'Scaling custom software client deliveries with sprint-based predictability, sub-100ms edge response standards, and 24/7 post-launch SLA reliability.',
+    title: 'VoiSage AI Play Store Launch & Enterprise Scale',
+    badge: 'Shipped Live',
+    description: 'Launched VoiSage AI live on Google Play while scaling custom software client deliveries with sprint-based predictability, sub-100ms edge response standards, and 24/7 post-launch reliability.',
   },
 ];
 

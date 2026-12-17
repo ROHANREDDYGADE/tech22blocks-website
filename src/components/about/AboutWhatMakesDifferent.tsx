@@ -31,7 +31,7 @@ export default function AboutWhatMakesDifferent() {
       idx: '03',
       title: 'Dual Product & Client Craft',
       icon: Layers,
-      desc: 'We develop our own software products like VoiSage AI firsthand, so our client architectures reflect battle-tested production reality.',
+      desc: 'We build and ship live software products like VoiSage AI (now on Google Play), so our client architectures reflect real production standards.',
       tint: 'from-indigo-500/10 to-transparent',
     },
     {

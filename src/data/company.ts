@@ -251,7 +251,7 @@ export const COMPANY = {
   product: {
     name: "VoiSage AI",
     badge: "In-House Innovation",
-    status: "Under Active Development",
+    status: "Live on Google Play",
     tagline: "Autonomous Voice Intelligence for Unknown Incoming Calls",
     headline: "An intelligent voice assistant that screens unknown callers in real-time.",
     subheadline: "Built by Tech22Blocks to protect executive focus, eliminate spam, and ensure critical business inquiries are never missed.",
@@ -288,7 +288,7 @@ export const COMPANY = {
       textToSpeech: "Natural neural TTS with human-like prosody, fluid cadence, and interruption handling",
       infrastructure: "Cloud-native microservices with end-to-end encrypted audio and data sovereignty compliance"
     },
-    cta: "Interested in early access or enterprise deployment? Contact our team."
+    cta: "VoiSage AI is live on Google Play. Interested in enterprise deployment? Contact our team."
   },
 
   newsAndEvents: [
@@ -326,21 +326,21 @@ export const COMPANY = {
       audiences: ["Clients & Partners", "Public & Media", "Stakeholders & Investors", "Employees & Team"],
       issuedBy: "VoiSage AI Product Division — RRK Software Technologies Private Limited (Tech22Blocks)",
       title: "Launching VoiSage AI: Your AI Call Assistant — Let AI Handle Your Unknown Calls",
-      summary: "Tech22Blocks launches VoiSage AI, our intelligent AI call assistant that answers unknown calls in real time, holds natural conversations, captures live transcripts and recordings, and builds call summaries with caller memory — releasing on Google Play with Early Access at Voisage.in.",
+      summary: "Tech22Blocks launches VoiSage AI, our intelligent AI call assistant built in-house and now live on Google Play — answering unknown calls in real time, capturing live transcripts and recordings, and building call summaries with caller memory.",
       keyTakeaways: [
         "AI Answers Unknown Calls",
         "Real-Time Conversation",
         "Live Transcription & Recording",
         "Call Summary & Caller Memory",
-        "Google Play & Voisage.in Early Access"
+        "Live on Google Play"
       ],
       actionLink: { href: "https://voisage.in/", label: "Explore VoiSage AI" },
-      externalLink: { href: "https://voisage.in/contact/", label: "Join Early Access at Voisage.in" },
+      externalLink: { href: "https://play.google.com/store/apps/details?id=com.voisageai.app", label: "Get it on Google Play" },
       content: [
-        "Tech22Blocks (RRK Software Technologies Private Limited) formally announces the official product launch of VoiSage AI — Your AI Call Assistant built to let AI handle your unknown incoming calls seamlessly.",
+        "Tech22Blocks (RRK Software Technologies Private Limited) formally announces that VoiSage AI — Your AI Call Assistant built to let AI handle unknown incoming calls seamlessly — has completed production release and is now live.",
         "When an unfamiliar number rings, VoiSage AI answers automatically in real time (\"Hello, this is the caller's AI assistant. May I know the purpose of your call?\"), verifying caller intent while giving users live controls to View Live Transcript or Take Over Call whenever needed.",
         "Core launch capabilities include AI Answers Unknown Calls, Real-Time Conversation, Live Transcription & Recording, and structured Call Summary & Caller Memory.",
-        "VoiSage AI is releasing for Android on Google Play, with early access registration open now at https://voisage.in/contact/."
+        "VoiSage AI has officially launched for Android and is available to download now on Google Play (https://play.google.com/store/apps/details?id=com.voisageai.app), with full details at https://voisage.in/."
       ],
       pdfAvailable: false
     },
@@ -352,17 +352,18 @@ export const COMPANY = {
       audiences: ["Clients & Partners", "Public & Media", "Employees & Team"],
       issuedBy: "VoiSage AI Engineering & Product Division",
       title: "Tech22Blocks Initiates Development of In-House AI Call Assistant for Unknown Calls",
-      summary: "Official R&D notice announcing VoiSage AI, our proprietary conversational voice assistant built to screen unknown callers in real time and protect executive focus.",
+      summary: "R&D announcement introducing VoiSage AI, our proprietary conversational voice assistant — since completed and launched live on Google Play to screen unknown callers in real time.",
       keyTakeaways: [
         "Sub-600ms Voice Screening",
         "Real-Time Intent Classification",
         "Instant Executive Briefings"
       ],
       actionLink: { href: "https://voisage.in/", label: "Explore VoiSage AI" },
+      externalLink: { href: "https://play.google.com/store/apps/details?id=com.voisageai.app", label: "Live on Google Play" },
       content: [
-        "Tech22Blocks announces active development of its flagship proprietary product initiative: VoiSage AI — an intelligent AI Call Assistant designed specifically for unknown incoming phone calls.",
+        "In August 2026, Tech22Blocks initiated engineering on its flagship proprietary product initiative: VoiSage AI — an intelligent AI Call Assistant designed specifically for unknown incoming phone calls.",
         "Founders, executives, and business owners regularly lose deep work hours deciding whether unsolicited incoming rings are spam interruptions or genuine high-value commercial leads.",
-        "Built in-house by our applied AI engineering team, VoiSage AI answers unknown calls naturally in real time, verifies caller intent, filters automated spam, and immediately delivers structured actionable transcripts via WhatsApp and webhook dashboards."
+        "Built in-house by our applied AI engineering team, VoiSage AI answers unknown calls naturally in real time, verifies caller intent, filters automated spam, and immediately delivers structured actionable transcripts via WhatsApp and webhook dashboards. This R&D initiative has since graduated to full production and launched live on Google Play."
       ],
       pdfAvailable: false
     },

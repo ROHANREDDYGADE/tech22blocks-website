@@ -28,6 +28,7 @@ import { StaggeredText } from '@/components/design-system/KineticTypography';
 import FinalCTA from '@/components/FinalCTA';
 
 const VOISAGE_URL = 'https://voisage.in/';
+const VOISAGE_PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.voisageai.app';
 
 const WAVE_HEIGHTS = [
   10, 40, 24, 30, 32, 15, 24, 11, 10, 13, 16, 26, 10, 36, 24, 34, 39, 19, 42, 17, 33, 25, 19, 21,
@@ -360,7 +361,7 @@ const VOISAGE_REAL_FAQS = [
   {
     question: 'Will it work with my phone and SIM?',
     answer:
-      'Call protection uses Android call screening and carrier forwarding on compatible devices and SIM carriers. The native iOS application is under development (coming soon).',
+      'Call protection is live now on Google Play for Android using call screening and carrier forwarding on compatible devices and SIM carriers. The native iOS application is coming soon.',
   },
   {
     question: 'Which languages does VoiSage AI support?',
@@ -477,9 +478,14 @@ export default function VoiSageProductPage() {
                 </a>
               </div>
 
-              {/* Google Play & App Store Coming Soon Badges (From voisage.in) */}
-              <div className="pt-1 sm:pt-2 flex flex-wrap gap-2.5 sm:gap-3" aria-label="Mobile apps coming soon">
-                <div className="flex-1 sm:flex-initial inline-flex items-center gap-2.5 sm:gap-3 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-[var(--canvas)] border border-[var(--border)] shadow-sm min-w-[140px] sm:min-w-[155px]">
+              {/* Google Play Live & App Store Badges */}
+              <div className="pt-1 sm:pt-2 flex flex-wrap gap-2.5 sm:gap-3" aria-label="Mobile app availability">
+                <a
+                  href={VOISAGE_PLAY_STORE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 sm:flex-initial inline-flex items-center gap-2.5 sm:gap-3 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-[var(--canvas)] border border-emerald-500/40 hover:border-emerald-400 shadow-sm transition-colors min-w-[140px] sm:min-w-[155px]"
+                >
                   <svg viewBox="0 0 24 26" width="22" height="24" aria-hidden="true">
                     <path fill="#36D08D" d="M2 1 15 13 2 25Z" />
                     <path fill="#3DAAFF" d="M2 1 19 10 15 13Z" />
@@ -488,9 +494,9 @@ export default function VoiSageProductPage() {
                   </svg>
                   <span className="leading-tight">
                     <strong className="block text-xs font-bold text-[var(--text-primary)]">Google Play</strong>
-                    <small className="block text-[10px] text-[var(--text-muted)]">Coming soon</small>
+                    <small className="block text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">Live on Android</small>
                   </span>
-                </div>
+                </a>
 
                 <div className="flex-1 sm:flex-initial inline-flex items-center gap-2.5 sm:gap-3 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-[var(--canvas)] border border-[var(--border)] shadow-sm min-w-[140px] sm:min-w-[155px]">
                   <svg viewBox="0 0 24 28" width="21" height="24" className="fill-current text-[var(--text-primary)]" aria-hidden="true">
@@ -1145,11 +1151,20 @@ export default function VoiSageProductPage() {
                 Explore VoiSage AI Live at <span className="text-sky-400">voisage.in</span>
               </h2>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Visit the official VoiSage AI website to preview audio conversations, join early access, or connect with our Tech22Blocks team for custom SIP/CRM enterprise rollouts.
+                Download VoiSage AI on Google Play, preview audio conversations on the official site, or connect with our Tech22Blocks team for custom SIP/CRM enterprise rollouts.
               </p>
             </div>
 
             <div className="flex flex-col sm:flex-row flex-wrap w-full lg:w-auto items-stretch sm:items-center gap-2.5 sm:gap-3 relative z-10 flex-shrink-0">
+              <a
+                href={VOISAGE_PLAY_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold transition-all shadow-lg inline-flex items-center justify-center gap-2"
+              >
+                <span>Get it on Google Play</span>
+                <ExternalLink className="w-4 h-4" />
+              </a>
               <a
                 href={VOISAGE_URL}
                 target="_blank"

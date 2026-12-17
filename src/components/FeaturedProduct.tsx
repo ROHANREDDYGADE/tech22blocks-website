@@ -40,7 +40,7 @@ export default function FeaturedProduct() {
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0a85b1]/20 border border-[#0a85b1]/40">
               <span className="text-xs font-bold text-sky-300">{product.name}</span>
               <span className="text-sky-600">&bull;</span>
-              <span className="text-[11px] text-sky-400 font-medium">Under Active Development</span>
+              <span className="text-[11px] text-sky-400 font-medium">{product.status}</span>
             </div>
 
             <h2

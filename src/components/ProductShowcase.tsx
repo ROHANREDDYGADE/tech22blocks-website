@@ -74,7 +74,7 @@ export default function ProductShowcase() {
             <div className="pt-4 sm:pt-6">
               <div className="p-4 sm:p-5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
-                  <p className="text-sm font-semibold text-[var(--text-primary)]">Interested in early access or enterprise deployment?</p>
+                  <p className="text-sm font-semibold text-[var(--text-primary)]">VoiSage AI is live on Google Play. Interested in enterprise deployment?</p>
                   <p className="text-xs text-[var(--text-muted)] mt-0.5">Connect directly with our engineering team.</p>
                 </div>
                 <Link

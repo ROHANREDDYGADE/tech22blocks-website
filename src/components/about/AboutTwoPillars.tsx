@@ -46,7 +46,7 @@ export default function AboutTwoPillars() {
               </div>
 
               <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed font-normal">
-                We develop and operate our own software products, confronting real engineering challenges firsthand. Our featured product, <strong className="text-[var(--text-primary)] font-semibold">VoiSage AI</strong>, is an autonomous voice assistant designed to screen unknown incoming calls and protect executive attention.
+                We develop and operate our own software products, confronting real engineering challenges firsthand. Our flagship product, <strong className="text-[var(--text-primary)] font-semibold">VoiSage AI</strong>, has launched live on Google Play to screen unknown incoming calls and protect executive attention.
               </p>
 
               <div className="space-y-1.5 sm:space-y-2 pt-2 border-t border-[var(--border)]">

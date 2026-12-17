@@ -213,7 +213,7 @@ export const DETAILED_SERVICES: Record<string, ServiceDetailData> = {
         title: 'VoiSage AI Mobile Companion',
         category: 'Voice AI · Mobile Product',
         description: 'Proprietary autonomous voice screener handling unknown incoming calls with real-time intent classification and instant executive summaries.',
-        metrics: ['Sub-600ms Voice Latency', 'Real-Time Intent AI', 'voisage.in Live'],
+        metrics: ['Sub-600ms Voice Latency', 'Real-Time Intent AI', 'Live on Google Play'],
         techStack: ['WebRTC', 'SIP Audio', 'Streaming STT', 'Neural TTS'],
         mockupBadge: 'VoiSage AI Companion',
       },

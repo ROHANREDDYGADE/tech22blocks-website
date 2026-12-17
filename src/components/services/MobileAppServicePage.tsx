@@ -1067,8 +1067,8 @@ self.addEventListener('fetch', (event) => {
                     <div className="text-[10px] text-[var(--text-muted)]">Call Screening</div>
                   </div>
                   <div>
-                    <div className="text-sm sm:text-base font-extrabold font-mono text-emerald-700 dark:text-emerald-400">Live R&amp;D</div>
-                    <div className="text-[10px] text-[var(--text-muted)]">voisage.in</div>
+                    <div className="text-sm sm:text-base font-extrabold font-mono text-emerald-700 dark:text-emerald-400">Play Store</div>
+                    <div className="text-[10px] text-[var(--text-muted)]">Live on Android</div>
                   </div>
                 </div>
               </div>
@@ -1083,14 +1083,24 @@ self.addEventListener('fetch', (event) => {
                   <span>Explore VoiSage AI Product</span>
                   <ChevronRight className="w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
                 </a>
-                <a
-                  href="https://voisage.in/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs font-mono font-semibold text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors"
-                >
-                  voisage.in ↗
-                </a>
+                <div className="flex items-center gap-3 text-xs font-mono font-semibold">
+                  <a
+                    href="https://voisage.in/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors"
+                  >
+                    voisage.in ↗
+                  </a>
+                  <a
+                    href="https://play.google.com/store/apps/details?id=com.voisageai.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-emerald-700 dark:text-emerald-400 hover:underline"
+                  >
+                    Play Store ↗
+                  </a>
+                </div>
               </div>
             </div>
 
