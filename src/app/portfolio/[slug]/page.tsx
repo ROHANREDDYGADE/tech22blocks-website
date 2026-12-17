@@ -79,7 +79,7 @@ export default function PortfolioCaseDetailPage({ params }: PageProps) {
         <StarWatermark size={620} position="top-right" variant="blue" opacity={0.03} rotate={15} />
         <div
           aria-hidden="true"
-          className="hidden sm:block absolute top-1/4 left-1/4 w-[480px] h-[360px] bg-[var(--accent)]/[0.07] rounded-full blur-[140px] pointer-events-none transform-gpu"
+          className="hidden sm:block absolute top-1/4 left-1/4 w-[480px] h-[360px] ambient-glow rounded-full pointer-events-none"
         />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-5 sm:space-y-8">

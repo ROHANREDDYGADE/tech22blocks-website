@@ -4,7 +4,6 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { COMPANY } from '@/data/company';
 import { ThemeProvider } from '@/context/ThemeContext';
-import TabFaviconSpinner from '@/components/TabFaviconSpinner';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -146,7 +145,6 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen flex flex-col font-sans bg-[var(--canvas)] text-[var(--text-primary)] antialiased selection:bg-sky-500/25 transition-colors duration-200">
         <ThemeProvider>
-          <TabFaviconSpinner />
           <Navbar />
           <main className="flex-1">
             {children}

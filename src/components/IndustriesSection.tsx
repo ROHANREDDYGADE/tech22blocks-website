@@ -127,11 +127,11 @@ export default function IndustriesSection() {
       {/* Background Volumetric Flares */}
       <div 
         aria-hidden="true" 
-        className="hidden sm:block absolute top-1/3 -left-40 w-[600px] h-[600px] bg-[var(--accent)]/[0.04] rounded-full blur-[140px] pointer-events-none transform-gpu" 
+        className="hidden sm:block absolute top-1/3 -left-40 w-[600px] h-[600px] ambient-glow rounded-full pointer-events-none" 
       />
       <div 
         aria-hidden="true" 
-        className="hidden sm:block absolute bottom-10 right-0 w-[500px] h-[500px] bg-sky-500/[0.04] rounded-full blur-[140px] pointer-events-none transform-gpu" 
+        className="hidden sm:block absolute bottom-10 right-0 w-[500px] h-[500px] ambient-glow rounded-full pointer-events-none" 
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -208,7 +208,7 @@ export default function IndustriesSection() {
 
                 {/* Top Number Pill */}
                 <div className="absolute top-4 left-4 z-20">
-                  <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-md text-white border border-white/20 inline-flex items-center gap-1 shadow-sm">
+                  <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-full bg-slate-950/80 text-white border border-white/20 inline-flex items-center gap-1 shadow-sm">
                     <span>{ind.num}</span>
                     {isOpen && <span className="text-slate-400 font-normal">/ 08</span>}
                   </span>
@@ -222,7 +222,7 @@ export default function IndustriesSection() {
                     <div className="flex justify-center pb-2">
                       <span 
                         style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
-                        className="font-bold text-sm text-white tracking-wider px-2 py-3 rounded-full bg-black/40 backdrop-blur-md border border-white/20 whitespace-nowrap"
+                        className="font-bold text-sm text-white tracking-wider px-2 py-3 rounded-full bg-slate-950/75 border border-white/20 whitespace-nowrap"
                       >
                         {ind.title}
                       </span>
@@ -243,7 +243,7 @@ export default function IndustriesSection() {
                         {ind.deliverables.map((item) => (
                           <span
                             key={item}
-                            className="px-2.5 py-1 rounded-md bg-white/10 backdrop-blur-sm border border-white/15 text-[11px] font-mono text-sky-100"
+                            className="px-2.5 py-1 rounded-md bg-white/15 border border-white/15 text-[11px] font-mono text-sky-100"
                           >
                             {item}
                           </span>
@@ -289,7 +289,7 @@ export default function IndustriesSection() {
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/70 to-transparent" />
 
               <div className="relative z-10 flex items-center justify-between">
-                <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-md text-white border border-white/20">
+                <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-full bg-slate-950/80 text-white border border-white/20">
                   {ind.num} <span className="text-slate-400 font-normal">/ 08</span>
                 </span>
               </div>

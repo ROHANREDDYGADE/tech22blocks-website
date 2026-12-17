@@ -41,7 +41,6 @@ export default function StarEmblem({
         fill
         sizes={typeof size === 'number' ? `${size}px` : '300px'}
         className="object-contain"
-        priority={typeof size === 'number' && size > 300}
       />
     </div>
   );

@@ -346,7 +346,7 @@ export default function TechnologiesSection() {
       {/* Background Volumetric Glows */}
       <div 
         aria-hidden="true" 
-        className="hidden sm:block absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-[var(--accent)]/[0.04] rounded-full blur-[140px] pointer-events-none transform-gpu" 
+        className="hidden sm:block absolute top-1/3 left-1/4 w-[500px] h-[500px] ambient-glow rounded-full pointer-events-none" 
       />
 
       {/* Main Content */}

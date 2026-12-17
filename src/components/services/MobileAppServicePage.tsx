@@ -1370,7 +1370,7 @@ self.addEventListener('fetch', (event) => {
             <div className="lg:col-span-5 flex flex-col items-center justify-center">
               <div className="relative w-full max-w-[230px] sm:max-w-[380px] aspect-square">
                 <Image
-                  src={getAssetUrl('images/svss/sv-teche.png')}
+                  src={getAssetUrl('images/svss/sv-teche.webp')}
                   alt="Why Choose Us for Mobile App Development"
                   fill
                   className="object-contain"

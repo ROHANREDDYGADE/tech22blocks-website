@@ -22,7 +22,7 @@ export default function PortfolioPage() {
       {/* Hero Banner matching Tech22Blocks Design Language */}
       <section className="relative pt-24 pb-8 sm:pt-28 sm:pb-20 lg:py-28 bg-[var(--surface)] text-[var(--text-primary)] overflow-hidden border-b border-[var(--border)] transition-colors duration-200">
         <StarWatermark size={650} position="top-right" variant="blue" opacity={0.03} rotate={15} />
-        <div className="hidden sm:block absolute top-1/4 left-1/4 w-[500px] h-[400px] bg-[var(--accent)]/[0.07] rounded-full blur-[140px] pointer-events-none transform-gpu" />
+        <div className="hidden sm:block absolute top-1/4 left-1/4 w-[500px] h-[400px] ambient-glow rounded-full pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-12 items-center">

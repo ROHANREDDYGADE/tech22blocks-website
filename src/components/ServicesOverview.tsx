@@ -263,7 +263,7 @@ export default function ServicesOverview() {
       aria-labelledby="services-heading"
     >
       {/* Ambient Radial Vignette */}
-      <div className="hidden sm:block absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[450px] bg-[var(--accent)]/[0.05] rounded-full blur-[140px] pointer-events-none" />
+      <div className="hidden sm:block absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[450px] ambient-glow rounded-full pointer-events-none" />
 
       {/* Main Content */}
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">

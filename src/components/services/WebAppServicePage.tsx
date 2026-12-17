@@ -667,7 +667,7 @@ export default function WebAppServicePage() {
       {/* ========================================================================= */}
       <section className="relative pt-24 pb-8 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24 border-b border-[var(--border)] bg-[var(--surface)] overflow-hidden transition-colors duration-200">
         <StarWatermark size={680} position="top-right" variant="blue" opacity={0.03} rotate={15} />
-        <div className="hidden sm:block absolute top-1/4 left-1/4 w-[500px] h-[400px] bg-[var(--accent)]/[0.06] rounded-full blur-[140px] pointer-events-none transform-gpu" />
+        <div className="hidden sm:block absolute top-1/4 left-1/4 w-[500px] h-[400px] ambient-glow rounded-full pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Breadcrumb */}

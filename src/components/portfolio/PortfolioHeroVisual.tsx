@@ -18,7 +18,7 @@ export default function PortfolioHeroVisual() {
         {/* Floating 3D Animated Portfolio Illustration */}
         <div className="relative w-full h-full transform-gpu transition-transform duration-700 hover:scale-105 animate-[float_6s_ease-in-out_infinite]">
           <Image
-            src={getAssetUrl('/images/portfolio-hero-3d.png')}
+            src={getAssetUrl('/images/portfolio-hero-3d.webp')}
             alt="Shipped Healthcare Platforms, FinTech Mobile Apps & SEO Growth Systems"
             fill
             sizes="(max-width: 768px) 100vw, 480px"

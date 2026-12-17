@@ -430,7 +430,7 @@ export default function VoiSageProductPage() {
       {/* ========================================================================= */}
       <section className="relative bg-[var(--surface)] text-[var(--text-primary)] pt-24 pb-8 sm:pt-32 sm:pb-24 lg:pt-36 border-b border-[var(--border)] overflow-hidden transition-colors duration-200">
         <StarWatermark size={650} position="top-right" variant="blue" opacity={0.03} rotate={15} />
-        <div className="hidden sm:block absolute top-1/4 left-1/4 w-[520px] h-[420px] bg-[var(--accent)]/[0.06] rounded-full blur-[140px] pointer-events-none transform-gpu" />
+        <div className="hidden sm:block absolute top-1/4 left-1/4 w-[520px] h-[420px] ambient-glow rounded-full pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-12 lg:gap-10 items-center">
@@ -521,7 +521,10 @@ export default function VoiSageProductPage() {
               {/* Soft Ambient Aura behind Phone */}
               <div
                 aria-hidden="true"
-                className="absolute w-[260px] sm:w-[320px] h-[340px] sm:h-[420px] bg-[#087bff]/15 rounded-full blur-[90px] pointer-events-none"
+                className="absolute w-[260px] sm:w-[320px] h-[340px] sm:h-[420px] rounded-full pointer-events-none"
+                style={{
+                  background: 'radial-gradient(circle, rgba(8,123,255,0.22) 0%, transparent 70%)',
+                }}
               />
 
               <div className="relative flex items-center justify-center">

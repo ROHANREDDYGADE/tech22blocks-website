@@ -27,7 +27,7 @@ export default function FinalCTA({
       {/* Background Volumetric Glow & Signature Star Watermark */}
       <div
         aria-hidden="true"
-        className="hidden sm:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-[var(--accent)]/[0.04] rounded-full blur-[140px] pointer-events-none transform-gpu"
+        className="hidden sm:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] ambient-glow rounded-full pointer-events-none"
       />
 
       <StarWatermark size={720} position="center" variant="blue" opacity={0.03} rotate={-10} />

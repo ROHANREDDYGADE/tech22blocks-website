@@ -30,7 +30,7 @@ export function StaggeredText({
   const words = text.split(' ');
 
   return (
-    <span className={`inline ${interactiveHover ? 'kinetic-letter-group' : ''} ${className}`}>
+    <span className={`inline ${interactiveHover ? 'kinetic-letter-group' : ''} ${isShimmer ? 'drop-shadow-[0_0_12px_rgba(56,189,248,0.38)]' : ''} ${className}`}>
       {words.map((word, wordIdx) => {
         return (
           <span key={wordIdx} className="inline-block whitespace-nowrap">
@@ -43,7 +43,7 @@ export function StaggeredText({
                 <span
                   key={charIdx}
                   className={`inline-block animate-letter-appear ${interactiveHover ? 'kinetic-letter' : ''} cursor-default select-none ${
-                    isShimmer ? 'animate-text-shimmer drop-shadow-[0_0_20px_rgba(56,189,248,0.7)] font-bold' : ''
+                    isShimmer ? 'animate-text-shimmer font-bold' : ''
                   } ${letterClassName}`}
                   style={{
                     animationDelay: `${delay}ms`,

@@ -74,16 +74,16 @@ export const PORTFOLIO_CASE_STUDIES: PortfolioCaseStudy[] = [
     logoLight: '/images/clients/aparna-logo.png',
     logoDark: '/images/clients/aparna-logo.png',
     logoNeedsLightPill: true,
-    coverImage: '/images/clients/aparna-clinic-hero.png',
-    secondaryImage: '/images/clients/aparna-care.png',
+    coverImage: '/images/clients/aparna-clinic-hero.webp',
+    secondaryImage: '/images/clients/aparna-care.webp',
     proofGallery: [
       {
-        src: '/images/clients/aparna-clinic-hero.png',
+        src: '/images/clients/aparna-clinic-hero.webp',
         label: 'In-Clinic Consultation Showcase',
         caption: 'Dedicated reproductive medicine & women’s wellness pathways led by senior specialists.',
       },
       {
-        src: '/images/clients/aparna-care.png',
+        src: '/images/clients/aparna-care.webp',
         label: 'Doctor Authority & Maternity Profiles',
         caption: 'Patient-trusted specialist profiles with transparent consultation timings and emergency routing.',
       },
@@ -336,11 +336,11 @@ export const PORTFOLIO_CASE_STUDIES: PortfolioCaseStudy[] = [
     logoLight: '/images/clients/taazafal-logo.png',
     logoDark: '/images/clients/taazafal-logo.png',
     logoNeedsLightPill: true,
-    coverImage: '/images/clients/taazafal-hero.png',
+    coverImage: '/images/clients/taazafal-hero.webp',
     secondaryImage: '/images/clients/taazafal-mix.jpg',
     proofGallery: [
       {
-        src: '/images/clients/taazafal-hero.png',
+        src: '/images/clients/taazafal-hero.webp',
         label: 'Fresh Fruit Bowls & Exotic Storefront Hero',
         caption: 'Vibrant product merchandising across fresh-cut bowls, exotic fruits, smoothies, and promotional launch bundles.',
       },

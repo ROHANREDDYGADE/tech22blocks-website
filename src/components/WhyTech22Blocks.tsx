@@ -93,7 +93,7 @@ export default function WhyTech22Blocks() {
       {/* Ambient Volumetric Flare */}
       <div
         aria-hidden="true"
-        className="hidden sm:block absolute top-1/2 -right-40 w-[600px] h-[600px] bg-[var(--accent)]/[0.04] rounded-full blur-[140px] pointer-events-none transform-gpu"
+        className="hidden sm:block absolute top-1/2 -right-40 w-[600px] h-[600px] ambient-glow rounded-full pointer-events-none"
       />
 
       <StarWatermark size={680} position="top-right" variant="blue" opacity={0.03} rotate={25} />

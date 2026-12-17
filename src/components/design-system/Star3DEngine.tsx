@@ -5,10 +5,11 @@ import Image from 'next/image';
 import { getAssetUrl } from '@/utils/assets';
 
 interface Star3DEngineProps {
-  size?: number;
+  size?: number | string;
   interactive?: boolean;
   autoRotateSpeed?: number;
   showCoordinates?: boolean;
+  coordinatesClassName?: string;
   className?: string;
 }
 
@@ -17,13 +18,16 @@ export default function Star3DEngine({
   interactive = true,
   autoRotateSpeed = 36,
   showCoordinates = true,
+  coordinatesClassName = '',
   className = '',
 }: Star3DEngineProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const spotlightRef = useRef<HTMLDivElement>(null);
+  const rafRef = useRef<number | null>(null);
+  const pointerCoordsRef = useRef<{ rx: number; ry: number; x: number; y: number } | null>(null);
   const [isVisible, setIsVisible] = useState(true);
   const [isHovered, setIsHovered] = useState(false);
-  const [tilt, setTilt] = useState<{ rx: number; ry: number }>({ rx: 0, ry: 0 });
-  const [spot, setSpot] = useState<{ x: number; y: number }>({ x: 50, y: 50 });
 
   // Pause animations when scrolled off-screen
   useEffect(() => {
@@ -35,55 +39,83 @@ export default function Star3DEngine({
       { threshold: 0.05 }
     );
     observer.observe(containerRef.current);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    };
   }, []);
 
+  const applyHoverTransforms = (hovered: boolean) => {
+    if (!stageRef.current || !spotlightRef.current) return;
+    const coords = pointerCoordsRef.current;
+    if (hovered && coords) {
+      stageRef.current.style.transform = `rotateX(${coords.rx}deg) rotateY(${coords.ry}deg) scale(1.05)`;
+      spotlightRef.current.style.background = `radial-gradient(circle at ${coords.x}% ${coords.y}%, rgba(56,189,248,0.34) 0%, rgba(10,133,177,0.14) 44%, transparent 72%)`;
+    } else {
+      stageRef.current.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+      spotlightRef.current.style.background =
+        'radial-gradient(circle at 50% 50%, rgba(10,133,177,0.26) 0%, rgba(2,132,199,0.08) 46%, transparent 72%)';
+    }
+  };
+
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!interactive || !containerRef.current) return;
+    if (!interactive || !containerRef.current || e.pointerType !== 'mouse') return;
     const rect = containerRef.current.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
     const nx = (e.clientX - rect.left) / rect.width;
     const ny = (e.clientY - rect.top) / rect.height;
-    setTilt({
+    pointerCoordsRef.current = {
       rx: (0.5 - ny) * 18,
       ry: (nx - 0.5) * 18,
-    });
-    setSpot({
       x: Math.round(nx * 100),
       y: Math.round(ny * 100),
-    });
+    };
+    if (rafRef.current === null) {
+      rafRef.current = requestAnimationFrame(() => {
+        rafRef.current = null;
+        applyHoverTransforms(true);
+      });
+    }
   };
 
   const handlePointerLeave = () => {
+    if (rafRef.current !== null) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+    pointerCoordsRef.current = null;
     setIsHovered(false);
-    setTilt({ rx: 0, ry: 0 });
-    setSpot({ x: 50, y: 50 });
+    applyHoverTransforms(false);
   };
+
+  const dimension = typeof size === 'number' ? `${size}px` : size;
 
   return (
     <div
       ref={containerRef}
-      onPointerEnter={() => interactive && setIsHovered(true)}
+      onPointerEnter={(e) => {
+        if (interactive && e.pointerType === 'mouse') setIsHovered(true);
+      }}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       className={`relative flex items-center justify-center select-none ${
         interactive ? 'pointer-events-auto cursor-pointer' : 'pointer-events-none'
       } ${className}`}
       style={{
-        width: `${size}px`,
+        width: dimension,
         maxWidth: '100%',
         aspectRatio: '1 / 1',
         perspective: '1100px',
       }}
     >
-      {/* 1. Dynamic Radial Spotlight & Volumetric Aura */}
+      {/* 1. Dynamic Radial Spotlight & Volumetric Aura (Pure radial-gradient — zero Gaussian blur) */}
       <div
-        className="absolute inset-0 rounded-full pointer-events-none transform-gpu transition-all duration-500"
+        ref={spotlightRef}
+        className="absolute -inset-4 rounded-full pointer-events-none transition-transform duration-500"
         style={{
-          background: isHovered
-            ? `radial-gradient(circle at ${spot.x}% ${spot.y}%, rgba(56,189,248,0.42) 0%, rgba(10,133,177,0.18) 42%, transparent 72%)`
-            : 'radial-gradient(circle at 50% 50%, rgba(10,133,177,0.34) 0%, rgba(2,132,199,0.1) 46%, transparent 72%)',
-          filter: 'blur(22px)',
-          transform: isHovered ? 'scale(1.26) translateZ(0)' : 'scale(1.18) translateZ(0)',
+          background:
+            'radial-gradient(circle at 50% 50%, rgba(10,133,177,0.26) 0%, rgba(2,132,199,0.08) 46%, transparent 72%)',
+          transform: isHovered ? 'scale(1.14) translateZ(0)' : 'scale(1.06) translateZ(0)',
         }}
       />
 
@@ -135,9 +167,9 @@ export default function Star3DEngine({
 
       {/* 4. Interactive 3D Perspective Stage */}
       <div
+        ref={stageRef}
         className="relative w-full h-full flex items-center justify-center transform-gpu transition-transform duration-300 ease-out"
         style={{
-          transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) scale(${isHovered ? 1.05 : 1})`,
           transformStyle: 'preserve-3d',
         }}
       >
@@ -183,14 +215,7 @@ export default function Star3DEngine({
           }}
         >
           {/* Dark Mode: Crisp Luminous White Star */}
-          <div
-            className="dark-theme-only relative w-full h-full transform-gpu"
-            style={{
-              filter: isHovered
-                ? 'drop-shadow(0 0 28px rgba(56, 189, 248, 0.72)) drop-shadow(0 12px 30px rgba(10, 133, 177, 0.55))'
-                : 'drop-shadow(0 14px 30px rgba(10, 133, 177, 0.45))',
-            }}
-          >
+          <div className="dark-theme-only relative w-full h-full">
             <Image
               src={getAssetUrl('/images/tech22blocks-star-white-hd.png')}
               alt="Tech22Blocks Woven Hexagram Star"
@@ -202,14 +227,7 @@ export default function Star3DEngine({
           </div>
 
           {/* Light Mode: Crisp Brand Blue Star #0284B6 (Exact Uploaded Cutout) */}
-          <div
-            className="light-theme-only relative w-full h-full transform-gpu"
-            style={{
-              filter: isHovered
-                ? 'drop-shadow(0 18px 42px rgba(10, 133, 177, 0.55))'
-                : 'drop-shadow(0 14px 30px rgba(10, 133, 177, 0.32))',
-            }}
-          >
+          <div className="light-theme-only relative w-full h-full">
             <Image
               src={getAssetUrl('/images/tech22blocks-star-hd.png')}
               alt="Tech22Blocks Woven Hexagram Star"
@@ -223,13 +241,13 @@ export default function Star3DEngine({
 
         {/* Layer 2: Floating Orbital Telemetry Badges */}
         {showCoordinates && (
-          <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute top-6 right-4 sm:top-8 sm:right-6 bg-[var(--surface)]/95 border border-[var(--accent)]/40 rounded-full px-2.5 py-1 text-[10px] font-mono text-[var(--accent)] shadow-lg backdrop-blur-md flex items-center gap-1.5">
+          <div className={`absolute inset-0 pointer-events-none ${coordinatesClassName}`}>
+            <div className="absolute top-6 right-4 sm:top-8 sm:right-6 bg-[var(--surface)]/95 border border-[var(--accent)]/40 rounded-full px-2.5 py-1 text-[10px] font-mono text-[var(--accent)] shadow-lg flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               <span>CORE.ENG &bull; SHIP-READY</span>
             </div>
 
-            <div className="absolute bottom-8 left-2 sm:bottom-10 sm:left-4 bg-[var(--surface)]/95 border border-[var(--accent)]/40 rounded-full px-2.5 py-1 text-[10px] font-mono text-[var(--text-muted)] shadow-lg backdrop-blur-md flex items-center gap-1.5">
+            <div className="absolute bottom-8 left-2 sm:bottom-10 sm:left-4 bg-[var(--surface)]/95 border border-[var(--accent)]/40 rounded-full px-2.5 py-1 text-[10px] font-mono text-[var(--text-muted)] shadow-lg flex items-center gap-1.5">
               <span className="text-[var(--accent)] font-semibold">HEX.06</span>
               <span>&bull; 22 BLOCKS</span>
             </div>

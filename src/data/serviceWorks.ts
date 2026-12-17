@@ -41,7 +41,7 @@ export const WEBSITE_SERVICE_WORKS: ServiceShowcaseWork[] = [
     logoNeedsLightPill: true,
     badgeText: '24/7 Emergency Ready',
     badgeToneClass: 'bg-emerald-500/20 text-emerald-400',
-    previewImage: '/images/clients/aparna-clinic-hero.png',
+    previewImage: '/images/clients/aparna-clinic-hero.webp',
     previewAlt: "Aparna Nursing Home Women's & Fertility Care",
     metrics: [
       { label: 'Clinical Verticals', value: 'IVF, Maternity & Laparoscopy' },
@@ -79,7 +79,7 @@ export const WEBSITE_SERVICE_WORKS: ServiceShowcaseWork[] = [
     logoNeedsLightPill: true,
     badgeText: 'Free Delivery ₹299+',
     badgeToneClass: 'bg-emerald-500/20 text-emerald-400',
-    previewImage: '/images/clients/taazafal-hero.png',
+    previewImage: '/images/clients/taazafal-hero.webp',
     previewAlt: 'Taazafal Fresh Fruits & Cold-Pressed Juices E-Commerce Storefront',
     metrics: [
       { label: 'Subscription Tiers', value: '₹800 – ₹2,000', valueClass: 'text-emerald-400' },

@@ -16,9 +16,19 @@ export default function HeroSection() {
     >
       {/* Background Volumetric Vignette & Precision Grid */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-        {/* Soft Ambient Radial Flares */}
-        <div className="hidden sm:block absolute top-1/4 left-1/4 w-[600px] max-w-full h-[500px] bg-sky-500/[0.08] rounded-full blur-[140px] transform-gpu pointer-events-none" />
-        <div className="hidden sm:block absolute top-1/3 right-1/4 w-[550px] max-w-full h-[550px] bg-[var(--accent)]/[0.12] rounded-full blur-[150px] transform-gpu pointer-events-none" />
+        {/* Soft Ambient Radial Flares (Pure CSS radial-gradient glow — zero Gaussian blur GPU cost) */}
+        <div
+          className="hidden sm:block absolute top-[12%] left-[14%] w-[620px] max-w-full h-[520px] rounded-full pointer-events-none"
+          style={{
+            background: 'radial-gradient(circle, rgba(14,165,233,0.11) 0%, rgba(14,165,233,0.03) 42%, transparent 72%)',
+          }}
+        />
+        <div
+          className="hidden sm:block absolute top-[20%] right-[14%] w-[580px] max-w-full h-[560px] rounded-full pointer-events-none"
+          style={{
+            background: 'radial-gradient(circle, rgba(10,133,177,0.14) 0%, rgba(2,132,199,0.04) 44%, transparent 72%)',
+          }}
+        />
 
         {/* Micro-Grid with Radial Mask */}
         <div 
@@ -84,19 +94,25 @@ export default function HeroSection() {
 
           </div>
 
-          {/* Right Column: Interactive Rotating 3D Woven Star Engine (All Screens) */}
+          {/* Right Column: Interactive Rotating 3D Woven Star Engine (Single Responsive Instance) */}
           <div className="md:col-span-5 flex justify-center relative mt-1 md:mt-0">
             {/* Soft Ambient Aura */}
             <div
-              className="w-[170px] h-[170px] md:w-[320px] md:h-[320px] lg:w-[480px] lg:h-[480px] absolute bg-sky-500/[0.12] rounded-full blur-[90px] pointer-events-none"
+              className="w-[180px] h-[180px] md:w-[320px] md:h-[320px] lg:w-[480px] lg:h-[480px] absolute top-1/2 -translate-y-1/2 rounded-full pointer-events-none"
+              style={{
+                background: 'radial-gradient(circle, rgba(14,165,233,0.18) 0%, rgba(14,165,233,0.05) 48%, transparent 72%)',
+              }}
               aria-hidden="true"
             />
 
-            {/* Interactive Rotating Star Engine */}
-            <div className="relative z-10 w-full max-w-[176px] aspect-square md:max-w-[280px] lg:max-w-[460px] flex items-center justify-center">
-              <Star3DEngine size={168} interactive={true} autoRotateSpeed={36} showCoordinates={false} className="md:hidden" />
-              <Star3DEngine size={280} interactive={true} autoRotateSpeed={36} className="hidden md:flex lg:hidden" />
-              <Star3DEngine size={460} interactive={true} autoRotateSpeed={36} className="hidden lg:flex" />
+            {/* Single Responsive Interactive Rotating Star Engine */}
+            <div className="relative z-10 w-[168px] md:w-[280px] lg:w-[460px] max-w-full aspect-square flex items-center justify-center">
+              <Star3DEngine
+                size="100%"
+                interactive={true}
+                autoRotateSpeed={36}
+                coordinatesClassName="hidden md:block"
+              />
             </div>
           </div>
 

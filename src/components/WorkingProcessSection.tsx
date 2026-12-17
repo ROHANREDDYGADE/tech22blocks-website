@@ -127,7 +127,7 @@ export default function WorkingProcessSection() {
       {/* Ambient Radial Flare */}
       <div 
         aria-hidden="true" 
-        className="hidden sm:block absolute top-1/4 -right-20 w-[450px] h-[450px] bg-[var(--accent)]/[0.04] rounded-full blur-[120px] pointer-events-none transform-gpu" 
+        className="hidden sm:block absolute top-1/4 -right-20 w-[450px] h-[450px] ambient-glow rounded-full pointer-events-none" 
       />
 
       {/* Main Content */}

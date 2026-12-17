@@ -34,7 +34,7 @@ export default function AboutHeroWall() {
       {/* Background Soft Glow */}
       <div 
         aria-hidden="true" 
-        className="hidden sm:block absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[700px] h-[300px] bg-[var(--accent)]/[0.07] rounded-full blur-[140px] pointer-events-none transform-gpu" 
+        className="hidden sm:block absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[700px] h-[300px] ambient-glow rounded-full pointer-events-none" 
       />
 
       {/* Hero Copy (Modeled on SVSS ab-wall-copy) */}
