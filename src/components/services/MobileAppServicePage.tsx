@@ -27,6 +27,7 @@ import { scrollToStackCard } from '@/utils/scrollToStackCard';
 import { StarWatermark } from '@/components/StarEmblem';
 import { StaggeredText } from '@/components/design-system/KineticTypography';
 import FinalCTA from '@/components/FinalCTA';
+import { useNearViewportPreload } from '@/hooks/useNearViewportPreload';
 
 export default function MobileAppServicePage() {
   const data = DETAILED_SERVICES['mobile-applications'];
@@ -43,6 +44,7 @@ export default function MobileAppServicePage() {
   const stackCardRefs = useRef<(HTMLLIElement | null)[]>([]);
   const processStepRefs = useRef<(HTMLLIElement | null)[]>([]);
   const flowContainerRef = useRef<HTMLDivElement | null>(null);
+  const processStageRef = useRef<HTMLDivElement | null>(null);
 
   // Drag interaction state for coverflow
   const dragStartX = useRef<number | null>(null);
@@ -354,6 +356,19 @@ self.addEventListener('fetch', (event) => {
       desc: 'We manage all aspects of the submission process for both the Apple App Store and Google Play Store, as well as providing support after launch. Our mobile app development firm guarantees a seamless deployment experience, ensuring that your app effectively reaches its target audience and achieves desired outcomes.'
     }
   ];
+
+  const flowImageUrls = React.useMemo(
+    () => appsWeBuildIndustries.map((ind) => getAssetUrl(ind.image)),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    []
+  );
+  const processImageUrls = React.useMemo(
+    () => processSteps.map((step) => getAssetUrl(step.image)),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    []
+  );
+  const isFlowPreloaded = useNearViewportPreload(flowContainerRef, flowImageUrls);
+  const isProcessPreloaded = useNearViewportPreload(processStageRef, processImageUrls);
 
   // ---------------------------------------------------------------------------
   // Observers for Scroll Tracking
@@ -1191,8 +1206,9 @@ self.addEventListener('fetch', (event) => {
                         alt={ind.title}
                         fill
                         sizes="(max-width: 640px) 250px, 420px"
+                        loading={isFlowPreloaded || j === 2 ? 'eager' : 'lazy'}
+                        decoding="sync"
                         className="object-cover"
-                        priority={j === 2}
                       />
                       <b>{ind.title}</b>
                     </li>
@@ -1290,7 +1306,7 @@ self.addEventListener('fetch', (event) => {
           <div className="ms-jr">
             
             {/* Left Sticky Stage (.ms-jr-stage) */}
-            <div className="ms-jr-stage" aria-hidden="true">
+            <div ref={processStageRef} className="ms-jr-stage" aria-hidden="true">
               
               {/* Screen Container with Multi-Layered Images */}
               <div className="ms-jr-screen">
@@ -1303,7 +1319,8 @@ self.addEventListener('fetch', (event) => {
                       alt={step.title}
                       fill
                       sizes="(max-width: 900px) 100vw, 550px"
-                      priority={sIdx === 0}
+                      loading={isProcessPreloaded || sIdx === 0 ? 'eager' : 'lazy'}
+                      decoding="sync"
                       data-active={isOn ? 'true' : 'false'}
                       className={`object-cover transition-all duration-700 ${
                         isOn ? 'on opacity-100 scale-100' : 'opacity-0 scale-105 pointer-events-none'

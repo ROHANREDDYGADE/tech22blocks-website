@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { getAssetUrl } from '@/utils/assets';
 import { StaggeredText } from '@/components/design-system/KineticTypography';
+import { useNearViewportPreload } from '@/hooks/useNearViewportPreload';
 
 interface ProcessStep {
   id: string;
@@ -76,7 +77,13 @@ const PROCESS_STEPS: ProcessStep[] = [
 
 export default function WorkingProcessSection() {
   const [activeStep, setActiveStep] = useState<number>(0);
+  const sectionRef = useRef<HTMLElement>(null);
   const stepRefs = useRef<(HTMLLIElement | null)[]>([]);
+  const stepImageUrls = React.useMemo(
+    () => PROCESS_STEPS.map((step) => getAssetUrl(step.image)),
+    []
+  );
+  const isImagesPreloaded = useNearViewportPreload(sectionRef, stepImageUrls);
 
   // IntersectionObserver: Active step is driven by the middle of the screen
   useEffect(() => {
@@ -120,6 +127,7 @@ export default function WorkingProcessSection() {
 
   return (
     <section 
+      ref={sectionRef}
       id="working-process"
       className="relative py-8 sm:py-12 lg:py-14 ms-jr-sec ms-jr-themed border-t border-[var(--border)] overflow-x-clip transition-colors duration-200"
       aria-labelledby="process-heading"
@@ -171,7 +179,8 @@ export default function WorkingProcessSection() {
                     alt={step.title}
                     fill
                     sizes="(max-width: 900px) 100vw, 550px"
-                    priority={sIdx === 0}
+                    loading={isImagesPreloaded || sIdx === 0 ? 'eager' : 'lazy'}
+                    decoding="sync"
                     data-active={isOn ? 'true' : 'false'}
                     className={`object-cover transition-all duration-700 ${
                       isOn ? 'on opacity-100 scale-100' : 'opacity-0 scale-105 pointer-events-none'

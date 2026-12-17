@@ -26,6 +26,7 @@ import { StaggeredText } from '@/components/design-system/KineticTypography';
 import ServiceHeroShowcase from '@/components/services/ServiceHeroShowcase';
 import ServiceBlueprintDiagram from '@/components/services/ServiceBlueprintDiagram';
 import ServiceWorksSection from '@/components/services/ServiceWorksSection';
+import { useNearViewportPreload } from '@/hooks/useNearViewportPreload';
 import {
   DisciplineCoinEmblem,
   TECH_SKILL_LOGO,
@@ -119,8 +120,26 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
   const stackCardRefs = useRef<(HTMLLIElement | null)[]>([]);
   const processStepRefs = useRef<(HTMLLIElement | null)[]>([]);
   const flowContainerRef = useRef<HTMLDivElement | null>(null);
+  const processStageRef = useRef<HTMLDivElement | null>(null);
   const dragStartX = useRef<number | null>(null);
   const dragMoved = useRef<boolean>(false);
+
+  const flowImageUrls = React.useMemo(
+    () =>
+      data.capabilities.map((_, idx) =>
+        getAssetUrl(meta.capabilityImages[idx % meta.capabilityImages.length] || meta.spotlightImage)
+      ),
+    [data.capabilities, meta.capabilityImages, meta.spotlightImage]
+  );
+  const processImageUrls = React.useMemo(
+    () =>
+      data.process.map((_, sIdx) =>
+        getAssetUrl(meta.processImages[sIdx % meta.processImages.length] || '/images/svss/proc-planning.webp')
+      ),
+    [data.process, meta.processImages]
+  );
+  const isFlowPreloaded = useNearViewportPreload(flowContainerRef, flowImageUrls);
+  const isProcessPreloaded = useNearViewportPreload(processStageRef, processImageUrls);
 
   const otherServices = COMPANY.services.filter((s) => s.id !== data.slug);
 
@@ -561,8 +580,9 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
                         alt={cap.title}
                         fill
                         sizes="(max-width: 640px) 250px, 420px"
+                        loading={isFlowPreloaded || idx === 2 ? 'eager' : 'lazy'}
+                        decoding="sync"
                         className="object-cover"
-                        priority={idx === 2}
                       />
                       <b>
                         <span className="block text-[11px] font-mono uppercase tracking-widest text-sky-300 mb-0.5">
@@ -923,7 +943,7 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
 
           <div className="ms-jr">
             {/* Left Sticky Visual Stage */}
-            <div className="ms-jr-stage" aria-hidden="true">
+            <div ref={processStageRef} className="ms-jr-stage" aria-hidden="true">
               <div className="ms-jr-screen">
                 {data.process.map((step, sIdx) => {
                   const isOn = activeProcessStep === sIdx;
@@ -938,7 +958,8 @@ export default function ServiceDetailTemplate({ data }: ServiceDetailTemplatePro
                       alt={step.title}
                       fill
                       sizes="(max-width: 900px) 100vw, 550px"
-                      priority={sIdx === 0}
+                      loading={isProcessPreloaded || sIdx === 0 ? 'eager' : 'lazy'}
+                      decoding="sync"
                       data-active={isOn ? 'true' : 'false'}
                       className={`object-cover transition-all duration-700 ${
                         isOn ? 'on opacity-100 scale-100' : 'opacity-0 scale-105 pointer-events-none'

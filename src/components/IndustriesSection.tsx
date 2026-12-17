@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 import { getAssetUrl } from '@/utils/assets';
 import { StaggeredText } from '@/components/design-system/KineticTypography';
+import { useNearViewportPreload } from '@/hooks/useNearViewportPreload';
 
 export interface IndustryItem {
   id: string;
@@ -88,6 +89,11 @@ export default function IndustriesSection() {
   const [isHovered, setIsHovered] = useState<boolean>(false);
   const [isInView, setIsInView] = useState<boolean>(false);
   const sectionRef = useRef<HTMLElement>(null);
+  const industryImageUrls = React.useMemo(
+    () => INDUSTRIES_DATA.map((ind) => getAssetUrl(ind.image)),
+    []
+  );
+  const isImagesPreloaded = useNearViewportPreload(sectionRef, industryImageUrls);
 
   // SVSS Auto-cycling behavior: Cycles through the 8 cards every 2.4s while in view unless paused by user hover
   useEffect(() => {
@@ -194,6 +200,8 @@ export default function IndustriesSection() {
                   alt={ind.title}
                   fill
                   sizes="(max-width: 1200px) 25vw, 400px"
+                  loading={isImagesPreloaded ? 'eager' : 'lazy'}
+                  decoding="sync"
                   className={`object-cover object-center transition-all duration-700 ${
                     isOpen ? 'scale-105 saturate-100' : 'scale-100 saturate-75 opacity-70'
                   }`}
@@ -284,6 +292,8 @@ export default function IndustriesSection() {
                 alt={ind.title}
                 fill
                 sizes="340px"
+                loading={isImagesPreloaded ? 'eager' : 'lazy'}
+                decoding="sync"
                 className="object-cover object-center"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/70 to-transparent" />

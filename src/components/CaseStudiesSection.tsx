@@ -11,6 +11,7 @@ import {
 import { getAssetUrl } from '@/utils/assets';
 import { StaggeredText } from '@/components/design-system/KineticTypography';
 import { ClientLogoImage } from '@/components/portfolio/PortfolioShared';
+import { useNearViewportPreload } from '@/hooks/useNearViewportPreload';
 
 const AUTO_ADVANCE_MS = 4000;
 
@@ -24,6 +25,16 @@ export default function CaseStudiesSection() {
   const startedAtRef = useRef<number | null>(null);
 
   const featuredStudies = HOME_FEATURED_CASE_STUDIES;
+  const caseImageUrls = React.useMemo(
+    () =>
+      featuredStudies.flatMap((study) =>
+        [study.coverImage, study.logoLight, study.logoDark]
+          .filter((src): src is string => Boolean(src))
+          .map((src) => getAssetUrl(src))
+      ),
+    [featuredStudies]
+  );
+  const isImagesPreloaded = useNearViewportPreload(sectionRef, caseImageUrls);
   const totalStudies = featuredStudies.length;
   const safeIndex = activeIndex % totalStudies;
   const activeStudy = featuredStudies[safeIndex] || featuredStudies[0];
@@ -218,8 +229,9 @@ export default function CaseStudiesSection() {
                 alt={`${activeStudy.client} Showcase`}
                 fill
                 sizes="(max-width: 768px) 100vw, 42vw"
+                loading={isImagesPreloaded ? 'eager' : 'lazy'}
+                decoding="sync"
                 className="object-cover object-center transition-transform duration-500 group-hover/img:scale-105"
-                priority
               />
               <div
                 aria-hidden="true"

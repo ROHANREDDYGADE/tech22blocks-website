@@ -22,6 +22,7 @@ import { StarWatermark } from '@/components/StarEmblem';
 import { StaggeredText } from '@/components/design-system/KineticTypography';
 import ServiceWorksSection from '@/components/services/ServiceWorksSection';
 import FinalCTA from '@/components/FinalCTA';
+import { useNearViewportPreload } from '@/hooks/useNearViewportPreload';
 
 interface StackIndustryItem {
   id: string;
@@ -172,6 +173,13 @@ export default function WebAppServicePage() {
   ];
 
   // Auto-advance Web Services Cover Flow every 1.8s (pauses on hover/drag)
+  const serviceFlowImageUrls = React.useMemo(
+    () => webServices.map((svc) => getAssetUrl(svc.image)),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    []
+  );
+  const isServiceFlowPreloaded = useNearViewportPreload(serviceFlowRef, serviceFlowImageUrls);
+
   useEffect(() => {
     if (isServiceFlowPaused) return;
     const timer = window.setInterval(() => {
@@ -938,8 +946,9 @@ export default function WebAppServicePage() {
                         alt={svc.title}
                         fill
                         sizes="(max-width: 640px) 250px, 420px"
+                        loading={isServiceFlowPreloaded || idx === 2 ? 'eager' : 'lazy'}
+                        decoding="sync"
                         className="object-cover"
-                        priority={idx === 2}
                       />
                       <b>{svc.title}</b>
                     </li>
