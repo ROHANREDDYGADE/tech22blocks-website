@@ -5,11 +5,8 @@ import { Send, CheckCircle, ShieldCheck, AlertCircle } from 'lucide-react';
 import { COMPANY } from '@/data/company';
 
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
-const WEB3FORMS_ACCESS_KEY =
-  process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? 'adfb0f11-231c-44c8-ba72-372e3ae6b221';
-const GOOGLE_SHEET_SCRIPT_URL =
-  process.env.NEXT_PUBLIC_GOOGLE_SHEET_URL ??
-  'https://script.google.com/macros/s/AKfycbxx2tbewtZAR2wBYiIah-TTUF64_1nQUkuOufHAh4mITPsEGWHg9Jja2SLEGasc_czm-w/exec';
+const WEB3FORMS_ACCESS_KEY = (process.env.NEXT_PUBLIC_WEB3FORMS_KEY || '').trim();
+const CONTACT_SHEET_PROXY = '/api/contact';
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -29,6 +26,14 @@ export default function ContactForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (botcheck) return;
+
+    if (!WEB3FORMS_ACCESS_KEY) {
+      setStatus('error');
+      setErrorMessage(
+        `Submission service is not configured yet. Please email us directly at ${COMPANY.email}.`
+      );
+      return;
+    }
 
     setStatus('submitting');
     setErrorMessage('');
@@ -59,19 +64,16 @@ export default function ContactForm() {
         }),
       });
 
-      const sheetPromise = GOOGLE_SHEET_SCRIPT_URL
-        ? fetch(GOOGLE_SHEET_SCRIPT_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            // text/plain avoids CORS preflight OPTIONS requests rejected by Google Apps Script
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({
-              ...inquiryPayload,
-              submittedAt: new Date().toISOString(),
-              source: 'Tech22Blocks Website Contact Form',
-            }),
-          }).catch(() => null)
-        : Promise.resolve(null);
+      const sheetPromise = fetch(CONTACT_SHEET_PROXY, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...inquiryPayload,
+          submittedAt: new Date().toISOString(),
+          source: 'Tech22Blocks Website Contact Form',
+          botcheck: false,
+        }),
+      }).catch(() => null);
 
       const [response] = await Promise.all([web3Promise, sheetPromise]);
       const result = await response.json();
