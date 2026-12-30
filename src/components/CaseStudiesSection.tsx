@@ -230,7 +230,7 @@ export default function CaseStudiesSection() {
                 fill
                 sizes="(max-width: 768px) 100vw, 42vw"
                 loading={isImagesPreloaded ? 'eager' : 'lazy'}
-                decoding="sync"
+                decoding="async"
                 className="object-cover object-center transition-transform duration-500 group-hover/img:scale-105"
               />
               <div

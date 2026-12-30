@@ -201,7 +201,7 @@ export default function IndustriesSection() {
                   fill
                   sizes="(max-width: 1200px) 25vw, 400px"
                   loading={isImagesPreloaded ? 'eager' : 'lazy'}
-                  decoding="sync"
+                  decoding="async"
                   className={`object-cover object-center transition-all duration-700 ${
                     isOpen ? 'scale-105 saturate-100' : 'scale-100 saturate-75 opacity-70'
                   }`}
@@ -293,7 +293,7 @@ export default function IndustriesSection() {
                 fill
                 sizes="340px"
                 loading={isImagesPreloaded ? 'eager' : 'lazy'}
-                decoding="sync"
+                decoding="async"
                 className="object-cover object-center"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/70 to-transparent" />

@@ -26,7 +26,7 @@ export default function ProductsHeroConsole() {
         {/* Centerpiece: Clean 3D Technologist Character at Laptop */}
         <div className="relative z-10 w-[84%] h-[84%] flex items-center justify-center">
           <img
-            src={getAssetUrl('/images/products/animated/technologist-man.png')}
+            src={getAssetUrl('/images/products/animated/technologist-man.webp')}
             alt="Tech22Blocks Product Builder — 3D Illustration"
             className="w-full h-full object-contain drop-shadow-[0_24px_48px_rgba(10,133,177,0.34)]"
           />
@@ -38,7 +38,7 @@ export default function ProductsHeroConsole() {
           style={{ animationDelay: '0.2s' }}
         >
           <img
-            src={getAssetUrl('/images/products/animated/ai-robot.png')}
+            src={getAssetUrl('/images/products/animated/ai-robot.webp')}
             alt="Autonomous AI Engine"
             className="w-12 h-12 sm:w-24 sm:h-24 object-contain drop-shadow-[0_14px_26px_rgba(0,0,0,0.28)]"
           />
@@ -62,7 +62,7 @@ export default function ProductsHeroConsole() {
           style={{ animationDelay: '0.6s' }}
         >
           <img
-            src={getAssetUrl('/images/products/animated/rocket.png')}
+            src={getAssetUrl('/images/products/animated/rocket.webp')}
             alt="Product Launch Pipeline"
             className="w-14 h-14 sm:w-28 sm:h-28 object-contain drop-shadow-[0_16px_28px_rgba(0,0,0,0.28)]"
           />

@@ -179,8 +179,8 @@ export default function WorkingProcessSection() {
                     alt={step.title}
                     fill
                     sizes="(max-width: 900px) 100vw, 550px"
-                    loading={isImagesPreloaded || sIdx === 0 ? 'eager' : 'lazy'}
-                    decoding="sync"
+                    loading={isImagesPreloaded ? 'eager' : 'lazy'}
+                    decoding="async"
                     data-active={isOn ? 'true' : 'false'}
                     className={`object-cover transition-all duration-700 ${
                       isOn ? 'on opacity-100 scale-100' : 'opacity-0 scale-105 pointer-events-none'
