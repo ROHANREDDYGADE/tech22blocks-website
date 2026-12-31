@@ -85,7 +85,7 @@ export const metadata: Metadata = {
   },
   verification: {
     other: {
-      'business-profile-verification': '-Wh3ewkNr2XYA4v1f_62jK62J1QdVdRK9Iav-kEhEsM',
+      'business-profile-verification': 'BzoyqnhlmZrhDHchB_f23wBHAijMH4hqELraD9yAVYc',
     },
   },
 };
